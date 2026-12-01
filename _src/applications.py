@@ -23,12 +23,12 @@
 PALM_STORE = {
     "ayneha-keyboard": "com.maigus.ayneha",
     "ayneha-calc": "",         # paquet : com.maigus.aynehacalculator
-    "ayneha-horloge": "",      # paquet : com.maigus.aynehahorloge
-    "ayneha-home": "",         # paquet : com.maigus.ayneha.app
+    "ayneha-horloge": "com.maigus.aynehahorloge",      # paquet : com.maigus.aynehahorloge
+    "ayneha-home": "com.maigus.ayneha.app",         # paquet : com.maigus.ayneha.app
     "ayneha-carnet": "",       # paquet : com.ayneha.carnet
-    "ayneha-numconvert": "",   # paquet : com.maigus.ayneha.converter
+    "ayneha-numconvert": "com.maigus.ayneha.converter",   # paquet : com.maigus.ayneha.converter
     "ayneha-school": "",       # paquet : com.maigus.aynehaschool
-    "ayneha-margey": "",       # paquet : com.maigus.aynehamargey
+    "ayneha-margey": "com.maigus.aynehamargey",       # paquet : com.maigus.aynehamargey
 }
 
 CONFIDENTIALITE = "Aucun compte, aucun serveur, aucune publicité, aucun outil d'analyse. Rien de ce que vous tapez n'est enregistré ni envoyé."
