@@ -512,6 +512,7 @@ PIED_EN = """<footer class="pied">
           <li><a href="https://www.facebook.com/ayneha.songhay/" rel="noopener">Facebook</a></li>
           <li><a href="https://x.com/ayneha_songhay" rel="noopener">X</a></li>
           <li><a href="https://whatsapp.com/channel/0029Vb8zu22HgZWfGLpgAA2U" rel="noopener">WhatsApp channel</a></li>
+          <li><a href="https://www.reddit.com/r/AYNEHA/" rel="noopener">Reddit</a></li>
         </ul>
       </div>
     </div>
@@ -582,6 +583,7 @@ def pied(lang="fr", nom="index.html"):
           <li><a href="https://www.facebook.com/ayneha.songhay/" rel="noopener">Facebook</a></li>
           <li><a href="https://x.com/ayneha_songhay" rel="noopener">X</a></li>
           <li><a href="https://whatsapp.com/channel/0029Vb8zu22HgZWfGLpgAA2U" rel="noopener">Chaîne WhatsApp</a></li>
+          <li><a href="https://www.reddit.com/r/AYNEHA/" rel="noopener">Reddit</a></li>
         </ul>
       </div>
     </div>
