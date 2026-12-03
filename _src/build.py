@@ -101,7 +101,7 @@ def macros(src, lang="fr"):
     src = src.replace("{{applications}}", rendu_apps_grille())
     src = src.replace("{{apps-accueil}}", rendu_apps_accueil())
     src = re.sub(r"\{\{apps-nav:([a-z-]+)\}\}", lambda m: apps_nav(m.group(1), lang == "en"), src)
-    src = src.replace("{{version-editeur}}", version_outil("editeur"))
+    src = re.sub(r"\{\{version-([a-z]+)\}\}", lambda m: version_outil(m.group(1)), src)
     src = src.replace("{{contact-dev}}", CONTACT_DEV).replace("{{contact}}", CONTACT).replace("{{annee}}", str(ANNEE))
     return src
 
@@ -751,8 +751,23 @@ def relier_en(src):
     return re.sub(r'(href|src)="([^"]*)"', lien, src)
 
 
+# Numéros de version des outils web du site, affichés sous le titre de leur page.
+# Quand un outil change, on change son numéro ici (décision de Maïgus, 3 déc. 2026).
+# L'éditeur n'est pas dans cette liste : son numéro est lu dans editeur/version.txt.
+VERSIONS_OUTILS = {
+    "transcripteur": "2.3.0",
+    "clavier": "1.2.0",
+    "calculatrice": "3.7.1",
+    "nombres": "1.0.0",
+    "horloge": "2.2.2",
+    "carte": "1.0.0",
+}
+
+
 def version_outil(dossier):
     """Numéro de version d'un outil copié sur le site (lu dans <dossier>/version.txt)."""
+    if dossier in VERSIONS_OUTILS:
+        return VERSIONS_OUTILS[dossier]
     try:
         with open(os.path.join(RACINE, dossier, "version.txt"), encoding="utf-8") as fh:
             return fh.read().strip()
