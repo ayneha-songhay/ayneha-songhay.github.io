@@ -2,7 +2,7 @@
   "name": "AYNEHA Web Editor",
   "short_name": "AYNEHA Web Editor",
   "description": "Éditeur de texte en écriture AYNEHA, hors ligne.",
-  "version": "1.0.9",
+  "version": "1.1.0",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

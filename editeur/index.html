@@ -106,7 +106,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* Page à la largeur exacte d'une feuille A4 (zone imprimable 180 mm) : ce qu'on voit
    est ce qui sort en PDF. Sur un petit écran, la page entière est réduite à l'écran. */
 #page-wrap{margin:0 auto;position:relative}
-.page{background:var(--paper);color:var(--ink);width:calc(180mm + 60px);max-width:none;margin:0;border-radius:6px;transform-origin:top left;
+.page{background:var(--paper);color:var(--ink);width:210mm;max-width:none;margin:0;border-radius:2px;transform-origin:top left;
   box-shadow:0 10px 30px rgba(0,0,0,.35);min-height:62vh;display:flex;flex-direction:column}
 .page-footer{border-top:1px solid #E5E7EB;color:#4B5563;font-size:12px;padding:10px 18px}
 .page-footer a{color:var(--link)}
@@ -122,7 +122,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .author-field small{color:var(--muted);font-size:12px;line-height:1.4}
 #editor.ql-container.ql-snow{border:0;font-family:var(--script-font),var(--ui-font);font-size:18px;flex:1 1 auto}
 :root{--rtl-size:40px;--ltr-size:18px}
-.ql-editor{padding:28px 30px;min-height:55vh;line-height:1.4;color:var(--ink);font-size:var(--ltr-size)}
+.ql-editor{padding:28px 15mm;min-height:55vh;line-height:1.4;color:var(--ink);font-size:var(--ltr-size)}
 /* Interligne proportionnel : chaque ligne prend la taille de ses plus grandes lettres
    (--line-fs est calculé par l'éditeur), et l'espace entre les lignes suit cette taille. */
 .ql-editor p,.ql-editor li,.ql-editor h1,.ql-editor h2,.ql-editor h3{font-size:var(--line-fs,var(--ltr-size))}
@@ -135,7 +135,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .ql-editor .ql-direction-rtl.ql-align-center{text-align:center}
 .ql-editor .ql-direction-rtl.ql-align-justify{text-align:justify}
 .ql-editor .ql-direction-rtl.ql-align-left{text-align:left}
-.ql-editor.ql-blank::before{color:#9CA3AF;font-style:normal;font-family:var(--ui-font);font-size:16px;right:30px;left:30px;text-align:right}
+.ql-editor.ql-blank::before{color:#9CA3AF;font-style:normal;font-family:var(--ui-font);font-size:16px;right:15mm;left:15mm;text-align:right}
 /* Images : toujours seules sur leur ligne (plusieurs images peuvent se suivre côte à côte) */
 .ql-editor img{max-width:100%;height:auto;cursor:pointer;display:inline-block;vertical-align:bottom;margin:6px 4px;float:none}
 .ql-editor p:has(img),.ql-editor li:has(img),.ql-editor .ql-direction-rtl:has(img){line-height:0}
@@ -205,14 +205,20 @@ body.kbd-open .kbd{display:block}
   background:rgba(255,102,0,.12);color:#fff;font-family:var(--script-font);font-size:28px;line-height:1;display:flex;
   flex-direction:column;align-items:center;justify-content:center}
 .variants button small{font-family:var(--ui-font);font-size:9px;color:var(--orange-soft);margin-top:1px}
-.keys{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;direction:rtl}
+.keys{display:flex;flex-direction:column;gap:5px}
+.krow{display:flex;flex-direction:row-reverse;gap:4px;justify-content:center}
+.krow .key{flex:1 1 0;min-width:0}
+.krow .key.wide{flex-grow:1.3}
+.krow .key.space{flex-grow:4}
+.kbd-only{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;color:var(--muted)}
+.kbd-only input{width:18px;height:18px;accent-color:var(--orange)}
 .key{height:46px;border-radius:9px;border:0;background:var(--night-soft);color:#fff;
   font-family:var(--script-font);font-size:28px;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
   box-shadow:0 2px 0 rgba(0,0,0,.35)}
 .key small{font-family:var(--ui-font);font-size:9px;color:var(--muted);margin-top:2px}
 .key:active{background:var(--orange)}
 .key.fn{font-family:var(--ui-font);font-size:13px;background:#24426F}
-.key.space{grid-column:span 4}
+.key.space{font-size:20px}
 .key.vowel{background:#20406E}
 
 /* ---------- Fenêtres ---------- */
@@ -254,6 +260,90 @@ body.reading .exit-reading{display:inline-flex}
 body.reading .workspace{padding:0;background:var(--paper)}
 body.reading .page{border-radius:0;box-shadow:none}
 
+
+/* ---------- Titre du document dans l'en-tête ---------- */
+.doc-title{flex:1 1 220px;min-width:0;max-width:420px}
+.doc-title input{width:100%;background:var(--night-soft);border:1px solid transparent;border-radius:9px;color:#fff;
+  font:600 14px var(--ui-font);padding:8px 10px;outline:none}
+.doc-title input:focus{border-color:var(--orange)}
+#toolbar select.native-select{height:32px;border-radius:8px;background:var(--night-soft);color:#EAF0F8;border:1px solid var(--line);
+  font:13px var(--ui-font);padding:0 6px;max-width:130px}
+#toolbar select.native-select:focus{outline:2px solid var(--orange)}
+.table-tools{background:rgba(255,102,0,.10);border-radius:10px;padding:2px 6px !important}
+.table-tools[hidden]{display:none !important}
+.tt-label{font-size:12px;color:var(--orange-soft);font-weight:600;margin-right:4px}
+
+/* ---------- Pages comme dans Word ---------- */
+#text-view{position:relative}
+#page-bands{position:absolute;left:0;right:0;top:0;height:0;z-index:0;pointer-events:none}
+.band-foot{position:absolute;left:15mm;right:15mm;border-top:1px solid #D1D5DB;padding-top:2.5mm;font-size:12px;color:#4B5563}
+.band-foot a{color:var(--link);pointer-events:auto}
+.band-gap{position:absolute;left:-1px;right:-1px;background:var(--night-deep);box-shadow:inset 0 6px 8px -6px rgba(0,0,0,.5),inset 0 -6px 8px -6px rgba(0,0,0,.5)}
+.page.is-text #page-footer{display:none}
+.page.is-text{min-height:0}
+#editor .ql-editor{position:relative;z-index:1;background:transparent;height:auto;overflow:visible;padding:14mm 15mm 24mm;min-height:273mm}
+.foot-num{flex:0 0 auto;font-size:16px;color:var(--ink);direction:rtl;unicode-bidi:bidi-override}
+.foot-split .foot-left,.foot-split .foot-right{flex:1 1 0}
+.foot-split .foot-right{text-align:right}
+
+/* ---------- Styles de paragraphe ---------- */
+.ql-editor h1,.ql-editor h2,.ql-editor h3{margin:0;padding:0;font-weight:700;color:var(--night)}
+.ql-editor h1{--blk:1.6}.ql-editor h2{--blk:1.3}.ql-editor h3{--blk:1.12}
+.ql-editor h1,.ql-editor h2,.ql-editor h3{font-size:calc(var(--line-fs,var(--ltr-size)) * var(--blk));line-height:1.25}
+.ql-editor h1.ql-direction-rtl,.ql-editor h2.ql-direction-rtl,.ql-editor h3.ql-direction-rtl{font-size:calc(var(--line-fs,var(--rtl-size)) * var(--blk));line-height:1.12;font-weight:400}
+.ql-editor h1{border-bottom:2px solid var(--orange);padding-bottom:2px}
+
+/* ---------- Frise orange ---------- */
+.ql-editor hr.frise,.export-page hr.frise{border:0;height:10px;margin:10px 0;padding:0;
+  background:repeating-linear-gradient(90deg,var(--orange) 0 14px,transparent 14px 20px,var(--night) 20px 26px,transparent 26px 32px);
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+/* ---------- Tableau dictionnaire ---------- */
+.ql-editor table,.export-page table:not(.print-table){border-collapse:collapse;width:100%;table-layout:fixed;margin:0}
+.ql-editor td{border:1px solid #CBD5E1;padding:4px 8px;vertical-align:middle}
+.ql-editor table tr:first-child td{background:var(--night);color:#fff;font-family:var(--ui-font);font-size:14px;font-weight:600;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ql-editor table tr:nth-child(even) td{background:#FFF7ED;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ql-editor td .ql-direction-rtl,.ql-editor td.ql-direction-rtl{text-align:right}
+.ql-editor table{direction:rtl}
+.ql-editor td > *{direction:ltr}
+.ql-editor td > .ql-direction-rtl{direction:rtl}
+
+/* ---------- Liste numérotée en chiffres AYNEHA ---------- */
+@counter-style ayneha{system:numeric;symbols:"\10FF7C" "\10FF7D" "\10FF7E" "\10FF7F" "\10FF80" "\10FF81" "\10FF82" "\10FF83" "\10FF84" "\10FF85";suffix:" "}
+.ql-editor li[data-list=ordered].ql-direction-rtl > .ql-ui:before{content:counter(list-0, ayneha) '. ';font-family:var(--script-font);width:auto;min-width:1.2em;direction:rtl;unicode-bidi:bidi-override}
+
+/* ---------- Transcripteur intégré ---------- */
+.trans textarea{width:100%;min-height:84px;border-radius:10px;border:1px solid var(--line);background:var(--night-deep);color:#fff;
+  font:16px/1.4 var(--ui-font);padding:10px;resize:vertical;margin-top:6px}
+.trans textarea:focus{outline:2px solid var(--orange)}
+.trans .petit{font-size:12px;color:var(--muted);margin:4px 0}
+.speciaux{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
+.speciaux button{min-width:36px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--night-soft);color:#fff;font-size:16px}
+.speciaux button:hover{border-color:var(--orange)}
+.trans .apercu{background:#fff;color:var(--ink);border-radius:10px;min-height:64px;padding:10px 14px;font-size:34px;line-height:1.2;
+  font-family:var(--script-font);white-space:pre-wrap;overflow-wrap:anywhere}
+.row-btns{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+.pourquoi{margin-top:10px;max-height:40vh;overflow:auto;background:var(--night-deep);border-radius:10px;padding:8px 10px}
+.pourquoi .mot{padding:6px 0;border-bottom:1px solid var(--line)}
+.pourquoi .mot:last-child{border-bottom:0}
+.pourquoi .mot > b{display:block;color:var(--orange-soft);margin-bottom:4px}
+.pourquoi .tk{display:grid;grid-template-columns:44px minmax(70px,auto) 1fr;gap:8px;align-items:center;font-size:13px;padding:2px 0}
+.pourquoi .tk .script{font-size:26px;text-align:center;background:#fff;color:var(--ink);border-radius:6px}
+.pourquoi .tk span:last-child{color:var(--muted)}
+
+/* ---------- Statistiques ---------- */
+.chiffres-cles{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+.chiffres-cles div{background:var(--night-soft);border-radius:10px;padding:10px 12px}
+.chiffres-cles strong{display:block;font-size:24px;color:var(--orange)}
+.chiffres-cles span{font-size:12px;color:var(--muted)}
+.freq .l{display:grid;grid-template-columns:40px 36px 1fr 40px;gap:8px;align-items:center;margin:4px 0}
+.freq .script{font-size:26px;text-align:center;background:#fff;color:var(--ink);border-radius:6px}
+.freq .lt{color:var(--muted);font-size:13px}
+.freq .barre{height:10px;background:var(--night-deep);border-radius:6px;overflow:hidden}
+.freq .barre i{display:block;height:100%;background:var(--orange)}
+.freq em{font-style:normal;text-align:right;font-size:13px}
+
 /* ---------- Zones d'export ---------- */
 #print-root{display:none}
 #image-root{position:fixed;left:-20000px;top:0;width:calc(180mm + 96px);background:#fff;color:var(--ink)}
@@ -266,7 +356,22 @@ body.reading .page{border-radius:0;box-shadow:none}
 #image-root .export-footer{font-size:11px}
 
 @media print{
-  @page{size:A4;margin:14mm 15mm 8mm 15mm}
+  @page{size:A4;margin:0}
+  /* PDF d'un texte : une feuille par page de l'éditeur, coupées aux mêmes endroits */
+  #print-root .paged .ql-editor.print-pages{padding:0}
+  #print-root .print-sheet{width:210mm;height:296.6mm;padding:14mm 15mm 0;position:relative;overflow:hidden;break-after:page;page-break-after:always}
+  #print-root .print-sheet:last-child{break-after:auto;page-break-after:auto}
+  #print-root .print-sheet .sheet-body{height:259mm}
+  #print-root .print-sheet.grow{height:auto;overflow:visible}
+  #print-root .print-sheet.grow .sheet-body{height:auto}
+  #print-root .print-sheet.grow .sheet-foot{position:static;margin-top:4mm}
+  #print-root .sheet-foot{position:absolute;left:15mm;right:15mm;top:273mm;height:16mm;border-top:1px solid #D1D5DB;padding-top:2.5mm;font-size:9pt;color:#4B5563}
+  #print-root .sheet-foot .lk{color:var(--link)}
+  #print-root .sheet-foot .foot-num{font-size:13pt}
+  /* PDF d'un dictionnaire : marges A4 répétées sur chaque page */
+  #print-root .export-page:not(.paged){padding:0 15mm}
+  #print-root .print-table thead .print-head-space{height:14mm}
+  #print-root .export-page:not(.paged) .print-footer{left:15mm !important;right:15mm !important;bottom:8mm !important}
   html,body{height:auto;overflow:visible;background:#fff !important;display:block}
   body>*:not(#print-root){display:none !important}
   #print-root{display:block !important}
@@ -274,7 +379,7 @@ body.reading .page{border-radius:0;box-shadow:none}
   .print-table td{padding:0;border:0;vertical-align:top}
   .print-table tfoot{display:table-footer-group}
   /* espace réservé en bas de chaque page, sous le texte */
-  .print-foot-space{height:16mm}
+  .print-foot-space{height:24mm}
   /* le bas de page se pose dans cet espace, sur chaque page */
   #print-root .print-footer{position:fixed;left:0;right:0;bottom:0;height:10mm;font-size:9pt;color:#4B5563;
     border-top:1px solid #D1D5DB;padding-top:2.5mm;background:#fff}
@@ -288,7 +393,7 @@ body.reading .page{border-radius:0;box-shadow:none}
 }
 
 @media (max-width:560px){
-  .app-title small{display:none}
+  .app-title{display:none}
   .hbtn .lbl{display:none}
   .key{height:42px;font-size:24px}
   .workspace{padding:10px 6px 20px}
@@ -300,6 +405,7 @@ body.reading .page{border-radius:0;box-shadow:none}
 <header class="app-header">
   <div class="logo" aria-hidden="true" id="logo"></div>
   <div class="app-title"><b id="app-name">AYNEHA Web Editor</b><small data-i18n="tagline"></small></div>
+  <div class="doc-title"><input id="doc-title" type="text" maxlength="80" autocomplete="off" spellcheck="false" data-i18n-title="titleField"></div>
   <div class="header-actions">
     <button class="hbtn" id="btn-lang" title="FR / EN">FR</button>
     <button class="hbtn" id="btn-help" data-i18n-title="help"><svg data-icon="help"></svg><span class="lbl">Infos+</span></button>
@@ -314,6 +420,14 @@ body.reading .page{border-radius:0;box-shadow:none}
     <span class="ql-formats">
       <button type="button" class="ic-btn" id="tb-undo" data-i18n-title="undo"><svg data-icon="undo"></svg></button>
       <button type="button" class="ic-btn" id="tb-redo" data-i18n-title="redo"><svg data-icon="redo"></svg></button>
+    </span>
+    <span class="ql-formats">
+      <select id="tb-style" class="native-select" data-i18n-title="style">
+        <option value="" data-i18n="styleText"></option>
+        <option value="1" data-i18n="styleH1"></option>
+        <option value="2" data-i18n="styleH2"></option>
+        <option value="3" data-i18n="styleH3"></option>
+      </select>
     </span>
     <span class="ql-formats">
       <button type="button" class="ic-btn wide" id="tb-dir" data-i18n-title="direction"><span class="script" style="font-size:18px" id="dir-glyph"></span><span>/ Abc</span></button>
@@ -343,11 +457,14 @@ body.reading .page{border-radius:0;box-shadow:none}
       <select class="ql-color" data-i18n-title="color"></select>
       <select class="ql-background" data-i18n-title="highlight"></select>
       <select class="ql-align" data-i18n-title="align"></select>
+      <button type="button" class="ql-clean" data-i18n-title="clean"></button>
     </span>
     <span class="ql-formats">
       <button type="button" class="ql-list" value="ordered" data-i18n-title="listNum"></button>
       <button type="button" class="ql-list" value="bullet" data-i18n-title="listBullet"></button>
       <button type="button" class="ql-image" data-i18n-title="image"></button>
+      <button type="button" class="ic-btn" id="tb-table" data-i18n-title="table"><svg data-icon="table"></svg></button>
+      <button type="button" class="ic-btn" id="tb-frise" data-i18n-title="frise"><svg data-icon="frise"></svg></button>
     </span>
     <span class="ql-formats">
       <button type="button" class="ql-bold" data-i18n-title="bold"></button>
@@ -359,8 +476,26 @@ body.reading .page{border-radius:0;box-shadow:none}
     </span>
     <span class="ql-formats">
       <button type="button" class="ic-btn" id="tb-kbd" data-i18n-title="keyboard"><svg data-icon="keyboard"></svg></button>
+      <button type="button" class="ic-btn wide" id="tb-trans" data-i18n-title="transcribe"><span>Abc</span><svg data-icon="arrow"></svg><span class="script" style="font-size:18px" id="trans-glyph"></span></button>
       <button type="button" class="ic-btn" id="tb-read" data-i18n-title="reading"><svg data-icon="read"></svg></button>
       <button type="button" class="ic-btn" id="tb-pdf" data-i18n-title="exportPdf"><svg data-icon="pdf"></svg></button>
+    </span>
+    <span class="ql-formats">
+      <button type="button" class="ic-btn wide" id="tb-zoom-out" data-i18n-title="zoomOut"><span>A−</span></button>
+      <button type="button" class="ic-btn wide" id="tb-zoom-in" data-i18n-title="zoomIn"><span>A+</span></button>
+    </span>
+    <span class="ql-formats table-tools" id="table-tools" hidden>
+      <span class="tt-label" data-i18n="tableLabel"></span>
+      <button type="button" class="ic-btn wide" id="tt-add" data-i18n-title="rowAddTitle"><span data-i18n="rowAdd"></span></button>
+      <button type="button" class="ic-btn wide" id="tt-del" data-i18n-title="rowDelTitle"><span data-i18n="rowDel"></span></button>
+      <select id="tt-sort" class="native-select" data-i18n-title="sortTitle">
+        <option value="" data-i18n="sortPick"></option>
+        <option value="s-asc" data-i18n="sortSAsc"></option>
+        <option value="s-desc" data-i18n="sortSDesc"></option>
+        <option value="o-asc" data-i18n="sortOAsc"></option>
+        <option value="o-desc" data-i18n="sortODesc"></option>
+      </select>
+      <button type="button" class="ic-btn" id="tt-remove" data-i18n-title="tableRemove"><svg data-icon="trash"></svg></button>
     </span>
   </div>
 </div>
@@ -376,19 +511,20 @@ body.reading .page{border-radius:0;box-shadow:none}
 <section class="kbd" id="kbd" aria-label="Clavier AYNEHA">
   <div class="kbd-tabs">
     <button data-kpage="letters" class="on" data-i18n="kLetters"></button>
-    <button data-kpage="digits" data-i18n="kDigits"></button>
+    <button data-kpage="symbols" data-i18n="kDigits"></button>
     <span class="spacer"></span>
     <button id="k-close" data-i18n="kHide"></button>
   </div>
   <div class="variants" id="variants" data-hint=""></div>
   <div class="keys" id="keys"></div>
+  <label class="kbd-only"><input type="checkbox" id="kbd-only"> <span data-i18n="kbdOnly"></span></label>
 </section>
 
 <button class="hbtn primary exit-reading" id="exit-reading"><svg data-icon="close"></svg><span data-i18n="exitReading"></span></button>
 
 <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
-<input type="file" id="file-open" accept=".ayneha,.json,application/json" hidden>
+<input type="file" id="file-open" accept=".ayneha,.json,.txt,application/json,text/plain" hidden>
 <div id="print-root"></div>
 <div id="image-root"></div>
 
@@ -414,7 +550,7 @@ window.EDITOR_CONFIG = {
   appName: "AYNEHA Editor",
   displayName: "AYNEHA Web Editor",
   scriptName: "AYNEHA",
-  version: "1.0.9",
+  version: "1.1.0",
   site: "https://ayneha.org",
   sourceCode: "https://github.com/maigus223/ayneha-web-editor",
   devContact: "contact@ayneha.org",
@@ -437,7 +573,7 @@ window.EDITOR_CONFIG = {
     link: "#0B3D91"
   },
   // Glyphe utilisé comme logo (H)
-  logoChar: "",
+  logoChar: 0xE01E,
 
   /* Lettres de base. code = point de code, lat = repère latin,
      variants = variantes de la même lettre (double, nasalisée,
@@ -474,12 +610,47 @@ window.EDITOR_CONFIG = {
     { code: 0xE01F, lat: "ŋ", variants: [[0xE055, "ŋŋ"], [0xE056, "ŋ muet"]] }
   ],
   digits: [0xE000, 0xE001, 0xE002, 0xE003, 0xE004, 0xE005, 0xE006, 0xE007, 0xE008, 0xE009],
-  punctuation: [[0xE060, "virgule"], [0xE061, "point-virgule"], [0x2E, "point"], [0x3F, "?"], [0x21, "!"], [0x3A, ":"]],
-  // Les mêmes glyphes existent aussi dans le plan 16 (U+10FF7C...) :
-  // on les ramène au bloc U+E000 pour le tri.
-  altRangeStart: 0x10FF7C,
-  altRangeEnd: 0x10FFDD,
-  mainRangeStart: 0xE000,
+  punctuation: [[0xE060, "virgule"], [0xE061, "point-virgule"], [0x2E, "point"], [0x2E2E, "?"], [0x21, "!"], [0x3A, ":"]],
+
+  /* Plages de caractères. Les codes ci-dessus sont les codes de référence de la
+     matrice officielle (U+E000-U+E061). L'éditeur écrit les documents dans la
+     plage actuelle de la police Ayneha Pro, celle du site, du transcripteur et
+     d'AYNEHA School : plan 16 (U+10FF7C-U+10FFDD), même ordre, décalage fixe.
+     Un texte reçu dans l'ancienne plage est converti automatiquement. */
+  legacyRangeStart: 0xE000,
+  legacyRangeEnd: 0xE061,
+  writeRangeStart: 0x10FF7C,
+  writeRangeEnd: 0x10FFDD,
+
+  /* Clavier : même disposition que l'application Android AYNEHA Keyboard
+     (première touche de chaque rangée = touche la plus à droite). Les
+     variantes de chaque lettre (appui long sur Android) viennent des listes
+     vowels / consonants ci-dessus. "bs" = effacer, "enter" = retour à la ligne. */
+  keyboard: {
+    letters: [
+      [0xE020, 0xE00D, 0xE021, 0xE023, 0xE00B, 0xE022, 0xE014, 0xE017, 0xE012, 0xE00E],
+      [0xE01E, 0xE00C, 0xE011, 0xE00A, 0xE010, 0xE01D, 0xE013, 0xE024, 0xE00F, 0xE016],
+      ["bs", 0xE015, 0xE018, 0xE019, 0xE01A, 0xE01B, 0xE01C, 0xE01F, "enter"]
+    ],
+    symbols: [
+      [0xE001, 0xE002, 0xE003, 0xE004, 0xE005, 0xE006, 0xE007, 0xE008, 0xE009, 0xE000],
+      [0xE061, "'", ":", "…", "!", "؟", "»", "«", "(", ")"],
+      ["@", "#", "€", "&", "_", "%", "+", "-", "/", "bs"]
+    ],
+    // Dernière rangée, commune aux deux pages
+    bottom: [0xE060, ".", "space", 0x2E2E, "enter"],
+    // Mot affiché sur la barre d'espace (« ayneha » en AYNEHA)
+    spaceWord: [0xE020, 0xE01B, 0xE011, 0xE021, 0xE01E, 0xE020]
+  },
+
+  // Couleurs proposées pour le texte (comme dans l'ancienne version d'AYNEHA Editor)
+  colors: [
+    ["#18213A", { fr: "Encre", en: "Ink" }],
+    ["#C25F12", { fr: "Orange", en: "Orange" }],
+    ["#2E7A58", { fr: "Vert doum", en: "Doum green" }],
+    ["#B03A24", { fr: "Terre", en: "Earth" }],
+    ["#2B4C8C", { fr: "Bleu", en: "Blue" }]
+  ],
 
   // Dictionnaires disponibles (colonne de droite = AYNEHA)
   dictionaries: [
@@ -488,6 +659,197 @@ window.EDITOR_CONFIG = {
     { id: "nko", label: { fr: "AYNEHA - N'ko", en: "AYNEHA - N'ko" }, other: { fr: "N'ko", en: "N'ko" }, otherDir: "rtl" }
   ]
 };
+</script>
+<script>/* AYNEHA - transcription latin -> AYNEHA, explication des lettres, copie pour WhatsApp.
+   Repris de l'ancienne version d'AYNEHA Editor (v0.3) et du transcripteur officiel,
+   avec les règles du 13 octobre 2026. Écrit dans la plage actuelle (plan 16).
+   Concepteur et créateur : Mahamadou Issiaka MAIGA (MAIGUS)
+   SPDX-License-Identifier: GPL-3.0-or-later */
+(function () {
+  "use strict";
+
+  var CP = {"D0": 1113980, "D1": 1113981, "D2": 1113982, "D3": 1113983, "D4": 1113984, "D5": 1113985, "D6": 1113986, "D7": 1113987, "D8": 1113988, "D9": 1113989, "B": 1113990, "P": 1113991, "M": 1113992, "F": 1113993, "W": 1113994, "D": 1113995, "T": 1113996, "N": 1113997, "L": 1113998, "R": 1113999, "S": 1114000, "Z": 1114001, "SH": 1114002, "TS": 1114003, "J": 1114004, "DJ": 1114005, "GN": 1114006, "Y": 1114007, "G": 1114008, "K": 1114009, "H": 1114010, "NG": 1114011, "A": 1114012, "E": 1114013, "I": 1114014, "O": 1114015, "U": 1114016, "A:d": 1114017, "A:n": 1114018, "E:d": 1114019, "E:n": 1114020, "E:o": 1114021, "I:d": 1114022, "I:n": 1114023, "O:d": 1114024, "O:n": 1114025, "O:o": 1114026, "U:d": 1114027, "U:n": 1114028, "B:d": 1114029, "B:m": 1114030, "P:d": 1114031, "P:m": 1114032, "M:d": 1114033, "M:m": 1114034, "F:d": 1114035, "F:m": 1114036, "W:d": 1114037, "W:m": 1114038, "D:d": 1114039, "D:m": 1114040, "T:d": 1114041, "T:m": 1114042, "N:d": 1114043, "N:m": 1114044, "L:d": 1114045, "L:m": 1114046, "R:d": 1114047, "R:m": 1114048, "S:d": 1114049, "S:m": 1114050, "Z:d": 1114051, "Z:m": 1114052, "SH:d": 1114053, "TS:d": 1114054, "J:d": 1114055, "DJ:d": 1114056, "DJ:m": 1114057, "GN:d": 1114058, "Y:d": 1114059, "Y:m": 1114060, "G:d": 1114061, "G:m": 1114062, "K:d": 1114063, "K:m": 1114064, "NG:d": 1114065, "NG:m": 1114066, "acc:nA": 1114067, "acc:nE": 1114068, "acc:nI": 1114069, "acc:nO": 1114070, "acc:nU": 1114071, "acc:oE": 1114072, "acc:oO": 1114073, "acc:d": 1114074, "acc:m": 1114075, ",": 1114076, ";": 1114077};
+  var LATIN = {"A": {"label": "A", "son": "a comme dans « papa »", "epel": "a", "lat": "a"}, "E": {"label": "E", "son": "é comme dans « été »", "epel": "e", "lat": "e"}, "I": {"label": "I", "son": "i comme dans « lit »", "epel": "i", "lat": "i"}, "O": {"label": "O", "son": "o comme dans « mot »", "epel": "o", "lat": "o"}, "U": {"label": "U", "son": "ou comme dans « loup »", "epel": "u", "lat": "u"}, "B": {"label": "B", "son": "b comme dans « bol »", "epel": "ba", "lat": "b"}, "P": {"label": "P", "son": "p comme dans « pain »", "epel": "pa", "lat": "p"}, "M": {"label": "M", "son": "m comme dans « mur »", "epel": "ma", "lat": "m"}, "F": {"label": "F", "son": "f comme dans « fer »", "epel": "fa", "lat": "f"}, "W": {"label": "W", "son": "w comme dans « oui »", "epel": "wa", "lat": "w"}, "D": {"label": "D", "son": "d comme dans « dé »", "epel": "da", "lat": "d"}, "T": {"label": "T", "son": "t comme dans « tas »", "epel": "ta", "lat": "t"}, "N": {"label": "N", "son": "n comme dans « nid »", "epel": "na", "lat": "n"}, "L": {"label": "L", "son": "l comme dans « lac »", "epel": "la", "lat": "l"}, "R": {"label": "R", "son": "r roulé", "epel": "ra", "lat": "r"}, "S": {"label": "S", "son": "s toujours sourd, comme dans « sel »", "epel": "sa", "lat": "s"}, "Z": {"label": "Z", "son": "z comme dans « zèbre »", "epel": "za", "lat": "z"}, "SH": {"label": "Ʃ", "son": "ch comme dans « chat »", "epel": "sha", "lat": "sh"}, "TS": {"label": "TƩ", "son": "tch comme dans « tchèque »", "epel": "tcha", "lat": "tch"}, "J": {"label": "J", "son": "j comme dans « jour »", "epel": "ja", "lat": "j"}, "DJ": {"label": "DJ", "son": "dj comme dans « djembé »", "epel": "dja", "lat": "dj"}, "GN": {"label": "Ɲ", "son": "gn comme dans « agneau »", "epel": "ɲa", "lat": "ɲ"}, "Y": {"label": "Y", "son": "y comme dans « yeux »", "epel": "ya", "lat": "y"}, "G": {"label": "G", "son": "g toujours dur, comme dans « gare »", "epel": "ga", "lat": "g"}, "K": {"label": "K", "son": "k comme dans « kilo »", "epel": "ka", "lat": "k"}, "H": {"label": "H", "son": "h toujours prononcé (aspiré)", "epel": "ha", "lat": "h"}, "NG": {"label": "Ŋ", "son": "ng comme dans l'anglais « sing »", "epel": "ŋa", "lat": "ŋ"}};
+
+  function ch(name) { return String.fromCodePoint(CP[name]); }
+
+  /* ---------- Chiffres ---------- */
+  function digits(str) {
+    return String(str).replace(/[0-9]/g, function (d) { return ch("D" + d); });
+  }
+
+  /* ---------- Transcription latin -> AYNEHA ----------
+     Reprise du transcripteur web officiel, avec les règles de l'auteur
+     du 13 octobre 2026 (déjà appliquées dans AYNEHA School) :
+       - « gn » + voyelle s'écrit G muette + N + voyelle (et non plus Ɲ) ;
+       - « ng » s'écrit N muette + G ; Ŋ s'obtient seulement avec la lettre ŋ ;
+       - è = ɛ et ô = ɔ (E et O ouverts). */
+  var SINGLE_CONS = {
+    b: "B", p: "P", m: "M", f: "F", w: "W", v: "W", d: "D", t: "T", n: "N", l: "L",
+    r: "R", s: "S", z: "Z", c: "TS", j: "J", y: "Y", g: "G", k: "K", h: "H",
+    "š": "SH", "ŋ": "NG", "ɲ": "GN"
+  };
+  var VOWEL_LETTERS = ["a", "e", "i", "o", "u"];
+  var OPEN_VOWEL_MAP = { "ɛ": "E", "ɔ": "O" };
+  var DIRECT_NASAL = { "ã": "A", "ẽ": "E", "ĩ": "I", "õ": "O", "ũ": "U" };
+  var SPECIAL = ["š", "ŋ", "ɲ", "ɛ", "ɔ", "ã", "ẽ", "ĩ", "õ", "ũ"];
+
+  function isLetter(c) {
+    if (!c) return false;
+    c = c.toLowerCase();
+    return /[a-z]/.test(c) || SPECIAL.indexOf(c) >= 0;
+  }
+  function isVowel(c) {
+    if (!c) return false;
+    c = c.toLowerCase();
+    return VOWEL_LETTERS.indexOf(c) >= 0 || c === "ɛ" || c === "ɔ" || DIRECT_NASAL[c] !== undefined;
+  }
+
+  function tokenize(word) {
+    var w = Array.from(word.toLowerCase());
+    var raw = Array.from(word);
+    var n = w.length, i = 0, tokens = [];
+    function at(k) { return k < n ? w[k] : ""; }
+    function cons(len, name) {
+      var a = w.slice(i, i + len).join(""), b = w.slice(i + len, i + 2 * len).join("");
+      if (a === b) { tokens.push({ t: "C", b: name, m: "d", r: raw.slice(i, i + 2 * len).join("") }); i += 2 * len; }
+      else { tokens.push({ t: "C", b: name, m: null, r: raw.slice(i, i + len).join("") }); i += len; }
+    }
+    while (i < n) {
+      var c0 = at(i), c1 = at(i + 1), c2 = at(i + 2);
+      if (DIRECT_NASAL[c0]) { tokens.push({ t: "V", b: DIRECT_NASAL[c0], m: "n", r: raw[i] }); i++; continue; }
+      if (OPEN_VOWEL_MAP[c0]) {
+        if (c1 === c0) { tokens.push({ t: "V", b: OPEN_VOWEL_MAP[c0], m: "o", r: raw[i] + raw[i + 1] }); i += 2; }
+        else { tokens.push({ t: "V", b: OPEN_VOWEL_MAP[c0], m: "o", r: raw[i] }); i++; }
+        continue;
+      }
+      if (c0 === "t" && c1 === "c" && c2 === "h") { cons(3, "TS"); continue; }
+      if (c0 === "s" && c1 === "h") { cons(2, "SH"); continue; }
+      if (c0 === "d" && c1 === "j") { cons(2, "DJ"); continue; }
+      if (c0 === "n" && c1 === "y" && isVowel(c2)) { cons(2, "GN"); continue; }
+      if (c0 === "n" && c1 === "i" && isVowel(c2) && c2 !== "i") { cons(2, "GN"); continue; }
+      if (c0 === "d" && c1 === "i" && isVowel(c2) && c2 !== "i") { cons(2, "DJ"); continue; }
+      if (VOWEL_LETTERS.indexOf(c0) >= 0) {
+        var v = c0.toUpperCase();
+        if (c1 === c0) { tokens.push({ t: "V", b: v, m: "d", r: raw[i] + raw[i + 1] }); i += 2; continue; }
+        if (c1 === "n") {
+          var finalLong = (i + 2 === n) && n > 3;
+          if (c2 !== "n" && !isVowel(c2) && !finalLong) {
+            tokens.push({ t: "V", b: v, m: "n", r: raw[i] + raw[i + 1] }); i += 2; continue;
+          }
+        }
+        tokens.push({ t: "V", b: v, m: null, r: raw[i] }); i++; continue;
+      }
+      if (SINGLE_CONS[c0]) {
+        var cn = SINGLE_CONS[c0];
+        if (c1 === c0) { tokens.push({ t: "C", b: cn, m: "d", r: raw[i] + raw[i + 1] }); i += 2; }
+        else { tokens.push({ t: "C", b: cn, m: null, r: raw[i] }); i++; }
+        continue;
+      }
+      i++;
+    }
+    for (var k = 0; k < tokens.length; k++) {
+      var tk = tokens[k];
+      if (tk.t === "C" && tk.m === null) {
+        var nx = tokens[k + 1];
+        if (!nx || nx.t !== "V") tk.m = "m";
+      }
+    }
+    return tokens;
+  }
+
+  function tokenName(tk) {
+    var name = tk.b;
+    if (tk.m === "d" && (CP[tk.b + ":d"])) name = tk.b + ":d";
+    else if (tk.m === "n" && CP[tk.b + ":n"]) name = tk.b + ":n";
+    else if (tk.m === "o" && CP[tk.b + ":o"]) name = tk.b + ":o";
+    else if (tk.m === "m" && CP[tk.b + ":m"]) name = tk.b + ":m";
+    return name;
+  }
+
+  /* Transcrit un texte. Renvoie { text, words } : text en ordre logique
+     (lignes séparées par \n), words = détail mot par mot pour l'explication. */
+  function transcribe(input) {
+    var src = String(input).normalize("NFC")
+      .replace(/ɛ̃/g, "ẽ").replace(/ɔ̃/g, "õ")
+      .replace(/[èê]/g, "ɛ").replace(/[ÈÊ]/g, "Ɛ").replace(/ô/g, "ɔ").replace(/Ô/g, "Ɔ");
+    var words = [];
+    var lines = src.split("\n").map(function (line) {
+      var out = "", buf = "", kind = null;
+      function flush() {
+        if (!buf) return;
+        if (kind === "L") {
+          var tks = tokenize(buf);
+          words.push({ latin: buf, tokens: tks });
+          tks.forEach(function (tk) { out += ch(tokenName(tk)); });
+        } else if (kind === "D") {
+          out += digits(buf);
+        } else {
+          Array.from(buf).forEach(function (c) {
+            if (c === ",") out += ch(",");
+            else if (c === ";") out += ch(";");
+            else if (c === "?") out += "\u2E2E"; // point d'interrogation en miroir (règles v1)
+            else out += c;
+          });
+        }
+        buf = "";
+      }
+      Array.from(line).forEach(function (c) {
+        var k = isLetter(c) ? "L" : (/[0-9]/.test(c) ? "D" : "O");
+        if (k !== kind) { flush(); kind = k; }
+        buf += c;
+      });
+      flush();
+      return out;
+    });
+    return { text: lines.join("\n"), words: words };
+  }
+
+  /* Explication d'un mot, en français simple. */
+  var EN = false;
+  function T(fr, en) { return EN ? en : fr; }
+  function explain(tk, lang) {
+    EN = lang === "en";
+    var MOD_LABEL = EN ? { d: "double", n: "nasalised", o: "open", m: "silent" } : { d: "double", n: "nasalisée", o: "ouverte", m: "muette" };
+    var name = tokenName(tk);
+    var label = LATIN[tk.b] ? LATIN[tk.b].label : tk.b;
+    var why = "";
+    if (tk.t === "V") {
+      if (tk.m === "n" && Array.from(tk.r).length === 1) why = T("voyelle avec tilde : voyelle nasalisée", "vowel with a tilde: nasalised vowel");
+      else if (tk.m === "n") why = T("voyelle suivie d'un n simple : voyelle nasalisée", "vowel followed by a single n: nasalised vowel");
+      else if (tk.m === "d") why = T("voyelle doublée : accent double", "doubled vowel: double diacritic");
+      else if (tk.m === "o") why = T("voyelle ouverte", "open vowel");
+      else why = T("voyelle simple", "plain vowel");
+    } else {
+      if (tk.m === "d") why = T("lettre doublée : accent double", "doubled letter: double diacritic");
+      else if (tk.m === "m") {
+        why = CP[tk.b + ":m"] ? T("pas suivie d'une voyelle : consonne muette", "not followed by a vowel: silent consonant") : T("pas suivie d'une voyelle (cette lettre ne porte pas l'accent muet)", "not followed by a vowel (this letter never takes the silent mark)");
+      } else why = T("suivie d'une voyelle : forme initiale", "followed by a vowel: basic form");
+    }
+    return { glyph: ch(name), raw: tk.r, label: label + (tk.m && name !== tk.b ? " " + MOD_LABEL[tk.m] : ""), why: why };
+  }
+
+  /* Pour coller le texte ailleurs (WhatsApp, Word...) : chaque glyphe AYNEHA est
+     encadré par RLO...PDF, comme dans le clavier Android, pour s'afficher de droite
+     à gauche dans les applications qui ont la police. */
+  function forPaste(text) {
+    return Array.from(text).map(function (c) {
+      var cp = c.codePointAt(0);
+      return (cp >= 0x10FF7C && cp <= 0x10FFDD) ? "‮" + c + "‬" : c;
+    }).join("");
+  }
+
+  /* Ordre visuel d'une ligne (pour le dessin sur canvas, qui ignore bidi-override). */
+  var MIRROR = { "(": ")", ")": "(", "[": "]", "]": "[", "{": "}", "}": "{", "«": "»", "»": "«", "<": ">", ">": "<" };
+  function visualLine(line) {
+    return Array.from(line).reverse().map(function (c) { return MIRROR[c] || c; }).join("");
+  }
+
+  window.Ayneha = {
+    CP: CP, ch: ch, digits: digits, transcribe: transcribe, explain: explain,
+    tokenName: tokenName, forPaste: forPaste, visualLine: visualLine, LATIN: LATIN
+  };
+})();
 </script>
 <script>/* AYNEHA Editor - logique de l'application
    Base : Quill (BSD-3-Clause). Export image : html-to-image (MIT).
@@ -498,6 +860,54 @@ window.EDITOR_CONFIG = {
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var isAndroid = typeof window.AndroidBridge !== 'undefined';
+
+  /* ---------------- Plage de caractères ----------------
+     Les codes de la configuration sont ceux de la matrice (U+E000...). Les
+     documents sont écrits dans la plage actuelle de la police (plan 16,
+     U+10FF7C...), la même que le site, le transcripteur et AYNEHA School. */
+  var SHIFT = C.writeRangeStart - C.legacyRangeStart;
+  function W(code) {
+    return (typeof code === 'number' && code >= C.legacyRangeStart && code <= C.legacyRangeEnd) ? code + SHIFT : code;
+  }
+  (function toWriteRange() {
+    C.vowels.concat(C.consonants).forEach(function (l) {
+      l.code = W(l.code);
+      l.variants.forEach(function (v) { v[0] = W(v[0]); });
+    });
+    C.digits = C.digits.map(W);
+    C.punctuation.forEach(function (p) { p[0] = W(p[0]); });
+    C.logoChar = String.fromCodePoint(W(C.logoChar));
+    var K = C.keyboard;
+    ['letters', 'symbols'].forEach(function (pg) { K[pg] = K[pg].map(function (row) { return row.map(W); }); });
+    K.bottom = K.bottom.map(W);
+    K.spaceWord = K.spaceWord.map(W);
+  })();
+  // Convertit un texte de l'ancienne plage vers la plage actuelle
+  function toWriteText(str) {
+    if (typeof str !== 'string') return str;
+    var out = '', changed = false;
+    for (var i = 0; i < str.length; i++) {
+      var c = str.charCodeAt(i);
+      if (c >= C.legacyRangeStart && c <= C.legacyRangeEnd) { out += String.fromCodePoint(c + SHIFT); changed = true; }
+      else out += str[i];
+    }
+    return changed ? out : str;
+  }
+  function hasLegacy(str) {
+    for (var i = 0; i < str.length; i++) { var c = str.charCodeAt(i); if (c >= C.legacyRangeStart && c <= C.legacyRangeEnd) return true; }
+    return false;
+  }
+  // Documents enregistrés avant la version 1.1.0 : texte, descriptions d'images, dictionnaires
+  function migrateDoc(d) {
+    if (!d) return d;
+    if (d.delta && d.delta.ops) d.delta.ops.forEach(function (op) {
+      if (typeof op.insert === 'string') op.insert = toWriteText(op.insert);
+      else if (op.insert && op.insert.image && typeof op.insert.image === 'object') op.insert.image.cap = toWriteText(op.insert.image.cap || '');
+    });
+    if (d.rows) d.rows.forEach(function (r) { r.s = toWriteText(r.s); r.o = toWriteText(r.o); });
+    if (d.title) d.title = toWriteText(d.title);
+    return d;
+  }
 
   /* ---------------- Thème ---------------- */
   (function applyTheme() {
@@ -516,18 +926,18 @@ window.EDITOR_CONFIG = {
     fr: {
       tagline: "Écrire en " + C.scriptName + ", hors ligne", help: "Infos+ : à quoi sert chaque bouton", menu: "Menu fichier", file: "Fichier",
       undo: "Annuler", redo: "Rétablir", direction: "Sens de la ligne : " + C.scriptName + " (droite à gauche) ou latin (gauche à droite)",
-      flip: "Retourner l'ordre des lignes sélectionnées (texte collé à l'envers)", pasteFlipped: "Texte retourné pour WhatsApp détecté : remis dans le bon ordre", flipped: "Ordre des lignes retourné",
+      flip: "Retourner l'ordre des lignes sélectionnées (texte collé à l'envers)", pasteFlipped: "Texte retourné pour WhatsApp détecté : remis dans le bon ordre", flipped: "Ordre des lignes retourné", pasteLegacy: "Ancienne plage de caractères AYNEHA convertie",
       size: "Taille du texte (12 à 72)", sizeDown: "Diminuer la taille de 1", sizeUp: "Augmenter la taille de 1", sizePresets: "Tailles toutes prêtes", color: "Couleur du texte", highlight: "Surligner", align: "Alignement",
       listNum: "Liste numérotée", listBullet: "Liste à puces", image: "Insérer une image",
       bold: "Gras (usage artistique)", italic: "Italique (usage artistique)",
       verse: "Insérer le numéro de verset suivant", verseReset: "Remettre le compteur de versets à 1",
       keyboard: "Clavier " + C.scriptName, reading: "Mode lecture (plein écran)", exportPdf: "Exporter en PDF",
-      kLetters: "Lettres", kDigits: "Chiffres", kHide: "Masquer", exitReading: "Quitter la lecture",
+      kLetters: "Lettres", kDigits: "Chiffres et signes", kbdOnly: "Masquer le clavier du téléphone (taper seulement avec ce clavier)", kHide: "Masquer", exitReading: "Quitter la lecture",
       variantsHint: "Touchez une lettre : ses variantes s'affichent ici",
       placeholder: "Écrivez ou collez votre texte " + C.scriptName + " ici...",
       newText: "Nouveau document", newTextSub: "Texte mis en forme, de droite à gauche",
       newDict: "Nouveau dictionnaire", newDictSub: "Deux colonnes liées, tri " + C.scriptName + " ou latin",
-      open: "Ouvrir un document", openSub: "Fichier .ayneha enregistré avec cet outil",
+      open: "Ouvrir un document", openSub: "Fichier .ayneha (nouvelle ou ancienne version) ou .txt",
       save: "Enregistrer", saveSub: "Fichier .ayneha sur cet appareil, pour le rouvrir plus tard",
       exportPdfSub: "Police " + C.scriptName + " incluse, lisible partout",
       exportImage: "Exporter en image", exportImageSub: "PNG à partager sur les réseaux",
@@ -546,24 +956,42 @@ window.EDITOR_CONFIG = {
       kbdTarget: "Placez d'abord le curseur dans le texte ou dans une case.",
       helpTitle: "Infos+ : le mode d'emploi", privacyTitle: "Confidentialité et licences",
       by: "By MAIGUS",
-      authorLabel: "Votre nom complet ou pseudo (bas de page)", authorPlaceholder: "Ex. : Mahamadou Issiaka Maïga",
-      authorHelp: "Affiché à gauche du bas de page de vos documents, à l'écran, en PDF et en image. 50 caractères maximum."
+      titleField: "Titre du document (touchez pour le changer)",
+      style: "Style du paragraphe", styleText: "Texte", styleH1: "Titre", styleH2: "Sous-titre", styleH3: "Petit titre",
+      clean: "Effacer la mise en forme (gomme)", table: "Insérer un tableau dictionnaire (AYNEHA - sens)", frise: "Insérer une frise de séparation",
+      transcribe: "Transcrire depuis le latin", zoomOut: "Réduire l'affichage (ne change pas le document)", zoomIn: "Agrandir l'affichage (ne change pas le document)",
+      tableLabel: "Tableau", rowAdd: "+ ligne", rowDel: "− ligne", rowAddTitle: "Ajouter une ligne sous la ligne actuelle", rowDelTitle: "Supprimer la ligne actuelle",
+      sortTitle: "Trier les lignes (chaque mot reste avec son sens)", sortPick: "Trier…", sortSAsc: "AYNEHA, ordre AYNEHA ↑", sortSDesc: "AYNEHA, ordre AYNEHA ↓",
+      sortOAsc: "Sens, ordre alphabétique A → Z", sortODesc: "Sens, ordre alphabétique Z → A", tableRemove: "Supprimer le tableau",
+      tableHeadMeaning: "Sens", tableInText: "Placez d'abord le curseur dans une ligne vide ou à la fin d'une ligne.", sorted: "Tableau trié",
+      transTitle: "Transcrire depuis le latin", transLabel: "Tapez en latin (orthographe songhay) :", transInsert: "Insérer dans le document",
+      transWhy: "Pourquoi ?", transNote: "Règles du transcripteur officiel AYNEHA, avec les règles du 13 octobre 2026 (gn, ng, è = ɛ, ô = ɔ).", transDone: "Texte inséré",
+      stats: "Statistiques", statsSub: "Mots, glyphes, lettres les plus fréquentes", sWords: "mots", sGlyphs: "glyphes AYNEHA", sParas: "paragraphes", sLatin: "lettres latines",
+      sFreq: "Lettres AYNEHA les plus fréquentes (toutes variantes comprises) :", sNone: "Aucune lettre AYNEHA dans ce document pour l'instant.",
+      exportHtml: "Exporter en page web", exportHtmlSub: ".html avec la police incluse, s'ouvre partout", htmlDone: "Page web enregistrée : elle s'ouvre partout, police comprise.",
+      exportWord: "Exporter pour Word (expérimental)", exportWordSub: ".doc - la police AYNEHA doit être installée, Word peut mal ranger les glyphes",
+      wordDone: "Fichier Word enregistré (expérimental) : la police AYNEHA doit être installée sur l'ordinateur.",
+      copyWa: "Copier pour WhatsApp", copyWaSub: "Lisible chez les personnes qui ont la police AYNEHA", copyWaDone: "Copié. Collez-le dans WhatsApp : lisible chez les personnes qui ont la police AYNEHA. Pour tout le monde, préférez l'image.",
+      copyFail: "La copie automatique est refusée par ce navigateur.", txtOpened: "Fichier texte ouvert dans un nouvel onglet", oldOpened: "Document de l'ancienne version ouvert",
+      welcomeTitle: "Bienvenue", page: "Page",
+      welcomeIntro: "Document d'exemple, à modifier ou à effacer. Écrivez avec le clavier AYNEHA (bouton clavier de la barre d'outils) ou transcrivez depuis le latin (bouton Abc).",
+      welcomeLex: "Petit lexique", welcomeNum: "Les nombres"
     },
     en: {
       tagline: "Write in " + C.scriptName + ", offline", help: "Infos+: what each button does", menu: "File menu", file: "File",
       undo: "Undo", redo: "Redo", direction: "Line direction: " + C.scriptName + " (right to left) or Latin (left to right)",
-      flip: "Reverse the order of the selected lines (text pasted backwards)", pasteFlipped: "Text reversed for WhatsApp detected: put back in the right order", flipped: "Line order reversed",
+      flip: "Reverse the order of the selected lines (text pasted backwards)", pasteFlipped: "Text reversed for WhatsApp detected: put back in the right order", flipped: "Line order reversed", pasteLegacy: "Old AYNEHA character range converted",
       size: "Text size (12 to 72)", sizeDown: "Decrease size by 1", sizeUp: "Increase size by 1", sizePresets: "Ready-made sizes", color: "Text colour", highlight: "Highlight", align: "Alignment",
       listNum: "Numbered list", listBullet: "Bulleted list", image: "Insert an image",
       bold: "Bold (artistic use)", italic: "Italic (artistic use)",
       verse: "Insert the next verse number", verseReset: "Reset the verse counter to 1",
       keyboard: C.scriptName + " keyboard", reading: "Reading mode (full screen)", exportPdf: "Export to PDF",
-      kLetters: "Letters", kDigits: "Digits", kHide: "Hide", exitReading: "Exit reading",
+      kLetters: "Letters", kDigits: "Digits and signs", kbdOnly: "Hide the phone keyboard (type only with this keyboard)", kHide: "Hide", exitReading: "Exit reading",
       variantsHint: "Tap a letter: its variants appear here",
       placeholder: "Type or paste your " + C.scriptName + " text here...",
       newText: "New document", newTextSub: "Formatted text, right to left",
       newDict: "New dictionary", newDictSub: "Two linked columns, " + C.scriptName + " or Latin sorting",
-      open: "Open a document", openSub: ".ayneha file saved with this tool",
+      open: "Open a document", openSub: ".ayneha file (new or old version) or .txt",
       save: "Save", saveSub: ".ayneha file on this device, to reopen later",
       exportPdfSub: C.scriptName + " font included, readable anywhere",
       exportImage: "Export as image", exportImageSub: "PNG to share on social media",
@@ -582,8 +1010,26 @@ window.EDITOR_CONFIG = {
       kbdTarget: "First place the cursor in the text or in a cell.",
       helpTitle: "Infos+: user guide", privacyTitle: "Privacy and licences",
       by: "By MAIGUS",
-      authorLabel: "Your full name or nickname (footer)", authorPlaceholder: "E.g.: Mahamadou Issiaka Maïga",
-      authorHelp: "Shown on the left of your documents' footer, on screen, in PDF and in images. 50 characters maximum."
+      titleField: "Document title (tap to change it)",
+      style: "Paragraph style", styleText: "Text", styleH1: "Title", styleH2: "Subtitle", styleH3: "Small title",
+      clean: "Clear formatting (eraser)", table: "Insert a dictionary table (AYNEHA - meaning)", frise: "Insert a separator frieze",
+      transcribe: "Transcribe from Latin", zoomOut: "Zoom out (does not change the document)", zoomIn: "Zoom in (does not change the document)",
+      tableLabel: "Table", rowAdd: "+ row", rowDel: "− row", rowAddTitle: "Add a row below the current row", rowDelTitle: "Delete the current row",
+      sortTitle: "Sort the rows (each word stays with its meaning)", sortPick: "Sort…", sortSAsc: "AYNEHA, AYNEHA order ↑", sortSDesc: "AYNEHA, AYNEHA order ↓",
+      sortOAsc: "Meaning, alphabetical A → Z", sortODesc: "Meaning, alphabetical Z → A", tableRemove: "Delete the table",
+      tableHeadMeaning: "Meaning", tableInText: "First place the cursor on an empty line or at the end of a line.", sorted: "Table sorted",
+      transTitle: "Transcribe from Latin", transLabel: "Type in Latin (Songhay spelling):", transInsert: "Insert into the document",
+      transWhy: "Why?", transNote: "Rules of the official AYNEHA transcriber, with the rules of 13 October 2026 (gn, ng, è = ɛ, ô = ɔ).", transDone: "Text inserted",
+      stats: "Statistics", statsSub: "Words, glyphs, most frequent letters", sWords: "words", sGlyphs: "AYNEHA glyphs", sParas: "paragraphs", sLatin: "Latin letters",
+      sFreq: "Most frequent AYNEHA letters (all variants included):", sNone: "No AYNEHA letter in this document yet.",
+      exportHtml: "Export as web page", exportHtmlSub: ".html with the font included, opens anywhere", htmlDone: "Web page saved: it opens anywhere, font included.",
+      exportWord: "Export for Word (experimental)", exportWordSub: ".doc - the AYNEHA font must be installed, Word may misplace glyphs",
+      wordDone: "Word file saved (experimental): the AYNEHA font must be installed on the computer.",
+      copyWa: "Copy for WhatsApp", copyWaSub: "Readable by people who have the AYNEHA font", copyWaDone: "Copied. Paste it in WhatsApp: readable by people who have the AYNEHA font. For everyone, prefer the image.",
+      copyFail: "Automatic copy is refused by this browser.", txtOpened: "Text file opened in a new tab", oldOpened: "Document from the old version opened",
+      welcomeTitle: "Welcome", page: "Page",
+      welcomeIntro: "Sample document, to edit or delete. Write with the AYNEHA keyboard (keyboard button in the toolbar) or transcribe from Latin (Abc button).",
+      welcomeLex: "Small lexicon", welcomeNum: "Numbers"
     }
   };
   var lang = 'fr';
@@ -613,6 +1059,14 @@ window.EDITOR_CONFIG = {
     shield: '<path d="M12 3 4.5 6v6c0 4.5 3.2 7.8 7.5 9 4.3-1.2 7.5-4.5 7.5-9V6z"/><path d="m9 12 2 2 4-4"/>',
     dir: '<path d="M20 7H6M10 3 6 7l4 4M4 17h14M14 13l4 4-4 4"/>',
     flip: '<path d="M7 4v16M17 4v16M3 8l4-4 4 4M13 16l4 4 4-4"/>',
+    table: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M12 9v11M3 14.5h18"/>',
+    frise: '<path d="M3 12h3M9 12h3M15 12h3" stroke-width="2.6"/>',
+    arrow: '<path d="M5 12h12M13 8l4 4-4 4"/>',
+    trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+    stats: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+    web: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
+    word: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M8 12l1.5 6 2.5-5 2.5 5L16 12"/>',
+    copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/>',
     backspace: '<path d="M21 6H9l-6 6 6 6h12z"/><path d="m12 9 6 6M18 9l-6 6"/>',
     enter: '<path d="M20 5v6a3 3 0 0 1-3 3H5"/><path d="m9 10-4 4 4 4"/>'
   };
@@ -640,10 +1094,7 @@ window.EDITOR_CONFIG = {
     });
     C.digits.forEach(function (d, i) { RANK[d] = [500 + i, 0]; });
   })();
-  function normCp(cp) {
-    if (cp >= C.altRangeStart && cp <= C.altRangeEnd) return cp - C.altRangeStart + C.mainRangeStart;
-    return cp;
-  }
+  function normCp(cp) { return W(cp); }
   function collKeys(str) {
     var p = [], s = [];
     Array.from(str.trim()).forEach(function (ch) {
@@ -667,7 +1118,7 @@ window.EDITOR_CONFIG = {
   }
   function isScriptChar(cp) {
     cp = normCp(cp);
-    return cp >= C.mainRangeStart && cp <= C.mainRangeStart + 0xFF;
+    return cp >= C.writeRangeStart && cp <= C.writeRangeEnd;
   }
 
   /* ---------------- Stockage local (IndexedDB) ---------------- */
@@ -783,14 +1234,35 @@ window.EDITOR_CONFIG = {
   // Toutes les tailles de 12 à 72, par pas de 1
   Size.whitelist = []; for (var _z = 12; _z <= 72; _z++) Size.whitelist.push(_z + 'px');
   Quill.register(Size, true);
+  // Frise : ligne de séparation décorative orange
+  var BlockEmbed = Quill.import('blots/block/embed');
+  class Frise extends BlockEmbed {}
+  Frise.blotName = 'frise'; Frise.tagName = 'HR'; Frise.className = 'frise';
+  Quill.register(Frise, true);
+  // Couleurs proposées : celles de la configuration (comme dans l'ancienne version)
+  (function fillColors() {
+    var sel = $('#toolbar select.ql-color');
+    if (!sel) return;
+    sel.innerHTML = '';
+    var def = document.createElement('option'); def.setAttribute('selected', ''); sel.appendChild(def);
+    C.colors.forEach(function (c) { var o = document.createElement('option'); o.value = c[0]; sel.appendChild(o); });
+  })();
+  // Les listes déroulantes simples (style, tri) sont mises de côté pendant la création
+  // de l'éditeur, sinon Quill les transforme en menus à icônes vides.
+  var nativeSelects = $$('#toolbar select.native-select').map(function (sel) {
+    var ph = document.createElement('span'); sel.parentNode.replaceChild(ph, sel); return [sel, ph];
+  });
   var quill = new Quill('#editor', {
     theme: 'snow',
     placeholder: t('placeholder'),
     modules: {
       toolbar: { container: '#toolbar', handlers: { image: imageHandler } },
-      history: { delay: 700, maxStack: 400, userOnly: true }
+      history: { delay: 700, maxStack: 400, userOnly: true },
+      table: true
     }
   });
+  nativeSelects.forEach(function (x) { x[1].parentNode.replaceChild(x[0], x[1]); });
+  var tableModule = quill.getModule('table');
   var lastRange = { index: 0, length: 0 };
   var lastTarget = 'editor';
   quill.on('selection-change', function (r) {
@@ -800,8 +1272,9 @@ window.EDITOR_CONFIG = {
   });
   var autoDirTimer = null;
   quill.on('text-change', function (delta, old, source) {
-    if (source === 'user') { markDirty(); clearTimeout(autoDirTimer); autoDirTimer = setTimeout(function () { autoDirection(); normalizeImages(); fitLines(); }, 250); }
+    if (source === 'user') { markDirty(); clearTimeout(autoDirTimer); autoDirTimer = setTimeout(function () { autoDirection(); normalizeImages(); fitLines(); schedulePaginate(); }, 250); }
     else requestAnimationFrame(fitLines);
+    schedulePaginate();
   });
   quill.on('editor-change', updateToolbarState);
 
@@ -811,7 +1284,8 @@ window.EDITOR_CONFIG = {
   function autoDirection() {
     var lines = quill.getLines(0, quill.getLength());
     lines.forEach(function (line) {
-      var fmt = line.formats();
+      if (line.statics.blotName === 'frise' || line.statics.blotName === 'image') return;
+      var fmt = line.formats() || {};
       var idx = quill.getIndex(line);
       var txt = quill.getText(idx, line.length());
       var script = 0, latin = 0;
@@ -881,6 +1355,9 @@ window.EDITOR_CONFIG = {
     if (!r) return;
     var f = quill.getFormat(r);
     $('#tb-dir').classList.toggle('on', f.direction === 'rtl');
+    $('#tb-style').value = f.header ? String(f.header) : '';
+    var inTable = !!(tableModule && tableModule.getTable(r)[0]);
+    $('#table-tools').hidden = !inTable;
   }
   function imageHandler() {
     var inp = document.createElement('input');
@@ -915,7 +1392,8 @@ window.EDITOR_CONFIG = {
   }
 
   /* ---------------- Page A4 : même mise en page à l'écran et en PDF ---------------- */
-  var pageZoom = 1;
+  var pageZoom = 1, userZoom = 1;
+  try { userZoom = Math.max(0.5, Math.min(2.5, parseFloat(localStorage.getItem('editor.zoom')) || 1)); } catch (e) {}
   (function setupPage() {
     var page = $('#page'), wrap = document.createElement('div'); wrap.id = 'page-wrap';
     page.parentNode.insertBefore(wrap, page); wrap.appendChild(page);
@@ -925,14 +1403,85 @@ window.EDITOR_CONFIG = {
     var cs = getComputedStyle(ws);
     var avail = ws.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     var pw = page.offsetWidth;
-    pageZoom = Math.min(1, avail / pw);
-    page.style.transform = pageZoom < 1 ? 'scale(' + pageZoom + ')' : '';
+    pageZoom = Math.min(1, avail / pw) * userZoom;
+    page.style.transform = pageZoom !== 1 ? 'scale(' + pageZoom + ')' : '';
     wrap.style.width = (pw * pageZoom) + 'px';
     wrap.style.height = (page.offsetHeight * pageZoom) + 'px';
     if (typeof placeImgBox === 'function' && imgSel) placeImgBox();
   }
   window.addEventListener('resize', fitPage);
   if (window.ResizeObserver) new ResizeObserver(function () { fitPage(); }).observe($('#page'));
+
+  /* ---------------- Pages comme dans Word ----------------
+     Feuille A4 : marge du haut 14 mm, zone de texte 259 mm, bas de page 16 mm,
+     marge du bas 8 mm. Un paragraphe (ou un élément de liste, une image, un
+     tableau) qui ne tient plus en bas d'une page passe en entier au début de la
+     page suivante. Le PDF est coupé exactement aux mêmes endroits. */
+  var MM = 96 / 25.4;
+  var PG = { top: 14 * MM, body: 259 * MM, foot: 16 * MM, bottom: 8 * MM, height: 297 * MM, gap: 16 };
+  PG.period = PG.height + PG.gap;
+  var pagin = { assign: [], tall: [], count: 1 };
+  var pushStyle = document.createElement('style'); pushStyle.id = 'page-push'; document.head.appendChild(pushStyle);
+  var bands = document.createElement('div'); bands.id = 'page-bands'; bands.setAttribute('aria-hidden', 'true');
+  $('#text-view').insertBefore(bands, $('#text-view').firstChild);
+  function pageBlocks(root) {
+    var out = [];
+    Array.prototype.forEach.call(root.children, function (el, i) {
+      if (el.tagName === 'OL' || el.tagName === 'UL') {
+        Array.prototype.forEach.call(el.children, function (li, j) { out.push({ el: li, sel: '> :nth-child(' + (i + 1) + ') > :nth-child(' + (j + 1) + ')' }); });
+      } else out.push({ el: el, sel: '> :nth-child(' + (i + 1) + ')' });
+    });
+    return out;
+  }
+  function paginate() {
+    var d = activeDoc();
+    if (!d || d.type !== 'text') return;
+    pushStyle.textContent = '';
+    var blocks = pageBlocks(quill.root), shift = 0, rules = [], assign = [], tall = [], last = PG.top;
+    blocks.forEach(function (b) {
+      var top = b.el.offsetTop + shift, h = b.el.offsetHeight;
+      var k = Math.floor(top / PG.period), cs = k * PG.period + PG.top, ce = cs + PG.body, push = 0;
+      if (top < cs - 0.5) push = cs - top;                                   // tombé dans la marge du haut
+      else if (top > ce - 1) push = (k + 1) * PG.period + PG.top - top;      // tombé dans le bas de page
+      else if (top + h > ce + 0.5 && top > cs + 0.5 && h <= PG.body) push = (k + 1) * PG.period + PG.top - top;
+      if (push > 0.5) {
+        var mt = parseFloat(getComputedStyle(b.el).marginTop) || 0;
+        rules.push('#editor .ql-editor ' + b.sel + '{margin-top:' + (mt + push).toFixed(2) + 'px !important}');
+        shift += push; top += push;
+      }
+      var pg = Math.floor(top / PG.period);
+      assign.push(pg);
+      tall.push(h > PG.body);
+      last = Math.max(last, top + h);
+    });
+    var n = Math.max(1, Math.floor((last - 1) / PG.period) + 1);
+    rules.push('#editor .ql-editor{min-height:' + (n * PG.period - PG.gap).toFixed(2) + 'px}');
+    pushStyle.textContent = rules.join('\n');
+    pagin = { assign: assign, tall: tall, count: n };
+    drawBands(n);
+    fitPage();
+  }
+  var bandsKey = '';
+  function drawBands(n) {
+    var key = n + '|' + author + '|' + lang;
+    if (key === bandsKey) return;
+    bandsKey = key; bands.innerHTML = '';
+    for (var k = 0; k < n; k++) {
+      var f = document.createElement('div'); f.className = 'band-foot';
+      f.style.top = (k * PG.period + PG.top + PG.body) + 'px'; f.style.height = PG.foot + 'px';
+      f.appendChild(footerNode(k + 1));
+      bands.appendChild(f);
+      if (k < n - 1) {
+        var g = document.createElement('div'); g.className = 'band-gap';
+        g.style.top = (k * PG.period + PG.height) + 'px'; g.style.height = PG.gap + 'px';
+        bands.appendChild(g);
+      }
+    }
+  }
+  var paginTimer = null;
+  function schedulePaginate() { clearTimeout(paginTimer); paginTimer = setTimeout(paginate, 120); }
+  quill.root.addEventListener('load', function (e) { if (e.target.tagName === 'IMG') schedulePaginate(); }, true);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedulePaginate);
 
   /* ---------------- Déplacer et redimensionner les images ---------------- */
   var imgSel = null;
@@ -1157,7 +1706,7 @@ window.EDITOR_CONFIG = {
   window.__capChanged = function () { markDirty(); };
   window.__capFocus = function (inp) {
     lastTarget = inp; hideImgBox();
-    if (document.body.classList.contains('kbd-open')) inp.setAttribute('inputmode', 'none'); else inp.removeAttribute('inputmode');
+    if (document.body.classList.contains('kbd-open') && kbdOnly) inp.setAttribute('inputmode', 'none'); else inp.removeAttribute('inputmode');
   };
   function refreshCapPlaceholders() { $$('input.img-cap', quill.root).forEach(function (i) { i.setAttribute('placeholder', window.__capPlaceholder()); }); }
   // Une image collée depuis ailleurs devient une image AYNEHA avec sa description
@@ -1174,7 +1723,7 @@ window.EDITOR_CONFIG = {
   var MIRROR = { '(': ')', ')': '(', '[': ']', ']': '[', '{': '}', '}': '{', '<': '>', '>': '<' };
   function isPunct(ch) {
     var cp = normCp(ch.codePointAt(0));
-    return cp === 0xE060 || cp === 0xE061 || '.,;:!?⸮…'.indexOf(ch) >= 0;
+    return cp === W(0xE060) || cp === W(0xE061) || '.,;:!?⸮…'.indexOf(ch) >= 0;
   }
   function unreverseLine(line) {
     return line.split(' ').reverse().map(function (w) {
@@ -1195,18 +1744,35 @@ window.EDITOR_CONFIG = {
     });
     return start > end;
   }
+  var BIDI_MARKS = /[\u202A-\u202E\u2066-\u2069\u200E\u200F]/g;
+  var HAS_MARKS = /[\u202A-\u202E\u2066-\u2069]/;
   quill.root.addEventListener('paste', function (e) {
     var cd = e.clipboardData; if (!cd) return;
     var txt = cd.getData('text/plain');
-    if (!txt || !capHasScript(txt) || !looksReversed(txt)) return;
+    if (!txt) return;
+    var legacy = hasLegacy(txt), marked = HAS_MARKS.test(txt);
+    txt = toWriteText(txt);
+    var reversed = capHasScript(txt) && looksReversed(txt.replace(BIDI_MARKS, ''));
+    if (!legacy && !marked && !reversed) return; // collage ordinaire : l'éditeur s'en charge
     e.preventDefault(); e.stopImmediatePropagation();
-    var fixed = txt.replace(/\r/g, '').split('\n').map(function (l) { return capHasScript(l) ? unreverseLine(l) : l; }).join('\n');
+    var fixed = txt.replace(/\r/g, '').split('\n').map(function (l) {
+      // une ligne encadrée de marques (clavier Android, copie pour WhatsApp) est déjà dans l'ordre de lecture
+      if (HAS_MARKS.test(l)) return l.replace(BIDI_MARKS, '');
+      l = l.replace(BIDI_MARKS, '');
+      return (reversed && capHasScript(l)) ? unreverseLine(l) : l;
+    }).join('\n');
     var r = quill.getSelection(true) || lastRange;
     if (r.length) quill.deleteText(r.index, r.length, 'user');
     quill.insertText(r.index, fixed, 'user');
     quill.setSelection(r.index + fixed.length, 0, 'user');
-    toast(t('pasteFlipped'));
+    if (reversed) toast(t('pasteFlipped'));
+    else if (legacy) toast(t('pasteLegacy'));
   }, true);
+  // Collage depuis une page web : ancienne plage convertie, marques retirées
+  quill.clipboard.addMatcher(Node.TEXT_NODE, function (node, delta) {
+    delta.ops.forEach(function (op) { if (typeof op.insert === 'string') op.insert = toWriteText(op.insert).replace(BIDI_MARKS, ''); });
+    return delta;
+  });
   // Bouton : retourner à la main les lignes sélectionnées
   $('#tb-flip').onclick = function () {
     var r = quill.getSelection(true) || lastRange;
@@ -1282,17 +1848,22 @@ window.EDITOR_CONFIG = {
   // Bas de page en deux parties : nom de l'utilisateur à gauche, lien du site à droite
   var author = '';
   try { author = (localStorage.getItem('editor.author') || '').slice(0, 50); } catch (e) {}
-  function footerNode() {
+  function footerNode(pageNum) {
     var box = document.createElement('div'); box.className = 'foot-split';
     var left = document.createElement('span'); left.className = 'foot-left'; left.textContent = author;
     var a = document.createElement('a'); a.className = 'foot-right lk'; a.href = C.site; a.target = '_blank'; a.rel = 'noopener';
     a.textContent = C.site;
     if (isAndroid) a.addEventListener('click', function (e) { e.preventDefault(); try { AndroidBridge.openExternal(C.site); } catch (x) {} });
-    box.appendChild(left); box.appendChild(a);
+    if (pageNum) {
+      var mid = document.createElement('span'); mid.className = 'foot-num script'; mid.textContent = toScriptNumber(pageNum);
+      mid.title = t('page') + ' ' + pageNum;
+      box.appendChild(left); box.appendChild(mid); box.appendChild(a);
+    } else { box.appendChild(left); box.appendChild(a); }
     return box;
   }
   function refreshFooter() {
     var foot = $('#page-footer'); foot.innerHTML = ''; foot.appendChild(footerNode());
+    bandsKey = ''; if (typeof paginate === 'function') schedulePaginate();
   }
   function setAuthor(v) {
     author = (v || '').replace(/[\r\n]+/g, ' ').slice(0, 50);
@@ -1300,6 +1871,338 @@ window.EDITOR_CONFIG = {
     DB.set('author', author).catch(function () {});
     refreshFooter();
   }
+
+  /* ---------------- Fonctions reprises de l'ancienne version (v0.3) ---------------- */
+  var A = window.Ayneha;
+  var Delta = Quill.import('delta');
+  function tr(latin) { return A.transcribe(latin).text; }
+
+  // Titre du document, directement en haut
+  function refreshTitleField() {
+    var d = activeDoc(), inp = $('#doc-title');
+    if (d && document.activeElement !== inp) inp.value = d.title;
+  }
+  $('#doc-title').addEventListener('input', function () {
+    var d = activeDoc(); if (!d) return;
+    d.title = this.value.trim() || t('untitled');
+    markDirty(); renderTabs();
+    if (d.type === 'dict') { var h = $('#dict-view .dict-head h2'); if (h) h.textContent = d.title; }
+  });
+  $('#doc-title').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); this.blur(); } });
+  $('#doc-title').addEventListener('blur', function () { refreshTitleField(); });
+
+  // Styles de paragraphe : Texte, Titre, Sous-titre, Petit titre
+  $('#tb-style').addEventListener('change', function () {
+    var r = quill.getSelection(true) || lastRange;
+    quill.formatLine(r.index, r.length, 'header', this.value ? +this.value : false, 'user');
+    quill.focus();
+  });
+
+  // Frise de séparation
+  $('#tb-frise').onclick = function () {
+    var d = activeDoc(); if (!d || d.type !== 'text') return;
+    var r = quill.getSelection(true) || lastRange;
+    var line = quill.getLine(r.index)[0], idx = r.index;
+    if (line) { var start = quill.getIndex(line); if (r.index > start) idx = start + line.length(); }
+    quill.insertEmbed(idx, 'frise', true, 'user');
+    quill.setSelection(idx + 1, 0, 'user');
+  };
+
+  // Tableau dictionnaire dans le document (AYNEHA à droite, sens à gauche)
+  $('#tb-table').onclick = function () {
+    var d = activeDoc(); if (!d || d.type !== 'text' || !tableModule) return;
+    var r = quill.getSelection(true) || lastRange;
+    if (tableModule.getTable(r)[0]) return;
+    var line = quill.getLine(r.index)[0];
+    if (line && line.length() > 1) {
+      // le tableau commence sur une nouvelle ligne
+      var end = quill.getIndex(line) + line.length() - 1;
+      quill.insertText(end, '\n', 'user');
+      quill.setSelection(end + 1, 0, 'user');
+    }
+    tableModule.insertTable(4, 2);
+    var tb = tableModule.getTable(quill.getSelection(true))[0];
+    if (tb) {
+      var first = tb.rows()[0];
+      var c0 = first.children.head, c1 = c0 && c0.next;
+      if (c1) quill.insertText(quill.getIndex(c1), t('tableHeadMeaning'), 'user');
+      if (c0) quill.insertText(quill.getIndex(c0), C.scriptName, 'user');
+      var second = tb.rows()[1];
+      if (second) quill.setSelection(quill.getIndex(second.children.head), 0, 'user');
+    }
+    updateToolbarState();
+  };
+  ['#tt-add', '#tt-del', '#tt-remove', '#tb-frise', '#tb-table'].forEach(function (id) {
+    $(id).addEventListener('mousedown', function (e) { e.preventDefault(); });
+  });
+  $('#tt-add').onclick = function () { if (tableModule) { tableModule.insertRowBelow(); markDirty(); } };
+  $('#tt-del').onclick = function () { if (tableModule) { tableModule.deleteRow(); markDirty(); updateToolbarState(); } };
+  $('#tt-remove').onclick = function () { if (tableModule) { tableModule.deleteTable(); markDirty(); updateToolbarState(); } };
+  // Tri : chaque ligne (mot + sens) est déplacée en entier ; la première ligne (en-tête) reste en haut
+  $('#tt-sort').addEventListener('change', function () {
+    var v = this.value; this.value = '';
+    if (!v || !tableModule) return;
+    var tb = tableModule.getTable(quill.getSelection(true) || lastRange)[0]; if (!tb) return;
+    var rows = tb.rows(); if (rows.length < 3) return;
+    var col = v.charAt(0) === 's' ? 0 : 1, dir = v.slice(2) === 'desc' ? -1 : 1;
+    var data = rows.slice(1).map(function (row) {
+      var idx = quill.getIndex(row), len = row.length();
+      var cell = row.children.head; if (col === 1 && cell) cell = cell.next;
+      var txt = cell ? quill.getText(quill.getIndex(cell), Math.max(0, cell.length() - 1)).trim() : '';
+      return { idx: idx, len: len, txt: txt, delta: quill.getContents(idx, len) };
+    });
+    var start = data[0].idx, total = data.reduce(function (a, x) { return a + x.len; }, 0);
+    var sorted = data.slice().sort(function (a, b) {
+      if (!a.txt && !b.txt) return 0; if (!a.txt) return 1; if (!b.txt) return -1;
+      return (col === 0 ? scriptCompare(a.txt, b.txt) : a.txt.localeCompare(b.txt, lang, { sensitivity: 'base', numeric: true })) * dir;
+    });
+    var nd = new Delta().retain(start).delete(total);
+    sorted.forEach(function (x) { nd = nd.concat(x.delta); });
+    quill.updateContents(nd, 'user');
+    quill.setSelection(start, 0, 'user');
+    updateToolbarState();
+    toast(t('sorted'));
+  });
+
+  // Zoom de l'affichage (ne change pas le document)
+  function setZoom(z) {
+    userZoom = Math.round(Math.max(0.5, Math.min(2.5, z)) * 10) / 10;
+    try { localStorage.setItem('editor.zoom', String(userZoom)); } catch (e) {}
+    fitPage();
+    toast(Math.round(userZoom * 100) + ' %');
+  }
+  $('#tb-zoom-out').onclick = function () { setZoom(userZoom - 0.1); };
+  $('#tb-zoom-in').onclick = function () { setZoom(userZoom + 0.1); };
+
+  // Transcripteur intégré, avec l'explication de chaque lettre
+  var transDraft = '';
+  $('#trans-glyph').textContent = String.fromCodePoint(C.vowels[0].code);
+  $('#tb-trans').onclick = openTranscriber;
+  function openTranscriber() {
+    var box = document.createElement('div'); box.className = 'trans';
+    box.innerHTML =
+      '<label class="petit" for="trans-in"></label>' +
+      '<textarea id="trans-in" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>' +
+      '<div class="speciaux"></div>' +
+      '<div class="apercu script-rtl" aria-live="polite"></div>' +
+      '<div class="row-btns"><button class="hbtn why" type="button"></button><button class="hbtn primary ins" type="button"></button></div>' +
+      '<div class="pourquoi" hidden></div>' +
+      '<p class="petit note"></p>';
+    box.querySelector('label').textContent = t('transLabel');
+    box.querySelector('.note').textContent = t('transNote');
+    var ta = box.querySelector('textarea'), ap = box.querySelector('.apercu'), pq = box.querySelector('.pourquoi');
+    ta.value = transDraft;
+    var why = box.querySelector('.why'), ins = box.querySelector('.ins');
+    why.textContent = t('transWhy'); ins.textContent = t('transInsert');
+    ['ŋ', 'ɲ', 'š', 'ɛ', 'ɔ', 'ã', 'ẽ', 'ĩ', 'õ', 'ũ'].forEach(function (c) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = c;
+      b.addEventListener('mousedown', function (e) { e.preventDefault(); });
+      b.onclick = function () {
+        var p = ta.selectionStart || ta.value.length;
+        ta.value = ta.value.slice(0, p) + c + ta.value.slice(ta.selectionEnd || p);
+        ta.setSelectionRange(p + c.length, p + c.length); ta.focus(); update();
+      };
+      box.querySelector('.speciaux').appendChild(b);
+    });
+    function update() {
+      transDraft = ta.value;
+      var r = A.transcribe(ta.value);
+      ap.textContent = r.text;
+      if (!pq.hidden) explainAll(r);
+    }
+    function explainAll(r) {
+      pq.innerHTML = '';
+      r.words.forEach(function (w) {
+        var m = document.createElement('div'); m.className = 'mot';
+        var bb = document.createElement('b'); bb.textContent = w.latin; m.appendChild(bb);
+        w.tokens.forEach(function (tk) {
+          var x = A.explain(tk, lang), row = document.createElement('div'); row.className = 'tk';
+          row.innerHTML = '<span class="script"></span><span></span><span></span>';
+          row.children[0].textContent = x.glyph; row.children[1].textContent = x.raw + ' → ' + x.label; row.children[2].textContent = x.why;
+          m.appendChild(row);
+        });
+        pq.appendChild(m);
+      });
+    }
+    ta.addEventListener('input', update);
+    why.onclick = function () { pq.hidden = !pq.hidden; update(); };
+    ins.onclick = function () {
+      var txt = A.transcribe(ta.value).text; if (!txt.trim()) return;
+      closeSheet(); insertScriptLines(txt); toast(t('transDone'));
+    };
+    update();
+    openSheet(t('transTitle'), box);
+    setTimeout(function () { ta.focus(); }, 80);
+  }
+  // Insère des lignes AYNEHA au curseur, chaque ligne de droite à gauche
+  function insertScriptLines(txt) {
+    var d = activeDoc(); if (!d || d.type !== 'text') return;
+    var r = lastRange, idx = r.index;
+    if (r.length) quill.deleteText(r.index, r.length, 'user');
+    quill.insertText(idx, txt, 'user');
+    quill.formatLine(idx, txt.length, { direction: 'rtl', align: 'right' }, 'user');
+    lastRange = { index: idx + txt.length, length: 0 };
+    quill.setSelection(lastRange.index, 0, 'user');
+  }
+
+  // Statistiques du document
+  var BASE_OF = {};
+  C.vowels.concat(C.consonants).forEach(function (l) {
+    BASE_OF[l.code] = l; l.variants.forEach(function (v) { BASE_OF[v[0]] = l; });
+  });
+  function openStats() {
+    syncCurrent();
+    var d = activeDoc(), txt = '';
+    if (d.type === 'text') txt = quill.getText() + ' ' + $$('input.img-cap', quill.root).map(function (i) { return i.value; }).join(' ');
+    else txt = d.rows.map(function (r) { return r.s + ' ' + r.o; }).join('\n');
+    var words = txt.split(/\s+/).filter(Boolean).length;
+    var paras = txt.split('\n').filter(function (l) { return l.trim(); }).length;
+    var glyphs = 0, latin = 0, cnt = {};
+    Array.from(txt).forEach(function (ch) {
+      var cp = normCp(ch.codePointAt(0));
+      if (isScriptChar(cp)) {
+        glyphs++;
+        var b = BASE_OF[cp]; if (b) cnt[b.code] = (cnt[b.code] || 0) + 1;
+      } else if (/\p{L}/u.test(ch)) latin++;
+    });
+    var box = document.createElement('div');
+    box.innerHTML = '<div class="chiffres-cles"></div><p class="petit"></p><div class="freq"></div>';
+    [[words, t('sWords')], [glyphs, t('sGlyphs')], [paras, t('sParas')], [latin, t('sLatin')]].forEach(function (x) {
+      var c = document.createElement('div'); c.innerHTML = '<strong></strong><span></span>';
+      c.children[0].textContent = x[0]; c.children[1].textContent = x[1];
+      box.querySelector('.chiffres-cles').appendChild(c);
+    });
+    var top = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; }).slice(0, 8);
+    box.querySelector('.petit').textContent = top.length ? t('sFreq') : t('sNone');
+    var max = top.length ? cnt[top[0]] : 1;
+    top.forEach(function (k) {
+      var l = document.createElement('div'); l.className = 'l';
+      l.innerHTML = '<span class="script"></span><span class="lt"></span><span class="barre"><i></i></span><em></em>';
+      l.children[0].textContent = String.fromCodePoint(+k);
+      l.children[1].textContent = BASE_OF[k].lat;
+      l.querySelector('i').style.width = Math.round(cnt[k] / max * 100) + '%';
+      l.children[3].textContent = cnt[k];
+      box.querySelector('.freq').appendChild(l);
+    });
+    openSheet(t('stats'), box);
+  }
+
+  // Document d'exemple au premier lancement
+  function welcomeDoc() {
+    var rid = function () { return 'row-' + Math.random().toString(36).slice(2, 6); };
+    var rtl = { direction: 'rtl', align: 'right' };
+    var ops = [];
+    function line(text, attrs) { if (text) ops.push({ insert: text }); ops.push({ insert: '\n', attributes: attrs || null }); }
+    line(tr('ayneha'), Object.assign({ header: 1 }, rtl));
+    line(t('welcomeIntro'));
+    ops.push({ insert: { frise: true } });
+    line(t('welcomeLex'), { header: 2 });
+    var lex = [[C.scriptName, t('tableHeadMeaning')], ['ka hãtum', lang === 'fr' ? 'écrire' : 'to write'], ['beyrey', lang === 'fr' ? 'savoir' : 'to know'],
+      ['hõgu', lang === 'fr' ? 'penser' : 'to think'], ['kuwwa', lang === 'fr' ? 'siffler' : 'to whistle']];
+    lex.forEach(function (row, i) {
+      var id = rid();
+      var ay = i === 0 ? row[0] : tr(row[0]);
+      if (ay) ops.push({ insert: ay });
+      ops.push({ insert: '\n', attributes: Object.assign({ table: id }, i === 0 ? {} : rtl) });
+      ops.push({ insert: row[1] });
+      ops.push({ insert: '\n', attributes: { table: id } });
+    });
+    line(t('welcomeNum'), { header: 2 });
+    [['affo', 1], ['ihĩka', 2], ['ihĩza', 3]].forEach(function (n) { line(toScriptNumber(n[1]) + '. ' + tr(n[0]), rtl); });
+    line('', rtl);
+    return { id: uid(), type: 'text', title: t('welcomeTitle'), delta: { ops: ops }, verse: 1, updated: Date.now() };
+  }
+
+  // Ouvrir un fichier .txt ou un document de l'ancienne version (v0.3)
+  function deltaFromText(txt) {
+    txt = toWriteText(txt).replace(/\r\n?/g, '\n').replace(BIDI_MARKS, '');
+    if (looksReversed(txt)) txt = txt.split('\n').map(function (l) { return capHasScript(l) ? unreverseLine(l) : l; }).join('\n');
+    var ops = [];
+    txt.split('\n').forEach(function (l) {
+      if (l) ops.push({ insert: l });
+      ops.push({ insert: '\n', attributes: capHasScript(l) || !l.trim() ? { direction: 'rtl', align: 'right' } : null });
+    });
+    return { ops: ops };
+  }
+  function deltaFromOldHtml(html) {
+    var tpl = document.createElement('template');
+    tpl.innerHTML = toWriteText(html);
+    var root = tpl.content;
+    $$('script,style,iframe,object,embed', root).forEach(function (n) { n.remove(); });
+    $$('*', root).forEach(function (el) {
+      Array.prototype.slice.call(el.attributes).forEach(function (a) { if (/^on/i.test(a.name)) el.removeAttribute(a.name); });
+      if (el.classList.contains('ay')) { el.classList.add('ql-direction-rtl', 'ql-align-right'); }
+    });
+    $$('th', root).forEach(function (th) { var td = document.createElement('td'); td.innerHTML = th.innerHTML; td.className = th.className; th.replaceWith(td); });
+    $$('thead', root).forEach(function (th) { var tb = th.parentNode.querySelector('tbody'); if (tb) { while (th.lastChild) tb.insertBefore(th.lastChild, tb.firstChild); } th.remove(); });
+    var div = document.createElement('div'); div.appendChild(root);
+    return quill.clipboard.convert({ html: div.innerHTML });
+  }
+
+  // Exports supplémentaires : page web, Word (expérimental), copie pour WhatsApp
+  function docCss() {
+    var keep = /ql-editor|ql-align|ql-direction|ql-figure|img-cap|frise|export-|foot-|ql-snow|script-rtl/;
+    var out = [];
+    Array.prototype.slice.call(document.styleSheets).forEach(function (sh) {
+      var rules; try { rules = sh.cssRules; } catch (e) { return; }
+      Array.prototype.slice.call(rules).forEach(function (r) {
+        if (r.type === 5 || (r.type === 11) || (r.selectorText && keep.test(r.selectorText))) out.push(r.cssText);
+      });
+    });
+    return out.join('\n');
+  }
+  function exportHtml() {
+    var d = activeDoc();
+    var page = buildExport(false);
+    var html = '<!doctype html>\n<html lang="' + lang + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+      '<title>' + escHtml(d.title) + '</title><meta name="generator" content="' + escHtml((C.displayName || C.appName) + ' ' + C.version) + '">' +
+      '<style>:root{--script-font:\'' + C.fontFamily + '\';--rtl-size:40px;--ltr-size:18px;--link:' + C.theme.link + ';--ui-font:system-ui,sans-serif}' +
+      'body{margin:0;background:#f3f4f6;color:' + C.theme.ink + ';font-family:var(--ui-font)}main{max-width:calc(180mm + 96px);margin:24px auto;background:#fff;padding:44px 48px;box-shadow:0 4px 20px rgba(0,0,0,.12)}' +
+      '\n' + docCss() + '</style></head><body><main>' + page.innerHTML + '</main></body></html>';
+    deliver(safeName(d.title) + '_' + stamp() + '.html', 'text/html', b64(html));
+    toast(t('htmlDone'));
+  }
+  function exportWord() {
+    var d = activeDoc();
+    var page = buildExport(false);
+    $$('.ql-direction-rtl, .script-rtl, .cap-rtl', page).forEach(function (el) {
+      var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n;
+      while ((n = w.nextNode())) n.textContent = A.forPaste(n.textContent);
+      el.setAttribute('dir', 'rtl'); el.style.textAlign = el.style.textAlign || 'right';
+    });
+    $$('img', page).forEach(function (im) { if (im.getAttribute('width')) im.style.width = im.getAttribute('width') + 'px'; });
+    var html = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">' +
+      '<head><meta charset="utf-8"><title>' + escHtml(d.title) + '</title><style>' +
+      '.ql-direction-rtl,.script-rtl{font-family:"Ayneha Pro","Ayneha";font-size:20pt;text-align:right}p,li,td{font-family:Calibri,sans-serif;font-size:12pt}' +
+      'h1{font-size:24pt}h2{font-size:18pt}h3{font-size:14pt}table{border-collapse:collapse}td{border:1px solid #999;padding:2pt 6pt}hr.frise{border:0;border-top:3pt dashed #F07C22}' +
+      '</style></head><body>' + page.innerHTML + '</body></html>';
+    deliver(safeName(d.title) + '_' + stamp() + '.doc', 'application/msword', b64('﻿' + html));
+    toast(t('wordDone'));
+  }
+  function copyForWhatsApp() {
+    syncCurrent();
+    var d = activeDoc(), lines = [];
+    if (d.type === 'text') {
+      quill.getLines().forEach(function (l) {
+        if (l.statics.blotName === 'frise') { lines.push(''); return; }
+        var idx = quill.getIndex(l), txt = quill.getText(idx, Math.max(0, l.length() - 1));
+        lines.push((l.formats() || {}).direction === 'rtl' ? A.forPaste(txt) : txt);
+      });
+    } else {
+      d.rows.forEach(function (r) { if (r.s || r.o) lines.push(A.forPaste(r.s) + ' - ' + r.o); });
+    }
+    var txt = lines.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+    var done = function () { toast(t('copyWaDone')); };
+    var fallback = function () {
+      var ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+      ta.remove(); toast(ok ? t('copyWaDone') : t('copyFail'));
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, fallback);
+    else fallback();
+  }
+  function escHtml(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   /* ---------------- Onglets ---------------- */
   function renderTabs() {
@@ -1337,6 +2240,7 @@ window.EDITOR_CONFIG = {
     $('#text-view').hidden = !isText;
     $('#dict-view').hidden = isText;
     $('#toolbar-wrap').style.display = isText ? '' : 'none';
+    $('#page').classList.toggle('is-text', isText);
     if (isText) {
       quill.setContents(d.delta || newTextDelta(), 'api');
       quill.history.clear();
@@ -1349,6 +2253,8 @@ window.EDITOR_CONFIG = {
     refreshVerseLabel();
     renderTabs();
     clearVariants();
+    refreshTitleField();
+    if (isText) { updateToolbarState(); schedulePaginate(); }
   }
   function addDoc(d, focus) {
     syncCurrent();
@@ -1442,7 +2348,7 @@ window.EDITOR_CONFIG = {
     if (!on) { cell.removeAttribute('contenteditable'); return; }
     cell.setAttribute('contenteditable', 'plaintext-only');
     if (cell.contentEditable !== 'plaintext-only') cell.setAttribute('contenteditable', 'true');
-    if (document.body.classList.contains('kbd-open') && cell.classList.contains('script-cell')) cell.setAttribute('inputmode', 'none');
+    if (document.body.classList.contains('kbd-open') && kbdOnly && cell.classList.contains('script-cell')) cell.setAttribute('inputmode', 'none');
   }
   function addRowAfter(i) {
     var d = activeDoc();
@@ -1463,13 +2369,30 @@ window.EDITOR_CONFIG = {
     });
   }
 
-  /* ---------------- Clavier de l'écriture ---------------- */
+  /* ---------------- Clavier de l'écriture ----------------
+     Même disposition que l'application Android AYNEHA Keyboard. */
   var kpage = 'letters', lastInsert = null;
+  var LETTER = {};
+  C.vowels.concat(C.consonants).forEach(function (l) { LETTER[l.code] = l; });
+  var kbdOnly = true;
+  try { kbdOnly = localStorage.getItem('editor.kbdOnly') !== '0'; } catch (e) {}
+  $('#kbd-only').checked = kbdOnly;
+  $('#kbd-only').addEventListener('change', function () {
+    kbdOnly = this.checked;
+    try { localStorage.setItem('editor.kbdOnly', kbdOnly ? '1' : '0'); } catch (e) {}
+    applyInputMode();
+  });
+  // « Masquer le clavier du téléphone » : le clavier du système ne s'ouvre pas tant que le clavier AYNEHA est ouvert
+  function applyInputMode() {
+    var hide = document.body.classList.contains('kbd-open') && kbdOnly;
+    [quill.root].concat($$('#dict-view .script-cell, #editor input.img-cap')).forEach(function (c) {
+      if (hide) c.setAttribute('inputmode', 'none'); else c.removeAttribute('inputmode');
+    });
+  }
   function setKeyboard(open) {
     document.body.classList.toggle('kbd-open', open);
     $('#tb-kbd').classList.toggle('on', open);
-    if (open) quill.root.setAttribute('inputmode', 'none'); else quill.root.removeAttribute('inputmode');
-    $$('#dict-view .script-cell, #editor input.img-cap').forEach(function (c) { if (open) c.setAttribute('inputmode', 'none'); else c.removeAttribute('inputmode'); });
+    applyInputMode();
     if (open) renderKeys();
   }
   $('#k-close').addEventListener('pointerdown', function (e) { e.preventDefault(); setKeyboard(false); });
@@ -1488,28 +2411,28 @@ window.EDITOR_CONFIG = {
     b.addEventListener('mousedown', function (e) { e.preventDefault(); });
     return b;
   }
+  function keyFor(k) {
+    if (k === 'bs') return key({ svg: 'backspace' }, 'fn wide', backspace);
+    if (k === 'enter') return key({ svg: 'enter' }, 'fn wide', function () { typeText('\n'); });
+    if (k === 'space') {
+      var sp = key(C.keyboard.spaceWord.map(function (c) { return String.fromCodePoint(c); }).join(''), 'space', function () { typeText(' '); clearVariants(); });
+      return sp;
+    }
+    if (typeof k === 'number') {
+      var ch = String.fromCodePoint(k), l = LETTER[k];
+      var lat = !isScriptChar(k);
+      return key(ch, (l && C.vowels.indexOf(l) >= 0 ? 'vowel' : '') + (lat ? ' fn' : ''), function () { if (l) typeLetter(l); else typeText(ch); });
+    }
+    return key(k, 'fn', function () { typeText(k); });
+  }
   function renderKeys() {
     var box = $('#keys'); box.innerHTML = '';
-    if (kpage === 'letters') {
-      C.vowels.forEach(function (v) { box.appendChild(key(String.fromCodePoint(v.code), 'vowel', function () { typeLetter(v); })); });
-      C.consonants.forEach(function (c) { box.appendChild(key(String.fromCodePoint(c.code), '', function () { typeLetter(c); })); });
-      var used = C.vowels.length + C.consonants.length, rest = (10 - used % 10) % 10;
-      var extra = ['!', ':', '-', '«', '»', '(', ')'];
-      for (var i = 0; i < rest; i++) (function (ch) { box.appendChild(key(ch, 'fn', function () { typeText(ch); })); })(extra[i] || ' ');
-    } else {
-      C.digits.slice(1).concat([C.digits[0]]).forEach(function (d) {
-        box.appendChild(key(String.fromCodePoint(d), '', function () { typeText(String.fromCodePoint(d)); }));
-      });
-      ['+', '-', '×', '÷', '=', '%', '/', '(', ')', '"'].forEach(function (ch) { box.appendChild(key(ch, 'fn', function () { typeText(ch); })); });
-    }
-    // Dernière rangée commune
-    box.appendChild(key(String.fromCodePoint(C.punctuation[0][0]), '', function () { typeText(String.fromCodePoint(C.punctuation[0][0])); }));
-    box.appendChild(key(String.fromCodePoint(C.punctuation[1][0]), '', function () { typeText(String.fromCodePoint(C.punctuation[1][0])); }));
-    box.appendChild(key('.', 'fn', function () { typeText('.'); }));
-    box.appendChild(key('', 'fn space', function () { typeText(' '); }));
-    box.appendChild(key('?', 'fn', function () { typeText('?'); }));
-    box.appendChild(key({ svg: 'enter' }, 'fn', function () { typeText('\n'); }));
-    box.appendChild(key({ svg: 'backspace' }, 'fn', backspace));
+    var rows = C.keyboard[kpage === 'symbols' ? 'symbols' : 'letters'].concat([C.keyboard.bottom]);
+    rows.forEach(function (row) {
+      var r = document.createElement('div'); r.className = 'krow';
+      row.forEach(function (k) { r.appendChild(keyFor(k)); });
+      box.appendChild(r);
+    });
   }
   function typeLetter(letter) {
     var ch = String.fromCodePoint(letter.code);
@@ -1628,7 +2551,11 @@ window.EDITOR_CONFIG = {
       { icon: 'save', label: t('save'), sub: t('saveSub'), run: saveFile },
       { icon: 'pdf', label: t('exportPdf'), sub: t('exportPdfSub'), run: exportPdf },
       { icon: 'image', label: t('exportImage'), sub: t('exportImageSub'), run: exportImage },
+      { icon: 'web', label: t('exportHtml'), sub: t('exportHtmlSub'), run: exportHtml },
+      { icon: 'word', label: t('exportWord'), sub: t('exportWordSub'), run: exportWord },
+      { icon: 'copy', label: t('copyWa'), sub: t('copyWaSub'), run: copyForWhatsApp },
       { icon: 'txt', label: t('exportTxt'), sub: t('exportTxtSub'), run: exportTxt },
+      { icon: 'stats', label: t('stats'), sub: t('statsSub'), run: openStats },
       { icon: 'clock', label: t('autosaves'), sub: t('autosavesSub'), run: openAutosaves },
       { icon: 'edit', label: t('rename'), sub: activeDoc() ? activeDoc().title : '', run: openRename },
       { icon: 'shield', label: t('privacy'), sub: t('privacySub'), run: openPrivacy }
@@ -1696,7 +2623,7 @@ window.EDITOR_CONFIG = {
           b.querySelector('small').textContent = s.name;
           b.onclick = function () {
             closeSheet();
-            var d = JSON.parse(JSON.stringify(s.doc)); d.id = uid();
+            var d = migrateDoc(JSON.parse(JSON.stringify(s.doc))); d.id = uid();
             if (state.docs.some(function (x) { return x.title === d.title; })) d.title = d.title + ' (' + s.name.split('_').slice(-1)[0] + ')';
             addDoc(d);
           };
@@ -1717,22 +2644,35 @@ window.EDITOR_CONFIG = {
       [null, '<span class="script" style="font-size:20px">' + String.fromCodePoint(C.vowels[0].code) + '</span>', t('direction'), fr ? "Bascule la ligne où se trouve le curseur entre l'écriture " + C.scriptName + " (de droite à gauche, toutes les lettres dans le bon ordre, même quand la ligne se coupe) et le texte latin (de gauche à droite). Une ligne collée depuis le transcripteur passe toute seule en " + C.scriptName + "." : "Switches the line holding the cursor between " + C.scriptName + " script (right to left, every letter in the right order, even when the line wraps) and Latin text (left to right). A line pasted from the transcriber switches to " + C.scriptName + " by itself."],
       ['flip', null, fr ? "Retourner l'ordre" : "Reverse the order", fr ? "Le transcripteur propose deux copies. « Copier en ordre normal » se colle directement. « Copier pour WhatsApp / Word » donne un texte déjà retourné : l'éditeur le reconnaît grâce à la ponctuation et le remet tout seul dans le bon ordre. Si un texte sans ponctuation reste à l'envers, sélectionnez ses lignes et touchez ce bouton." : "The transcriber offers two copies. \"Copy in normal order\" pastes directly. \"Copy for WhatsApp / Word\" gives already reversed text: the editor recognises it through punctuation and puts it back in order by itself. If text without punctuation stays backwards, select its lines and tap this button."],
       ['undo', null, t('undo') + ' / ' + t('redo'), fr ? "Revient en arrière ou refait la dernière modification." : "Goes back or redoes the last change."],
+      ['edit', null, t('titleField'), fr ? "Le champ en haut de l'écran porte le nom du document. Touchez-le pour le changer : l'onglet et le fichier enregistré prennent ce nom." : "The field at the top of the screen holds the document name. Tap it to change it: the tab and the saved file take that name."],
+      [null, '<b style="font-size:11px">Abc→</b>', t('transcribe'), fr ? "Tapez un texte en latin (orthographe songhay) : il s'affiche aussitôt en " + C.scriptName + ". Les boutons ŋ, ɲ, š, ɛ, ɔ, ã... ajoutent les lettres spéciales. « Pourquoi ? » explique chaque lettre choisie. « Insérer dans le document » place le texte à l'endroit du curseur, de droite à gauche." : "Type a text in Latin (Songhay spelling): it shows at once in " + C.scriptName + ". The ŋ, ɲ, š, ɛ, ɔ, ã... buttons add the special letters. \"Why?\" explains each chosen letter. \"Insert into the document\" puts the text at the cursor, right to left."],
+      ['keyboard', null, t('kbdOnly'), fr ? "Le clavier " + C.scriptName + " a la même disposition que l'application Android AYNEHA Keyboard. Quand cette case est cochée, le clavier du téléphone ne s'ouvre plus par-dessus : on tape seulement avec le clavier " + C.scriptName + ". Décochez-la pour écrire aussi en latin." : "The " + C.scriptName + " keyboard has the same layout as the Android AYNEHA Keyboard app. When this box is ticked, the phone keyboard no longer opens on top: you type only with the " + C.scriptName + " keyboard. Untick it to also write in Latin."],
       [fr ? 'Mettre en forme' : 'Formatting'],
+      [null, '<b style="font-size:12px">T</b>', t('style'), fr ? "Choisit le style de la ligne : Texte, Titre, Sous-titre ou Petit titre. Le titre est plus grand et souligné d'orange." : "Chooses the line style: Text, Title, Subtitle or Small title. The title is larger and underlined in orange."],
       [null, '<b style="font-size:13px">Aa</b>', t('size'), fr ? "Change la taille du texte sélectionné, de 12 à 72. Les petites flèches bas et haut retirent ou ajoutent 1 à chaque appui (maintenir le doigt pour aller plus vite), le chiffre peut aussi être tapé directement, et le bouton « Auto » propose des tailles toutes prêtes (12, 16, 20... 72). C'est le bon outil pour mettre un titre en valeur en " + C.scriptName + "." : "Changes the size of the selected text, from 12 to 72. The small down and up arrows remove or add 1 at each tap (hold for faster), the number can also be typed directly, and the \"Auto\" button offers ready-made sizes (12, 16, 20... 72). It is the right tool to highlight a title in " + C.scriptName + "."],
       [null, qi.color, t('color'), fr ? "Change la couleur des lettres sélectionnées." : "Changes the colour of the selected letters."],
       [null, qi.background, t('highlight'), fr ? "Met un fond de couleur derrière le texte, comme un surligneur." : "Puts a coloured background behind the text, like a highlighter."],
+      [null, qi.clean, t('clean'), fr ? "La gomme retire la mise en forme du texte sélectionné (couleur, taille, gras...)." : "The eraser removes the formatting of the selected text (colour, size, bold...)."],
       [null, qi.align[''], t('align'), fr ? "Aligne la ligne à droite, au centre, à gauche ou justifiée." : "Aligns the line right, centre, left or justified."],
-      [null, qi.list.ordered, t('listNum') + ' / ' + t('listBullet'), fr ? "Crée une liste numérotée ou à puces." : "Creates a numbered or bulleted list."],
+      [null, qi.list.ordered, t('listNum') + ' / ' + t('listBullet'), fr ? "Crée une liste numérotée ou à puces. Sur une ligne " + C.scriptName + ", les numéros sont écrits en chiffres " + C.scriptName + "." : "Creates a numbered or bulleted list. On an " + C.scriptName + " line, numbers are written in " + C.scriptName + " digits."],
       [null, qi.image, t('image'), fr ? "Ajoute une photo ou une illustration depuis l'appareil. Touchez l'image pour la régler : les ronds orange de chaque côté l'agrandissent ou la réduisent, les trois boutons la placent à gauche, au centre ou à droite (une image reste toujours seule sur sa ligne, sans texte à côté ; plusieurs images peuvent se suivre côte à côte), la croix fléchée se maintient et se glisse pour déplacer l'image ailleurs dans le texte, la corbeille la supprime. Sous chaque image, un petit champ permet d'écrire sa description, en latin ou en " + C.scriptName + " (avec le clavier " + C.scriptName + ")." : "Adds a photo or illustration from the device. Tap the image to adjust it: the orange dots on each side enlarge or reduce it, the three buttons place it left, centre or right (an image always stays on its own line, without text beside it; several images can sit side by side), the arrow cross is held and dragged to move the image elsewhere in the text, the bin deletes it. Under each image, a small field lets you write its description, in Latin or " + C.scriptName + " (with the " + C.scriptName + " keyboard)."],
       [null, qi.bold, t('bold') + ' / ' + t('italic'), fr ? "Disponibles pour un usage artistique : ils déforment les lettres " + C.scriptName + ", préférez la taille pour mettre en valeur." : "Available for artistic use: they distort " + C.scriptName + " letters, prefer size for emphasis."],
+      ['table', null, t('table'), fr ? "Insère un tableau dictionnaire dans le texte : " + C.scriptName + " à droite, sens à gauche, la première ligne sert d'en-tête. Quand le curseur est dans le tableau, la barre « Tableau » apparaît : « + ligne » et « - ligne » ajoutent ou retirent une ligne, la liste « Trier » range les lignes par l'ordre " + C.scriptName + " ou par le sens (chaque mot reste avec son sens), la corbeille supprime le tableau." : "Inserts a dictionary table in the text: " + C.scriptName + " on the right, meaning on the left, the first row is the header. When the cursor is in the table, the \"Table\" bar appears: \"+ row\" and \"- row\" add or remove a row, the \"Sort\" list orders the rows by " + C.scriptName + " order or by meaning (each word stays with its meaning), the bin deletes the table."],
+      ['frise', null, t('frise'), fr ? "Ajoute une frise orange et bleu nuit pour séparer deux parties du texte." : "Adds an orange and night-blue frieze to separate two parts of the text."],
+      [null, '<b style="font-size:12px">A−A+</b>', t('zoomOut') + ' / ' + t('zoomIn'), fr ? "Agrandit ou réduit l'affichage de la page à l'écran, sans changer le document ni le PDF." : "Enlarges or reduces the page display on screen, without changing the document or the PDF."],
+      ['frise', null, fr ? "Pages" : "Pages", fr ? "Comme dans Word, le document est découpé en feuilles A4. Chaque page a son bas de page (votre nom à gauche, le numéro de page en chiffres " + C.scriptName + " au centre, le site à droite). Un paragraphe qui ne tient plus en bas d'une page passe en entier sur la suivante, et le PDF est coupé exactement aux mêmes endroits." : "As in Word, the document is cut into A4 sheets. Each page has its footer (your name on the left, the page number in " + C.scriptName + " digits in the centre, the site on the right). A paragraph that no longer fits at the bottom of a page moves whole to the next one, and the PDF is cut at exactly the same places."],
       [null, '<b style="font-size:12px">N°</b>', t('verse'), fr ? "Insère le numéro de verset suivant en chiffres " + C.scriptName + " (1., 2., 3. ...). Le bouton à côté remet le compteur à 1, par exemple au début d'une nouvelle sourate." : "Inserts the next verse number in " + C.scriptName + " digits (1., 2., 3. ...). The button next to it resets the counter to 1, for example at the start of a new surah."],
       [fr ? 'Lire et partager' : 'Reading and sharing'],
       ['read', null, t('reading'), fr ? "Cache tous les outils et affiche le document en plein écran. Le bouton « Quitter la lecture » en haut à droite revient à l'édition." : "Hides every tool and shows the document full screen. The \"Exit reading\" button at the top right returns to editing."],
       ['pdf', null, t('exportPdf'), fr ? "Crée un PDF avec la police " + C.scriptName + " incluse : il s'affiche correctement sur n'importe quel téléphone ou ordinateur. Dans la fenêtre qui s'ouvre, choisissez « Enregistrer en PDF »." : "Creates a PDF with the " + C.scriptName + " font included: it displays correctly on any phone or computer. In the window that opens, choose \"Save as PDF\"."],
       ['image', null, t('exportImage'), fr ? "Crée une image PNG du document, pratique pour WhatsApp et les réseaux sociaux." : "Creates a PNG image of the document, handy for WhatsApp and social media."],
+      ['web', null, t('exportHtml'), fr ? "Crée une page web (.html) qui contient la police " + C.scriptName + " : elle s'ouvre dans n'importe quel navigateur, même sans Internet." : "Creates a web page (.html) containing the " + C.scriptName + " font: it opens in any browser, even offline."],
+      ['word', null, t('exportWord'), fr ? "Crée un fichier .doc pour Word (expérimental). Les lettres " + C.scriptName + " n'y sont lisibles que si la police Ayneha Pro est installée sur l'ordinateur." : "Creates a .doc file for Word (experimental). " + C.scriptName + " letters are only readable there if the Ayneha Pro font is installed on the computer."],
+      ['copy', null, t('copyWa'), fr ? "Copie tout le texte, déjà préparé pour WhatsApp : il s'y colle dans le bon ordre, de droite à gauche." : "Copies all the text, already prepared for WhatsApp: it pastes there in the right order, right to left."],
+      ['stats', null, t('stats'), fr ? "Compte les mots, les glyphes " + C.scriptName + ", les paragraphes et les lettres latines, et montre les lettres " + C.scriptName + " les plus fréquentes." : "Counts words, " + C.scriptName + " glyphs, paragraphs and Latin letters, and shows the most frequent " + C.scriptName + " letters."],
       [fr ? 'Documents' : 'Documents'],
       ['plus', null, fr ? 'Onglets' : 'Tabs', fr ? "Chaque document s'ouvre dans son propre onglet (par exemple un Coran, une Bible et un dictionnaire en même temps). Le « + » ouvre un nouvel onglet, la croix le ferme." : "Each document opens in its own tab (for example a Quran, a Bible and a dictionary at the same time). The \"+\" opens a new tab, the cross closes it."],
-      ['save', null, t('save'), fr ? "Enregistre le document dans un fichier .ayneha sur l'appareil. « Ouvrir un document » permet de le reprendre plus tard, avec toute sa mise en forme." : "Saves the document as a .ayneha file on the device. \"Open a document\" lets you resume it later, with all its formatting."],
+      ['save', null, t('save'), fr ? "Enregistre le document dans un fichier .ayneha sur l'appareil. « Ouvrir un document » permet de le reprendre plus tard, avec toute sa mise en forme. Il ouvre aussi les fichiers texte (.txt) et les documents de l'ancienne version d'AYNEHA Editor." : "Saves the document as a .ayneha file on the device. \"Open a document\" lets you resume it later, with all its formatting. It also opens text files (.txt) and documents from the old version of AYNEHA Editor."],
       ['clock', null, t('autosaves'), fr ? "Toutes les 60 secondes, l'outil garde une copie de vos documents sur l'appareil, nommée avec la date, le jour et l'heure à la seconde. Rien n'est envoyé sur Internet." : "Every 60 seconds, the tool keeps a copy of your documents on the device, named with the date, day and time to the second. Nothing is sent to the Internet."],
       ['dict', null, t('dictionary'), fr ? "Trois dictionnaires à deux colonnes : " + C.scriptName + "-Français, " + C.scriptName + "-Anglais et " + C.scriptName + "-N'ko. Le tri se fait par l'ordre alphabétique " + C.scriptName + " (voyelles puis consonnes) ou par l'ordre latin, croissant ou décroissant. Chaque mot reste toujours sur la même ligne que son sens." : "Three two-column dictionaries: " + C.scriptName + "-French, " + C.scriptName + "-English and " + C.scriptName + "-N'ko. Sorting uses the " + C.scriptName + " alphabetical order (vowels then consonants) or the Latin order, ascending or descending. Each word always stays on the same row as its meaning."],
       ['edit', null, t('authorLabel'), t('authorHelp') + (lang === 'fr' ? " Le champ se trouve tout en haut du menu « Fichier ». Le lien du site est toujours à droite." : " The field is at the very top of the \"File\" menu. The site link is always on the right.")],
@@ -1778,11 +2718,47 @@ window.EDITOR_CONFIG = {
       content.appendChild(renderDict(true));
     }
     var page = document.createElement('div'); page.className = 'export-page';
+    if (forPrint && d.type === 'text') {
+      // Mêmes coupures de page que dans l'éditeur
+      paginate();
+      var edp = content.querySelector('.ql-editor');
+      var sheets = [], bodies = [];
+      for (var k = 0; k < pagin.count; k++) {
+        var sh = document.createElement('div'); sh.className = 'print-sheet';
+        var bd = document.createElement('div'); bd.className = 'sheet-body';
+        var ft = document.createElement('div'); ft.className = 'sheet-foot'; ft.appendChild(footerNode(k + 1));
+        sh.appendChild(bd); sh.appendChild(ft); sheets.push(sh); bodies.push(bd);
+      }
+      var bi = 0;
+      Array.prototype.slice.call(edp.children).forEach(function (el) {
+        if (el.tagName === 'OL' || el.tagName === 'UL') {
+          var cur = null, curPg = -1;
+          Array.prototype.slice.call(el.children).forEach(function (li) {
+            var pg = Math.min(pagin.assign[bi] || 0, pagin.count - 1);
+            if (pagin.tall[bi]) sheets[pg].classList.add('grow');
+            bi++;
+            if (pg !== curPg) { cur = el.cloneNode(false); bodies[pg].appendChild(cur); curPg = pg; }
+            cur.appendChild(li);
+          });
+          el.remove();
+        } else {
+          var pg = Math.min(pagin.assign[bi] || 0, pagin.count - 1);
+          if (pagin.tall[bi]) sheets[pg].classList.add('grow');
+          bi++;
+          bodies[pg].appendChild(el);
+        }
+      });
+      edp.innerHTML = ''; edp.classList.add('print-pages');
+      sheets.forEach(function (sh) { edp.appendChild(sh); });
+      page.classList.add('paged');
+      page.appendChild(content);
+      return page;
+    }
     if (forPrint) {
       // Tableau dont le pied se répète sur chaque page : il réserve la place du
       // bas de page, le texte s'arrête donc toujours au-dessus de la ligne.
       var table = document.createElement('table'); table.className = 'print-table';
-      table.innerHTML = '<tbody><tr><td class="print-body"></td></tr></tbody><tfoot><tr><td><div class="print-foot-space"></div></td></tr></tfoot>';
+      table.innerHTML = '<thead><tr><td><div class="print-head-space"></div></td></tr></thead><tbody><tr><td class="print-body"></td></tr></tbody><tfoot><tr><td><div class="print-foot-space"></div></td></tr></tfoot>';
       table.querySelector('.print-body').appendChild(content);
       page.appendChild(table);
       var pf = document.createElement('div'); pf.className = 'print-footer'; pf.appendChild(footerNode());
@@ -1850,10 +2826,20 @@ window.EDITOR_CONFIG = {
     var f = this.files[0]; if (!f) return;
     var rd = new FileReader();
     rd.onload = function () {
+      var txt = String(rd.result || ''), base = f.name.replace(/\.[^.]+$/, '') || t('untitled');
+      if (/\.txt$/i.test(f.name) || f.type === 'text/plain') {
+        addDoc({ id: uid(), type: 'text', title: base, delta: deltaFromText(txt), verse: 1, updated: Date.now() });
+        toast(t('txtOpened')); return;
+      }
       try {
-        var data = JSON.parse(rd.result);
+        var data = JSON.parse(txt);
+        if (data && data.format === 'ayneha-editor' && typeof data.html === 'string') {
+          // document de l'ancienne version (v0.3)
+          var od = { id: uid(), type: 'text', title: toWriteText(data.titre || base), delta: deltaFromOldHtml(data.html), verse: (data.verset || 0) + 1, updated: Date.now() };
+          addDoc(od); toast(t('oldOpened')); return;
+        }
         if (!data || ['AYNEHA Editor', 'AYNEHA Web Editor', C.appName].indexOf(data.app) < 0 || !data.doc || !data.doc.type) throw new Error('bad');
-        var d = data.doc; d.id = uid();
+        var d = migrateDoc(data.doc); d.id = uid();
         addDoc(d); toast(t('opened'));
       } catch (e) { toast(t('badFile')); }
     };
@@ -1942,12 +2928,12 @@ window.EDITOR_CONFIG = {
     return DB.get('session').catch(function () { return null; });
   }).then(function (s) {
     if (s && s.docs && s.docs.length) {
-      state.docs = s.docs;
+      state.docs = s.docs.map(migrateDoc);
       state.docs.forEach(function (d) { lastSnapUpdated[d.id] = d.updated; });
       var act = state.docs.some(function (d) { return d.id === s.active; }) ? s.active : state.docs[0].id;
       state.active = null; switchTo(act);
     } else {
-      var d = makeText(); state.docs.push(d); state.active = null; switchTo(d.id);
+      var d = welcomeDoc(); state.docs.push(d); state.active = null; switchTo(d.id);
     }
     state.dirty = false;
   });
