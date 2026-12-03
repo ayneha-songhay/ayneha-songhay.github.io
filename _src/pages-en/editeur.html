@@ -5,6 +5,7 @@ nav: outils
 <section class="page-tete">
   <div class="wrap">
     <h1>AYNEHA Web Editor</h1>
+    <p class="doux">Version {{version-editeur}}</p>
     <p>A word processor made for AYNEHA: write, format and export your documents as PDF or images. Lines stay in the right right-to-left order, even when they wrap. Designed for teachers, learners and researchers.</p>
     <div class="boutons" style="margin-top:18px">
       <a class="btn" href="editeur/index.html">Open the editor</a>
@@ -19,16 +20,19 @@ nav: outils
       <p>Office software such as Word or LibreOffice scrambles AYNEHA letters as soon as a line wraps. AYNEHA Web Editor solves this: every AYNEHA line is truly written right to left, on screen, in the PDF and in the image.</p>
       <h2>What it does</h2>
       <ul>
-        <li>On-screen AYNEHA keyboard: vowels, consonants, digits, and the variants of each letter (double, nasal, open, mute) in one tap.</li>
+        <li>On-screen AYNEHA keyboard, with the same layout as the AYNEHA Keyboard app: vowels, consonants, digits, and the variants of each letter (double, nasal, open, mute) in one tap.</li>
+        <li>Built-in transcriber: type in Latin, the text is written in AYNEHA and inserted into the document; the “Why?” button explains each letter.</li>
         <li>Text pasted from the transcriber: it puts itself in the right order, even the “for WhatsApp / Word” copy.</li>
-        <li>Formatting: sizes 12 to 72, colours, highlighting, alignment, lists, verse numbers in AYNEHA digits.</li>
+        <li>A4 pages like Word: you see where each page starts and ends, and the PDF is cut at exactly the same places.</li>
+        <li>Footer on every page: your name on the left, the page number in AYNEHA digits in the centre, the site link on the right.</li>
+        <li>Formatting: Title, Subtitle and Small title styles, sizes 12 to 72, colours, highlighting, alignment, lists numbered in AYNEHA digits, separator frieze, verse numbers.</li>
         <li>Images: move them, resize them, place them left, centre or right, with a description in Latin or AYNEHA under each image.</li>
+        <li>Dictionary table in the text (AYNEHA on the right, meaning on the left), sortable without ever separating a word from its meaning.</li>
         <li>Two-column dictionaries (AYNEHA-French, AYNEHA-English, AYNEHA-N'ko), sorted by the AYNEHA or Latin alphabetical order.</li>
-        <li>Several documents open at once, in tabs.</li>
-        <li>A4-sized page: what you see is what comes out in the PDF.</li>
-        <li>Your name in the footer on the left, and the site link on the right.</li>
+        <li>Exports: PDF and image with the font embedded, web page, Word (experimental), copy for WhatsApp; document statistics.</li>
+        <li>Several documents open at once, in tabs; also opens .txt files and documents from the old version.</li>
         <li>Automatic backup every 60 seconds, on your device only.</li>
-        <li>Full-screen reading mode, and an “Infos+” guide explaining each button.</li>
+        <li>Full-screen reading mode, display zoom, and an “Infos+” guide explaining each button.</li>
       </ul>
       <h2>How to use it</h2>
       <ol class="regles">
@@ -52,7 +56,7 @@ nav: outils
         <p class="doux">No account, no tracker, no advertising. Your documents stay on your device.</p>
         <p class="petit"><a href="confidentialite-editeur.html">Full privacy policy</a></p>
         <h3>Free software</h3>
-        <p class="doux">Code under the GNU GPL v3.0, AYNEHA font under the SIL OFL 1.1.</p>
+        <p class="doux">Version {{version-editeur}}. Code under the GNU GPL v3.0, AYNEHA font under the SIL OFL 1.1.</p>
         <h3>A technical question?</h3>
         <p class="doux">Write to us: <a href="mailto:{{contact}}?subject=AYNEHA%20Web%20Editor">{{contact}}</a></p>
       </div>
@@ -70,8 +74,8 @@ nav: outils
     <p class="doux">Tap a screenshot to enlarge it.</p>
     <div class="captures">
       <figure class="capture"><a href="assets/img/outils/editeur-1.webp" data-capture><img src="assets/img/outils/editeur-1.webp" width="540" height="1180" loading="lazy" alt="AYNEHA text and on-screen AYNEHA keyboard"></a><figcaption>AYNEHA text and on-screen AYNEHA keyboard</figcaption></figure>
-      <figure class="capture"><a href="assets/img/outils/editeur-2.webp" data-capture><img src="assets/img/outils/editeur-2.webp" width="540" height="1180" loading="lazy" alt="Image with its description, to move and resize"></a><figcaption>Image with its description, to move and resize</figcaption></figure>
-      <figure class="capture"><a href="assets/img/outils/editeur-3.webp" data-capture><img src="assets/img/outils/editeur-3.webp" width="540" height="1180" loading="lazy" alt="File menu: footer name, PDF, image, backups"></a><figcaption>File menu: footer name, PDF, image, backups</figcaption></figure>
+      <figure class="capture"><a href="assets/img/outils/editeur-2.webp" data-capture><img src="assets/img/outils/editeur-2.webp" width="540" height="1180" loading="lazy" alt="A4 pages with numbered footer and dictionary table"></a><figcaption>A4 pages with numbered footer and dictionary table</figcaption></figure>
+      <figure class="capture"><a href="assets/img/outils/editeur-3.webp" data-capture><img src="assets/img/outils/editeur-3.webp" width="540" height="1180" loading="lazy" alt="File menu: footer name, exports and backups"></a><figcaption>File menu: footer name, exports and backups</figcaption></figure>
     </div>
   </div>
   <div class="capture-vue" id="capture-vue" hidden role="dialog" aria-modal="true" aria-label="Screenshot">

@@ -101,6 +101,7 @@ def macros(src, lang="fr"):
     src = src.replace("{{applications}}", rendu_apps_grille())
     src = src.replace("{{apps-accueil}}", rendu_apps_accueil())
     src = re.sub(r"\{\{apps-nav:([a-z-]+)\}\}", lambda m: apps_nav(m.group(1), lang == "en"), src)
+    src = src.replace("{{version-editeur}}", version_outil("editeur"))
     src = src.replace("{{contact-dev}}", CONTACT_DEV).replace("{{contact}}", CONTACT).replace("{{annee}}", str(ANNEE))
     return src
 
@@ -748,6 +749,15 @@ def relier_en(src):
             return f'{attr}="../{cible}"'
         return m.group(0)
     return re.sub(r'(href|src)="([^"]*)"', lien, src)
+
+
+def version_outil(dossier):
+    """Numéro de version d'un outil copié sur le site (lu dans <dossier>/version.txt)."""
+    try:
+        with open(os.path.join(RACINE, dossier, "version.txt"), encoding="utf-8") as fh:
+            return fh.read().strip()
+    except OSError:
+        return ""
 
 
 def alias_hors_du_site():
