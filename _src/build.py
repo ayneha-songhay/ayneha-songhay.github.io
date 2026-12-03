@@ -755,9 +755,9 @@ def relier_en(src):
 # Quand un outil change, on change son numéro ici (décision de Maïgus, 3 déc. 2026).
 # L'éditeur n'est pas dans cette liste : son numéro est lu dans editeur/version.txt.
 VERSIONS_OUTILS = {
-    "transcripteur": "2.3.0",
+    "transcripteur": "3.0",
     "clavier": "1.2.0",
-    "calculatrice": "3.7.1",
+    "calculatrice": "2.0",
     "nombres": "1.0.0",
     "horloge": "2.2.2",
     "carte": "1.0.0",
