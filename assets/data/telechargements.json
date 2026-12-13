@@ -1,9 +1,9 @@
 {
   "maj": "2026-12-13",
-  "total": 145,
+  "total": 147,
   "applications": {
     "ayneha-school": {
-      "total": 23,
+      "total": 24,
       "depuis": "2026-10-19",
       "version": "1.3.0",
       "lien": "https://github.com/maigus223/ayneha-school/releases/download/v1.3.0/AYNEHA-School-1.3.0.apk",
@@ -55,7 +55,7 @@
       }
     },
     "ayneha-horloge": {
-      "total": 11,
+      "total": 12,
       "depuis": "2026-10-19",
       "version": "2.2.2",
       "lien": "https://github.com/maigus223/ayneha-horloge/releases/download/v2.2.2/AYNEHA-Horloge-2.2.2.apk",
