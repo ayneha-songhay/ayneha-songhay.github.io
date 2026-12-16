@@ -460,7 +460,13 @@
   var parLieu = {};
   function majRegions(){
     var box = document.getElementById('regions');
-    var cles = Object.keys(parLieu).sort(function(a,b){ return parLieu[b]-parLieu[a]; });
+    // D'abord les régions du Mali, puis les pays étrangers ; dans chaque zone, du plus grand nombre au plus petit.
+    // Seul l'affichage change : les données reçues ne sont pas modifiées.
+    var parNombre = function(a,b){ return parLieu[b]-parLieu[a] || a.localeCompare(b,'fr'); };
+    var tous = Object.keys(parLieu);
+    var mali = tous.filter(function(k){ return REGIONS.indexOf(k) !== -1; }).sort(parNombre);
+    var etranger = tous.filter(function(k){ return REGIONS.indexOf(k) === -1; }).sort(parNombre);
+    var cles = mali.concat(etranger);
     box.innerHTML = '';
     if (!cles.length) return;
     var t = document.createElement('div'); t.className = 'titre'; t.textContent = 'Signatures par région et par pays'; box.appendChild(t);
