@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pétition - Pour la reconnaissance des écritures de nos langues nationales | AYNEHA</title>
+<meta name="description" content="Pétition portée par le projet AYNEHA : demande à l'État malien de recenser, d'examiner et de soutenir les écritures africaines qui servent à écrire nos langues nationales.">
+<meta property="og:title" content="Pétition - Pour la reconnaissance des écritures de nos langues nationales">
+<meta property="og:description" content="Signez pour demander à l'État malien de regarder les écritures de nos langues nationales.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ayneha.org/petition.html">
+<meta property="og:image" content="https://ayneha.org/assets/petition-partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ayneha.org/assets/petition-partage.png">
+<style>
+  :root{
+    --nuit:#0f1b3d;
+    --nuit-2:#18285a;
+    --nuit-3:#24386f;
+    --orange:#f28c28;
+    --orange-fonce:#d9731a;
+    --creme:#fdf6ec;
+    --blanc:#ffffff;
+    --texte:#1c2240;
+    --gris:#5b6383;
+    --ligne:#e3e6f0;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--texte);background:var(--creme);line-height:1.6}
+  a{color:var(--orange-fonce)}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+  /* En-tête */
+  header.top{background:var(--nuit);color:var(--blanc)}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+  .marque{font-weight:800;letter-spacing:3px;font-size:20px;color:var(--blanc);text-decoration:none}
+  .marque span{color:var(--orange)}
+  nav a{color:#cfd6f2;text-decoration:none;margin-left:18px;font-size:15px}
+  nav a:hover{color:var(--orange)}
+
+  /* Bandeau */
+  .hero{background:linear-gradient(160deg,var(--nuit) 0%,var(--nuit-2) 60%,var(--nuit-3) 100%);color:var(--blanc);padding:56px 0 64px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;border:40px solid rgba(242,140,40,.15)}
+  .etiquette{display:inline-block;background:var(--orange);color:var(--nuit);font-weight:700;font-size:13px;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border-radius:20px}
+  .hero h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:18px 0 14px;max-width:760px}
+  .hero p.chapeau{font-size:18px;color:#d7ddf5;max-width:700px;margin:0 0 28px}
+  .compteur{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+  .compteur .nombre{font-size:42px;font-weight:800;color:var(--orange);line-height:1}
+  .compteur .legende{font-size:15px;color:#d7ddf5}
+  .barre{flex:1;min-width:220px;max-width:420px}
+  .barre .fond{height:10px;background:rgba(255,255,255,.15);border-radius:10px;overflow:hidden}
+  .barre .plein{height:100%;width:0;background:var(--orange);border-radius:10px;transition:width .8s}
+  .barre small{display:block;color:#aab3d9;margin-top:6px}
+  .btn{display:inline-block;background:var(--orange);color:var(--nuit);font-weight:700;text-decoration:none;padding:14px 26px;border-radius:8px;border:none;font-size:16px;cursor:pointer}
+  .btn:hover{background:var(--orange-fonce);color:var(--blanc)}
+  .hero .btn{margin-top:28px}
+  .infos{display:flex;flex-wrap:wrap;gap:10px;margin:-10px 0 26px}
+  .infos span{background:rgba(242,140,40,.16);border:1px solid rgba(242,140,40,.45);color:#ffd9b0;border-radius:20px;padding:5px 14px;font-size:14.5px;font-weight:600}
+  details.outils{margin-top:18px;background:var(--blanc);border:1px solid var(--ligne);border-radius:8px;padding:0 18px}
+  details.outils > summary{font-size:17px}
+
+  /* Sections */
+  section{padding:52px 0}
+  section h2{font-size:28px;color:var(--nuit);margin:0 0 18px;position:relative;padding-bottom:10px}
+  section h2::after{content:"";position:absolute;left:0;bottom:0;width:60px;height:4px;background:var(--orange);border-radius:2px}
+  .blanc{background:var(--blanc)}
+
+  .lettre{background:var(--blanc);border-left:6px solid var(--orange);border-radius:8px;padding:28px 30px;box-shadow:0 2px 14px rgba(15,27,61,.06)}
+  .lettre .dest{font-weight:700;color:var(--nuit);margin-bottom:16px}
+  .lettre p{margin:0 0 14px}
+
+  .demandes{counter-reset:d;list-style:none;padding:0;margin:20px 0 0;display:grid;gap:14px}
+  .demandes li{counter-increment:d;background:var(--creme);border-radius:8px;padding:16px 18px 16px 64px;position:relative}
+  .demandes li::before{content:counter(d);position:absolute;left:16px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--nuit);color:var(--orange);font-weight:800;display:flex;align-items:center;justify-content:center}
+  .demandes strong{color:var(--nuit)}
+
+  /* Écritures */
+  .intro-liste{color:var(--gris);max-width:760px}
+  .grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;margin-top:24px}
+  .carte{background:var(--blanc);border:1px solid var(--ligne);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+  .carte .tete{background:var(--nuit);color:var(--blanc);padding:14px 18px}
+  .carte .tete h3{margin:0;font-size:20px}
+  .carte .tete .langue{color:var(--orange);font-size:14px;font-weight:600}
+  .carte ul{list-style:none;margin:0;padding:12px 18px 16px}
+  .carte li{padding:8px 0;border-bottom:1px dashed var(--ligne);font-size:14.5px}
+  .carte li:last-child{border-bottom:none}
+  .carte li a{font-weight:600;text-decoration:none}
+  .carte li a:hover{text-decoration:underline}
+  .carte li .quoi{display:block;color:var(--gris);font-size:13.5px}
+  .carte .pied{margin-top:auto;background:var(--creme);padding:8px 18px;font-size:12.5px;color:var(--gris)}
+  .note{font-size:13.5px;color:var(--gris);margin-top:18px}
+
+  /* Formulaire */
+  form{background:var(--blanc);border-radius:10px;padding:28px;box-shadow:0 2px 14px rgba(15,27,61,.06);display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+  .plein-l{grid-column:1/-1}
+  label{display:block;font-weight:600;color:var(--nuit);font-size:14.5px;margin-bottom:5px}
+  label .opt{font-weight:400;color:var(--gris)}
+  input[type=text],input[type=email],select,textarea{width:100%;padding:11px 12px;border:1px solid #c9cee0;border-radius:6px;font:inherit;font-size:15px;background:#fbfcff}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--orange);border-color:var(--orange)}
+  textarea{min-height:90px;resize:vertical}
+  .aide{font-size:12.5px;color:var(--gris);margin-top:4px}
+  .case{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--texte)}
+  .case input{margin-top:5px;accent-color:var(--orange);width:18px;height:18px;flex:none}
+  .message-envoi{display:none;grid-column:1/-1;background:#e9f7ee;border:1px solid #b9e2c6;color:#1d5b33;padding:14px;border-radius:6px}
+  .message-attente{display:none;grid-column:1/-1;background:#fff4e5;border:1px solid #f5c58a;color:#7a4300;padding:14px;border-radius:6px}
+  .message-erreur{display:none;grid-column:1/-1;background:#fdecea;border:1px solid #f3b8b1;color:#8a2a1f;padding:14px;border-radius:6px}
+  .piege{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
+
+  /* Partage */
+  .partage{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+  .partage a,.partage button{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;padding:11px 18px;border-radius:8px;border:2px solid var(--nuit);color:var(--nuit);background:var(--blanc);font:inherit;font-size:15px;cursor:pointer}
+  .partage a:hover,.partage button:hover{background:var(--nuit);color:var(--blanc)}
+
+  /* Signatures */
+  .signatures{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+  .signatures li{background:var(--blanc);border-radius:8px;padding:12px 16px;border-left:4px solid var(--orange)}
+  .signatures .qui{font-weight:700;color:var(--nuit)}
+  .signatures .ou{color:var(--gris);font-size:13.5px}
+  .vide{color:var(--gris);font-style:italic}
+
+  .confid{font-size:14px;color:var(--gris)}
+  .confid h3{color:var(--nuit);font-size:17px;margin:0 0 8px}
+
+  .regions{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px}
+  .regions .r{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#e6eaf8;border-radius:20px;padding:5px 12px;font-size:14px}
+  .regions .r b{color:var(--orange);margin-left:6px}
+  .regions .titre{width:100%;font-size:13px;color:#aab3d9;text-transform:uppercase;letter-spacing:1px}
+  .etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:18px}
+  .etapes div{background:var(--creme);border-radius:10px;padding:18px;border-top:4px solid var(--orange)}
+  .etapes b{display:block;color:var(--nuit);font-size:17px;margin-bottom:4px}
+  details{background:var(--blanc);border:1px solid var(--ligne);border-radius:8px;padding:0 18px;margin-top:10px}
+  details summary{cursor:pointer;font-weight:700;color:var(--nuit);padding:14px 0;list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary::before{content:"+";color:var(--orange);font-weight:800;margin-right:10px}
+  details[open] summary::before{content:"-"}
+  details p{margin:0 0 14px}
+  .qr{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-top:26px;background:var(--blanc);border-radius:10px;padding:18px}
+  .qr img{width:150px;height:auto;border-radius:6px;background:#fff}
+  .liste-ecr{margin-top:24px;display:grid;gap:14px}
+  .ecr{background:var(--blanc);border:1px solid var(--ligne);border-left:5px solid var(--nuit);border-radius:8px;padding:14px 18px}
+  .ecr h3{margin:0 0 8px;font-size:19px;color:var(--nuit)}
+  .ecr h3 span{color:var(--orange-fonce);font-size:15px;font-weight:600}
+  .ecr .liens{line-height:2}
+  .ecr .liens a{font-weight:600;text-decoration:none;font-size:15px;white-space:nowrap}
+  .ecr .liens a:hover{text-decoration:underline}
+  .ecr .liens a:not(:last-child)::after{content:"·";color:var(--gris);font-weight:400;margin:0 9px;display:inline-block}
+  footer{background:var(--nuit);color:#aab3d9;font-size:14px;padding:26px 0;text-align:center}
+  footer a{color:var(--orange)}
+
+  @media(max-width:640px){
+    nav{display:none}
+    form{grid-template-columns:1fr;padding:20px}
+    .lettre{padding:20px}
+    section{padding:40px 0}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="marque" href="https://ayneha.org">AYNE<span>HA</span></a>
+    <nav>
+      <a href="#lettre">La pétition</a>
+      <a href="#ecritures">Les écritures</a>
+      <a href="#signer">Signer</a>
+      <a href="#signataires">Signataires</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="etiquette">Pétition</span>
+    <h1>Pour la reconnaissance des écritures de nos langues nationales</h1>
+    <p class="chapeau">Nos langues nationales sont devenues langues officielles. Les écritures africaines qui les écrivent ont déjà leurs claviers et leurs applications, construits sans aucune aide. Demandons à l'État de les regarder.</p>
+    <div class="infos"><span>⏱ Lecture : 2 minutes</span><span id="duree">Pétition ouverte pendant 30 jours</span></div>
+    <div class="compteur">
+      <div>
+        <div class="nombre" id="nb-signatures">0</div>
+        <div class="legende">signatures</div>
+      </div>
+      <div class="barre">
+        <div class="fond"><div class="plein" id="barre-plein"></div></div>
+        <small>Objectif : <span id="objectif">1&nbsp;500</span> signatures</small>
+      </div>
+    </div>
+    <div class="regions" id="regions"></div>
+    <a class="btn" href="#signer">Je signe la pétition</a>
+  </div>
+</div>
+
+<section id="lettre">
+  <div class="wrap">
+    <h2>La pétition</h2>
+    <div class="lettre">
+      <div class="dest">À la Primature<br>Au Ministère de l'Éducation nationale<br>Au Ministère de l'Enseignement supérieur et de la Recherche scientifique<br>Au Ministère de l'Artisanat, de la Culture, de l'Industrie hôtelière et du Tourisme</div>
+
+      <p>En cette Année de l'éducation et de la culture 2026-2027, nos langues nationales sont aussi nos langues officielles (Constitution de 2023, article 31). Des écritures africaines servent déjà à les écrire. Certaines sont utilisées depuis des décennies (comme le N'Ko), d'autres sont récentes (comme AYNEHA). Toutes ont déjà leurs claviers et leurs applications, construits sans aucun soutien public.</p>
+
+      <p>Ces écritures ne demandent pas à remplacer l'alphabet officiel. Nous, signataires, demandons :</p>
+
+      <ol class="demandes">
+        <li><strong>Un recensement officiel</strong> des écritures africaines qui servent à écrire les langues nationales du Mali.</li>
+        <li><strong>Un examen de ces écritures</strong> par les services compétents de l'État, selon une procédure claire et publique.</li>
+        <li><strong>La possibilité de les enseigner légalement</strong>, en complément de l'alphabet officiel.</li>
+        <li><strong>L'accès aux appuis publics</strong> (formation, édition, numérique) pour les écritures retenues.</li>
+      </ol>
+
+      <p style="margin-top:20px"><strong>Ces quatre demandes sont complémentaires</strong> : chacune prépare et renforce la suivante.</p>
+
+      <p>Avec l'appui de l'État, ces écritures iront plus loin, au service de l'éducation et de nos langues.</p>
+    </div>
+  </div>
+</section>
+
+<section id="ecritures">
+  <div class="wrap">
+    <details class="outils">
+    <summary>Voir ce que ces écritures ont déjà construit</summary>
+    <p class="intro-liste">Une écriture par langue nationale, présentées par ordre alphabétique, sans classement. Chaque outil cité est public et accompagné de son lien : passez la souris sur un lien, ou appuyez longuement dessus, pour voir ce qu'il fait. Les petits outils comptent autant que les grands : ils montrent le travail déjà fait.</p>
+
+    <div class="liste-ecr">
+    <div class="ecr">
+      <h3>Adlam <span>- Peul (fulfulde)</span></h3>
+      <div class="liens">
+        <a href="https://www.unicode.org/charts/PDF/U1E900.pdf" target="_blank" rel="noopener" title="Tableau officiel des caractères Adlam dans Unicode">Bloc Unicode Adlam</a>
+        <a href="https://blog.google/products/search/bringing-new-languages-around-world-gboard-android" target="_blank" rel="noopener" title="Clavier Adlam intégré au clavier de Google">Gboard (Google)</a>
+        <a href="https://learn.microsoft.com/en-us/globalization/windows-keyboard-layouts" target="_blank" rel="noopener" title="Clavier intégré à Windows 10 et 11">Clavier ADLaM de Windows</a>
+        <a href="https://learn.microsoft.com/en-us/typography/font-list/ebrima" target="_blank" rel="noopener" title="Police de Windows et Office">Police Ebrima (Microsoft)</a>
+        <a href="https://fonts.google.com/noto" target="_blank" rel="noopener" title="Noto Sans Adlam et Noto Sans Adlam Unjoined">Polices Noto (Google)</a>
+        <a href="https://play.google.com/store/apps/details?id=com.jamra_patel.tappirgaladlam" target="_blank" rel="noopener" title="Clavier Adlam">Tappirgal Adlam (Android)</a>
+        <a href="https://apps.apple.com/us/app/-/id1477549439" target="_blank" rel="noopener" title="Clavier Adlam">Tappirgal Adlam (iPhone, iPad)</a>
+        <a href="https://play.google.com/store/apps/details?id=com.adlam.fulfulde.calendarclock" target="_blank" rel="noopener" title="Horloge et calendrier">Adlam Clock &amp; Calendar</a>
+        <a href="https://play.google.com/store/apps/details?id=com.jamra_patel.AdlamKiimirgal" target="_blank" rel="noopener" title="Calculatrice">Adlam Kiimirgal</a>
+        <a href="https://play.google.com/store/apps/details?id=com.bekisma.adlamfulfulde" target="_blank" rel="noopener" title="Apprentissage de l&#x27;alphabet">Adlam Fulfulde</a>
+        <a href="https://play.google.com/store/apps/details?id=com.learn_Adlam_alphabet" target="_blank" rel="noopener" title="Apprentissage, traçage, quiz">ADLaM Alphabet (Android)</a>
+        <a href="https://apps.apple.com/us/app/-/id6450513717" target="_blank" rel="noopener" title="Apprentissage, traçage, quiz">ADLaM Alphabet (iPhone)</a>
+        <a href="https://apps.apple.com/us/app/jangu-adlam/id1492655306" target="_blank" rel="noopener" title="Apprentissage de l&#x27;alphabet">Jangu Adlam (iPhone, iPad)</a>
+        <a href="https://keyman.com/keyboards/basic_kbdadlm" target="_blank" rel="noopener" title="Clavier Android, iPhone et en ligne">ADLaM Basic (Keyman)</a>
+        <a href="https://www.lexilogos.com/keyboard/adlam.htm" target="_blank" rel="noopener" title="Clavier en ligne">Lexilogos - Adlam</a>
+      </div>
+    </div>
+    <div class="ecr">
+      <h3>AYNEHA <span>- Songhay</span></h3>
+      <div class="liens">
+        <a href="https://ayneha.org/ayneha-keyboard.html" target="_blank" rel="noopener" title="Clavier Android">AYNEHA Keyboard</a>
+        <a href="https://ayneha.org/ayneha-school.html" target="_blank" rel="noopener" title="Apprentissage">AYNEHA School</a>
+        <a href="https://ayneha.org/ayneha-home.html" target="_blank" rel="noopener" title="Application tout-en-un">AYNEHA Home</a>
+        <a href="https://ayneha.org/ayneha-calc.html" target="_blank" rel="noopener" title="Calculatrice">AYNEHA Calc</a>
+        <a href="https://ayneha.org/ayneha-horloge.html" target="_blank" rel="noopener" title="Horloge">AYNEHA Horloge</a>
+        <a href="https://ayneha.org/ayneha-numconvert.html" target="_blank" rel="noopener" title="Conversion des nombres">AYNEHA NumConvert</a>
+        <a href="https://ayneha.org/ayneha-carnet.html" target="_blank" rel="noopener" title="Carnet de notes">AYNEHA Carnet</a>
+        <a href="https://ayneha.org/ayneha-margey.html" target="_blank" rel="noopener" title="Messagerie (version de test)">AYNEHA Margey</a>
+        <a href="https://ayneha.org/clavier.html" target="_blank" rel="noopener" title="Page web">Clavier en ligne</a>
+        <a href="https://ayneha.org/convertisseur.html" target="_blank" rel="noopener" title="Transcription latin - AYNEHA, en ligne">Transcripteur</a>
+        <a href="https://ayneha.org/editeur.html" target="_blank" rel="noopener" title="Éditeur en ligne, export PDF">Éditeur de texte</a>
+        <a href="https://ayneha.org/horloge.html" target="_blank" rel="noopener" title="Page web">Horloge en ligne</a>
+      </div>
+    </div>
+    <div class="ecr">
+      <h3>Dogon NÈNÈ <span>- Dogon</span></h3>
+      <div class="liens">
+        <a href="https://dogon-nene.org/#applis" target="_blank" rel="noopener" title="Clavier Android">NÈNÈ Clavier</a>
+        <a href="https://dogon-nene.org/#applis" target="_blank" rel="noopener" title="Calculatrice">NÈNÈ Calcul</a>
+        <a href="https://dogon-nene.org/#applis" target="_blank" rel="noopener" title="Apprentissage">NÈNÈ École</a>
+        <a href="https://dogon-nene.org/#clavier" target="_blank" rel="noopener" title="Clavier en ligne">Écrire en NÈNÈ</a>
+        <a href="https://dogon-nene.org/#ecole" target="_blank" rel="noopener" title="Exercices et quiz sur la page web">École en ligne</a>
+      </div>
+    </div>
+    <div class="ecr">
+      <h3>N&#x27;Ko <span>- Bambara, malinké</span></h3>
+      <div class="liens">
+        <a href="https://www.unicode.org/charts/PDF/U07C0.pdf" target="_blank" rel="noopener" title="Tableau officiel des caractères N&#x27;Ko dans Unicode">Bloc Unicode N&#x27;Ko</a>
+        <a href="https://support.google.com/gboard/answer/6380730" target="_blank" rel="noopener" title="Claviers « Bambara, N&#x27;Ko » et « Jula, N&#x27;Ko »">Gboard (Google)</a>
+        <a href="https://learn.microsoft.com/en-us/globalization/windows-keyboard-layouts" target="_blank" rel="noopener" title="Clavier intégré à Windows depuis Windows 8">Clavier N&#x27;Ko de Windows</a>
+        <a href="https://learn.microsoft.com/en-us/typography/font-list/ebrima" target="_blank" rel="noopener" title="Police de Windows et Office">Police Ebrima (Microsoft)</a>
+        <a href="https://github.com/notofonts/nko" target="_blank" rel="noopener" title="Police libre">Noto Sans NKo (Google)</a>
+        <a href="https://nqo.wikipedia.org" target="_blank" rel="noopener" title="Encyclopédie entièrement en N&#x27;Ko">Wikipédia en N&#x27;Ko</a>
+        <a href="https://translate.google.com" target="_blank" rel="noopener" title="Traduction vers et depuis le N&#x27;Ko">Google Traduction</a>
+        <a href="https://play.google.com/store/apps/details?id=com.jamra_patel.nkosebedenwala" target="_blank" rel="noopener" title="Clavier N&#x27;Ko">N&#x27;ko Sebedenwala (Android)</a>
+        <a href="https://apps.apple.com/us/app/-/id1091396598" target="_blank" rel="noopener" title="Clavier N&#x27;Ko avec dictionnaire prédictif">N&#x27;ko Sebedenwala (iPhone, iPad)</a>
+        <a href="https://play.google.com/store/apps/details?id=com.nkogames.nko_word_game" target="_blank" rel="noopener" title="Jeu d&#x27;apprentissage">Nko Jeu de Mots</a>
+        <a href="https://play.google.com/store/apps/details?id=com.nkolearner.learnnko" target="_blank" rel="noopener" title="Apprentissage">LearnNko</a>
+        <a href="https://apps.apple.com/us/app/-/id6451345706" target="_blank" rel="noopener" title="Apprentissage, traçage, quiz">Learn N&#x27;Ko Alphabet (iPhone)</a>
+        <a href="https://sites.google.com/site/appestry/nkopad" target="_blank" rel="noopener" title="Éditeur de texte Android">N&#x27;Ko Pad</a>
+        <a href="https://help.keyman.com/keyboard/basic_kbdnko" target="_blank" rel="noopener" title="Clavier pour ordinateur et téléphone">N&#x27;Ko Basic (Keyman)</a>
+        <a href="https://www.mediawiki.org/wiki/Help:Extension:UniversalLanguageSelector/Input_methods/nqo-transliteration" target="_blank" rel="noopener" title="Clavier en ligne">Saisie N&#x27;Ko de Wikipédia</a>
+        <a href="https://apps.apple.com/us/app/id1553917813" target="_blank" rel="noopener" title="Clavier N&#x27;Ko gratuit">N&#x27;ko Sebedenwala African Ed (iPhone, iPad)</a>
+        <a href="https://play.google.com/store/apps/details?id=com.sualasoft.kurana" target="_blank" rel="noopener" title="Coran avec deux traductions en N&#x27;Ko">Kurana</a>
+        <a href="https://play.google.com/store/apps/details?id=com.lafia.masabadinakafa" target="_blank" rel="noopener" title="Coran traduit et écrit en N&#x27;Ko">Coran en Nko</a>
+        <a href="https://fontsource.org/fonts/noto-sans-nko-unjoined/about" target="_blank" rel="noopener" title="Police libre, lettres non liées">Noto Sans NKo Unjoined (Google)</a>
+        <a href="https://www.w3.org/TR/nkoo-lreq/" target="_blank" rel="noopener" title="Règles d&#x27;affichage du N&#x27;Ko sur le Web">Ressources N&#x27;Ko du W3C</a>
+      </div>
+    </div>
+    <div class="ecr">
+      <h3>N&#x27;Ti <span>- Soninké</span></h3>
+      <div class="liens">
+        <a href="https://www.unicode.org/alloc/Pipeline.html" target="_blank" rel="noopener" title="Bloc attribué provisoirement par Unicode le 27 octobre 2026">Bloc Unicode N&#x27;Ti (provisoire)</a>
+        <a href="https://keyman.com/keyboards/soninke_n_ti" target="_blank" rel="noopener" title="Clavier Android, iPhone et en ligne">Soninke N&#x27;ti (Keyman)</a>
+      </div>
+    </div>
+    <div class="ecr">
+      <h3>Tifinagh <span>- Tamasheq</span></h3>
+      <div class="liens">
+        <a href="https://www.unicode.org/charts/PDF/U2D30.pdf" target="_blank" rel="noopener" title="Tableau officiel des caractères Tifinagh dans Unicode, avec les lettres touarègues">Bloc Unicode Tifinagh</a>
+        <a href="https://keyman.com/keyboards/tuareg_tifinagh" target="_blank" rel="noopener" title="Clavier Android, iPhone et en ligne">Tuareg Tifinagh (Keyman)</a>
+        <a href="https://keyman.com/keyboards/sil_tawallammat" target="_blank" rel="noopener" title="Clavier, utilisable en ligne">Tawallammat Tifinagh (SIL)</a>
+        <a href="https://github.com/notofonts/tifinagh" target="_blank" rel="noopener" title="Polices libres, dont des variantes touarègues">Noto Sans Tifinagh (Google)</a>
+        <a href="https://learn.microsoft.com/en-us/typography/font-list/ebrima" target="_blank" rel="noopener" title="Police de Windows et Office">Police Ebrima (Microsoft)</a>
+        <a href="https://software.sil.org/tagmukay" target="_blank" rel="noopener" title="Police pour le tamajaq tawallammat">Tagmukay (SIL)</a>
+        <a href="https://software.sil.org/akatab/" target="_blank" rel="noopener" title="Police Tifinagh avec variantes touarègues">Akatab (SIL)</a>
+        <a href="https://www.unicode.org/notes/tn59" target="_blank" rel="noopener" title="Représenter le Tifinagh dans Unicode, dont le tamasheq du Mali">Note Unicode n° 59</a>
+      </div>
+    </div>
+    </div>
+    <p class="note" style="margin-bottom:16px">Liste arrêtée au 14 décembre 2026. Vous connaissez un outil oublié pour l'une de ces écritures ? Écrivez-nous à <a href="mailto:contact@ayneha.org">contact@ayneha.org</a> avec son lien : il sera ajouté.</p>
+    </details>
+  </div>
+</section>
+
+<section id="signer" class="blanc">
+  <div class="wrap">
+    <h2>Signer la pétition</h2>
+    <form id="formulaire" onsubmit="return envoyer(event)">
+      <div>
+        <label for="prenom">Prénom(s)</label>
+        <input type="text" id="prenom" name="prenom" required autocomplete="given-name">
+      </div>
+      <div>
+        <label for="nom">Nom</label>
+        <input type="text" id="nom" name="nom" required autocomplete="family-name">
+      </div>
+      <div>
+        <label for="pays">Pays</label>
+        <select id="pays" name="pays" required onchange="majRegionChamp()"></select>
+      </div>
+      <div id="bloc-region">
+        <label for="region">Région</label>
+        <select id="region" name="region" required></select>
+      </div>
+      <div class="plein-l">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" required autocomplete="email">
+        <div class="aide">Jamais publié. Il sert seulement à éviter les doubles signatures.</div>
+      </div>
+      <div class="plein-l">
+        <label for="commentaire">Pourquoi signez-vous ? <span class="opt">(facultatif)</span></label>
+        <textarea id="commentaire" name="commentaire" maxlength="500"></textarea>
+      </div>
+      <div class="plein-l">
+        <label class="case"><input type="checkbox" id="publier" name="publier" checked> Afficher mon nom, ma région ou mon pays, et mon commentaire dans la liste publique des signataires.</label>
+      </div>
+      <div class="plein-l">
+        <label class="case"><input type="checkbox" id="accord" name="accord" required> J'ai lu la note sur mes données ci-dessous et je soutiens cette pétition.</label>
+      </div>
+      <div class="plein-l">
+        <button type="submit" class="btn">Je signe</button>
+      </div>
+      <div class="piege" aria-hidden="true"><label for="site_web">Ne pas remplir</label><input type="text" id="site_web" name="site_web" tabindex="-1" autocomplete="off"></div>
+      <div class="message-erreur" id="erreur-envoi"></div>
+      <div class="message-attente" id="attente-envoi"></div>
+      <div class="message-envoi" id="merci">Merci, votre signature est enregistrée. Partagez maintenant la pétition autour de vous.</div>
+    </form>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Partager</h2>
+    <p>Chaque partage compte. Envoyez la pétition à votre famille, à vos amis, à vos groupes.</p>
+    <div class="partage">
+      <a id="p-whatsapp" href="#" target="_blank" rel="noopener">WhatsApp</a>
+      <a id="p-facebook" href="#" target="_blank" rel="noopener">Facebook</a>
+      <a id="p-x" href="#" target="_blank" rel="noopener">X (Twitter)</a>
+      <a id="p-reddit" href="#" target="_blank" rel="noopener">Reddit</a>
+      <button type="button" onclick="copierLien(this)">Copier le lien (TikTok, autres)</button>
+    </div>
+    <div class="qr">
+      <img src="assets/petition-qr.png" alt="Code QR vers la pétition">
+      <div><b>Code QR à imprimer</b><br>Collez-le sur une affiche ou montrez-le sur votre téléphone : il ouvre directement cette page.<br><a href="assets/petition-qr.png" download>Télécharger le code QR</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="signataires" class="blanc">
+  <div class="wrap">
+    <h2>Ils ont signé</h2>
+    <ul class="signatures" id="liste-signatures">
+      <li class="vide">Les premières signatures apparaîtront ici.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="questions">
+  <div class="wrap">
+    <h2>Questions fréquentes</h2>
+    <details>
+      <summary>Est-ce contre l'alphabet officiel ?</summary>
+      <p>Non. Ces écritures ne demandent pas à remplacer l'alphabet officiel. La pétition demande seulement qu'elles soient recensées, examinées et, si elles le méritent, enseignées en complément.</p>
+    </details>
+    <details>
+      <summary>Qui porte cette pétition ?</summary>
+      <p>Le projet AYNEHA, par son créateur Mahamadou Issiaka MAIGA, de Gao. La pétition ne parle au nom d'aucune autre écriture : leurs outils sont cités comme des faits publics, chacun avec son lien.</p>
+    </details>
+    <details>
+      <summary>Pourquoi ces 6 écritures ?</summary>
+      <p>Une écriture par langue nationale, parmi celles qui ont déjà au moins une application ou un outil en ligne. Ces outils, listés plus haut, montrent le travail déjà fait avec leurs propres moyens.</p>
+    </details>
+    <details>
+      <summary>Combien de temps dure la pétition, et que deviendra-t-elle ?</summary>
+      <p>Elle reste ouverte 30 jours. À la fin, elle sera déposée par courrier à la Primature, au Ministère de l'Éducation nationale, au Ministère de l'Enseignement supérieur et de la Recherche scientifique et au Ministère de l'Artisanat, de la Culture, de l'Industrie hôtelière et du Tourisme, quel que soit le nombre de signatures. Le reçu du dépôt sera publié sur cette page.</p>
+    </details>
+  </div>
+</section>
+
+<section class="blanc">
+  <div class="wrap confid">
+    <h3>Vos données</h3>
+    <p>Nous demandons le minimum : nom, pays, région (pour le Mali) et e-mail. Votre e-mail n'est jamais publié ni transmis à personne. Il sert seulement à éviter les doubles signatures. Si vous cochez la case, votre nom, votre région ou votre pays, et votre commentaire apparaissent dans la liste publique. La liste remise à la Primature et aux trois ministères contient seulement le nom, la région ou le pays de chaque signataire. Pour retirer votre signature, écrivez à <a href="mailto:contact@ayneha.org">contact@ayneha.org</a>.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Pétition portée par le projet <a href="https://ayneha.org">AYNEHA</a> - Mahamadou Issiaka MAIGA, Gao (Mali)<br>
+    Contact : <a href="mailto:contact@ayneha.org">contact@ayneha.org</a>
+  </div>
+</footer>
+
+<script>
+  // Adresse du fichier qui enregistre les signatures (hébergement OVH d'AYNEHA).
+  var SIGNER_URL = 'https://aynehar.cluster129.hosting.ovh.net/signer.php';
+  var OBJECTIF = 1500;
+  // Date d'ouverture de la pétition (AAAA-MM-JJ). Vide = pas encore ouverte.
+  var DEBUT = '2026-12-16';
+  var DUREE_JOURS = 30;
+  var signatures = 0;
+
+  var PAYS = ["Afghanistan", "Afrique du Sud", "Albanie", "Algérie", "Allemagne", "Andorre", "Angola", "Anguilla", "Antigua-et-Barbuda", "Arabie saoudite", "Argentine", "Arménie", "Aruba", "Australie", "Autriche", "Azerbaïdjan", "Bahamas", "Bahreïn", "Bangladesh", "Barbade", "Belgique", "Belize", "Bénin", "Bermudes", "Bhoutan", "Biélorussie", "Bolivie", "Bosnie-Herzégovine", "Botswana", "Brésil", "Brunei", "Bulgarie", "Burkina Faso", "Burundi", "Cambodge", "Cameroun", "Canada", "Cap-Vert", "Chili", "Chine", "Chypre", "Colombie", "Comores", "Congo-Brazzaville", "Congo-Kinshasa", "Corée du Nord", "Corée du Sud", "Costa Rica", "Côte d’Ivoire", "Croatie", "Cuba", "Curaçao", "Danemark", "Djibouti", "Dominique", "Égypte", "Émirats arabes unis", "Équateur", "Érythrée", "Espagne", "Estonie", "Eswatini", "État de la Cité du Vatican", "États-Unis", "Éthiopie", "Fidji", "Finlande", "France", "Gabon", "Gambie", "Géorgie", "Géorgie du Sud-et-les Îles Sandwich du Sud", "Ghana", "Gibraltar", "Grèce", "Grenade", "Groenland", "Guadeloupe", "Guam", "Guatemala", "Guernesey", "Guinée", "Guinée équatoriale", "Guinée-Bissau", "Guyana", "Guyane française", "Haïti", "Honduras", "Hongrie", "Île Christmas", "Île de Man", "Île Norfolk", "Îles Åland", "Îles Caïmans", "Îles Cocos", "Îles Cook", "Îles Féroé", "Îles Malouines", "Îles Mariannes du Nord", "Îles Marshall", "Îles Pitcairn", "Îles Salomon", "Îles Turques-et-Caïques", "Îles Vierges britanniques", "Îles Vierges des États-Unis", "Inde", "Indonésie", "Irak", "Iran", "Irlande", "Islande", "Israël", "Italie", "Jamaïque", "Japon", "Jersey", "Jordanie", "Kazakhstan", "Kenya", "Kirghizstan", "Kiribati", "Koweït", "La Réunion", "Laos", "Lesotho", "Lettonie", "Liban", "Liberia", "Libye", "Liechtenstein", "Lituanie", "Luxembourg", "Macédoine du Nord", "Madagascar", "Malaisie", "Malawi", "Maldives", "Mali", "Malte", "Maroc", "Martinique", "Maurice", "Mauritanie", "Mayotte", "Mexique", "Micronésie", "Moldavie", "Monaco", "Mongolie", "Monténégro", "Montserrat", "Mozambique", "Myanmar (Birmanie)", "Namibie", "Nauru", "Népal", "Nicaragua", "Niger", "Nigeria", "Niue", "Norvège", "Nouvelle-Calédonie", "Nouvelle-Zélande", "Oman", "Ouganda", "Ouzbékistan", "Pakistan", "Palaos", "Panama", "Papouasie-Nouvelle-Guinée", "Paraguay", "Pays-Bas", "Pays-Bas caribéens", "Pérou", "Philippines", "Pologne", "Polynésie française", "Porto Rico", "Portugal", "Qatar", "R.A.S. chinoise de Hong Kong", "R.A.S. chinoise de Macao", "République centrafricaine", "République dominicaine", "Roumanie", "Royaume-Uni", "Russie", "Rwanda", "Sahara occidental", "Saint-Barthélemy", "Saint-Christophe-et-Niévès", "Saint-Marin", "Saint-Martin", "Saint-Martin (partie néerlandaise)", "Saint-Pierre-et-Miquelon", "Saint-Vincent-et-les Grenadines", "Sainte-Hélène", "Sainte-Lucie", "Salvador", "Samoa", "Samoa américaines", "Sao Tomé-et-Principe", "Sénégal", "Serbie", "Seychelles", "Sierra Leone", "Singapour", "Slovaquie", "Slovénie", "Somalie", "Soudan", "Soudan du Sud", "Sri Lanka", "Suède", "Suisse", "Suriname", "Svalbard et Jan Mayen", "Syrie", "Tadjikistan", "Taïwan", "Tanzanie", "Tchad", "Tchéquie", "Terres australes françaises", "Territoire britannique de l’océan Indien", "Territoires palestiniens", "Thaïlande", "Timor oriental", "Togo", "Tokelau", "Tonga", "Trinité-et-Tobago", "Tunisie", "Turkménistan", "Turquie", "Tuvalu", "Ukraine", "Uruguay", "Vanuatu", "Venezuela", "Viêt Nam", "Wallis-et-Futuna", "Yémen", "Zambie", "Zimbabwe"];
+  var REGIONS = ["District de Bamako", "Bandiagara", "Bougouni", "Dioïla", "Douentza", "Gao", "Kayes", "Kidal", "Kita", "Koulikoro", "Koutiala", "Ménaka", "Mopti", "Nara", "Nioro", "San", "Ségou", "Sikasso", "Taoudénit", "Tombouctou"];
+  (function(){
+    var sp = document.getElementById('pays'), sr = document.getElementById('region');
+    PAYS.forEach(function(n){ var o = document.createElement('option'); o.value = n; o.textContent = n; if (n === 'Mali') o.selected = true; sp.appendChild(o); });
+    var o0 = document.createElement('option'); o0.value = ''; o0.textContent = 'Choisir la région'; sr.appendChild(o0);
+    REGIONS.forEach(function(n){ var o = document.createElement('option'); o.value = n; o.textContent = n; sr.appendChild(o); });
+  })();
+  function majRegionChamp(){
+    var mali = document.getElementById('pays').value === 'Mali';
+    var r = document.getElementById('region');
+    document.getElementById('bloc-region').style.display = mali ? '' : 'none';
+    r.required = mali;
+    if (!mali) r.value = '';
+  }
+  majRegionChamp();
+
+  var parLieu = {};
+  function majRegions(){
+    var box = document.getElementById('regions');
+    var cles = Object.keys(parLieu).sort(function(a,b){ return parLieu[b]-parLieu[a]; });
+    box.innerHTML = '';
+    if (!cles.length) return;
+    var t = document.createElement('div'); t.className = 'titre'; t.textContent = 'Signatures par région et par pays'; box.appendChild(t);
+    cles.forEach(function(k){
+      var s = document.createElement('span'); s.className = 'r';
+      s.textContent = k; var b = document.createElement('b'); b.textContent = parLieu[k]; s.appendChild(b);
+      box.appendChild(s);
+    });
+  }
+
+  // Liste publique des signataires (seulement ceux qui ont coché la case).
+  function majListe(liste, listeTotal){
+    var ul = document.getElementById('liste-signatures');
+    ul.innerHTML = '';
+    if (!liste || !liste.length){
+      var v = document.createElement('li'); v.className = 'vide';
+      v.textContent = 'Les premières signatures apparaîtront ici.';
+      ul.appendChild(v);
+      return;
+    }
+    liste.forEach(function(p){
+      var li = document.createElement('li');
+      var qui = document.createElement('div'); qui.className = 'qui'; qui.textContent = p.qui;
+      var ou = document.createElement('div'); ou.className = 'ou'; ou.textContent = p.ou;
+      li.appendChild(qui); li.appendChild(ou);
+      if (p.commentaire){
+        var c = document.createElement('div');
+        c.textContent = '« ' + p.commentaire + ' »';
+        li.appendChild(c);
+      }
+      ul.appendChild(li);
+    });
+    if (listeTotal > liste.length){
+      var plus = document.createElement('li'); plus.className = 'vide';
+      plus.textContent = 'Et ' + (listeTotal - liste.length).toLocaleString('fr-FR') + ' autres signataires.';
+      ul.appendChild(plus);
+    }
+  }
+
+  // Met à jour le compteur, les régions et la liste avec les vraies données.
+  function afficherDonnees(d){
+    signatures = d.total || 0;
+    majCompteur(signatures);
+    parLieu = d.parLieu || {};
+    majRegions();
+    majListe(d.liste, d.listeTotal || 0);
+  }
+
+  function chargerSignatures(){
+    fetch(SIGNER_URL, {cache: 'no-store'})
+      .then(function(r){ return r.json(); })
+      .then(function(d){ if (d && d.ok) afficherDonnees(d); })
+      .catch(function(){});
+  }
+
+  function majCompteur(n){
+    document.getElementById('nb-signatures').textContent = n.toLocaleString('fr-FR');
+    var pct = Math.min(100, (n / OBJECTIF) * 100);
+    document.getElementById('barre-plein').style.width = pct + '%';
+  }
+  majCompteur(signatures);
+  chargerSignatures();
+
+  function dateFr(d){ return d.toLocaleDateString('fr-FR', {day:'numeric', month:'long', year:'numeric'}); }
+  var petitionClose = false;
+  (function(){
+    if (!DEBUT) return;
+    var d = new Date(DEBUT + 'T00:00:00');
+    var fin = new Date(d.getTime() + (DUREE_JOURS - 1) * 86400000);
+    var auj = new Date(); auj.setHours(0,0,0,0);
+    var reste = Math.round((fin - auj) / 86400000) + 1;
+    var el = document.getElementById('duree');
+    if (auj < d) { el.textContent = 'Ouverture le ' + dateFr(d); petitionClose = true; }
+    else if (reste > 0) { el.textContent = 'Ouverte du ' + dateFr(d) + ' au ' + dateFr(fin) + ' - il reste ' + reste + (reste > 1 ? ' jours' : ' jour'); }
+    else { el.textContent = 'Pétition close le ' + dateFr(fin); petitionClose = true; }
+    if (petitionClose) {
+      var b = document.querySelector('#formulaire button[type=submit]');
+      if (b) { b.disabled = true; b.style.opacity = '.55'; b.style.cursor = 'not-allowed'; b.textContent = (auj < d) ? "La pétition n'est pas encore ouverte" : 'La pétition est close'; }
+    }
+  })();
+
+  // Liens de partage
+  var url = encodeURIComponent(location.href);
+  var texte = encodeURIComponent("Je soutiens la reconnaissance des écritures de nos langues nationales. Signez vous aussi :");
+  document.getElementById('p-whatsapp').href = 'https://wa.me/?text=' + texte + '%20' + url;
+  document.getElementById('p-facebook').href = 'https://www.facebook.com/sharer/sharer.php?u=' + url;
+  document.getElementById('p-x').href = 'https://twitter.com/intent/tweet?text=' + texte + '&url=' + url;
+  document.getElementById('p-reddit').href = 'https://www.reddit.com/submit?url=' + url + '&title=' + encodeURIComponent("Pétition pour la reconnaissance des écritures de nos langues nationales (Mali)");
+
+  function copierLien(b){
+    try{
+      navigator.clipboard.writeText(location.href);
+      b.textContent = 'Lien copié';
+      setTimeout(function(){ b.textContent = 'Copier le lien (TikTok, autres)'; }, 2500);
+    }catch(e){}
+  }
+
+  // Envoi de la signature au fichier signer.php (hébergement OVH).
+  // Si l'envoi échoue (pas de connexion, serveur indisponible), la signature
+  // est gardée dans le navigateur de la personne et renvoyée automatiquement.
+  var CLE_ATTENTE = 'ayneha_petition_en_attente';
+  var envoiEnCours = false;
+
+  function lireAttente(){
+    try { return JSON.parse(localStorage.getItem(CLE_ATTENTE) || '[]') || []; }
+    catch(e){ return []; }
+  }
+  function ecrireAttente(liste){
+    try {
+      if (liste.length) localStorage.setItem(CLE_ATTENTE, JSON.stringify(liste));
+      else localStorage.removeItem(CLE_ATTENTE);
+      return true;
+    } catch(e){ return false; }
+  }
+  function garderEnAttente(sig){
+    var liste = lireAttente().filter(function(x){
+      return (x.email || '').toLowerCase() !== (sig.email || '').toLowerCase();
+    });
+    liste.push(sig);
+    return ecrireAttente(liste);
+  }
+  function versParametres(sig){
+    var d = new URLSearchParams();
+    ['prenom','nom','pays','region','email','commentaire','publier','accord'].forEach(function(k){
+      d.append(k, sig[k] || '');
+    });
+    d.append('site_web', '');
+    return d;
+  }
+  // Renvoie une réponse : 'ok', 'refus' (déjà signé, fermée, champ incomplet)
+  // ou 'echec' (pas de connexion ou serveur indisponible : on garde).
+  function envoyerSignature(sig){
+    return fetch(SIGNER_URL, {method: 'POST', body: versParametres(sig)})
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if (d && d.ok) return {etat: 'ok', donnees: d};
+        if (d && (d.erreur === 'deja' || d.erreur === 'fermee' || d.erreur === 'champs')) return {etat: 'refus', erreur: d.erreur};
+        return {etat: 'echec'};
+      })
+      .catch(function(){ return {etat: 'echec'}; });
+  }
+  function afficherAttente(){
+    var zone = document.getElementById('attente-envoi');
+    var n = lireAttente().length;
+    if (!n){ zone.style.display = 'none'; return; }
+    zone.textContent = (n === 1
+      ? 'Une signature faite sur cet appareil est gardée en attente.'
+      : n + ' signatures faites sur cet appareil sont gardées en attente.')
+      + ' Elle sera envoyée automatiquement dès que la connexion revient. Vous pouvez garder cette page ouverte.';
+    if (n > 1) zone.textContent = zone.textContent.replace('Elle sera envoyée', 'Elles seront envoyées');
+    zone.style.display = 'block';
+  }
+  // Renvoie une à une les signatures gardées sur cet appareil.
+  function renvoyerAttente(){
+    if (envoiEnCours) return;
+    var liste = lireAttente();
+    if (!liste.length){ afficherAttente(); return; }
+    envoiEnCours = true;
+    var sig = liste[0];
+    envoyerSignature(sig).then(function(rep){
+      envoiEnCours = false;
+      if (rep.etat === 'echec'){ afficherAttente(); return; }
+      ecrireAttente(lireAttente().filter(function(x){
+        return (x.email || '').toLowerCase() !== (sig.email || '').toLowerCase();
+      }));
+      if (rep.etat === 'ok'){
+        afficherDonnees(rep.donnees);
+        var merci = document.getElementById('merci');
+        merci.textContent = 'Merci, la signature gardée sur cet appareil vient d\'être enregistrée. Partagez maintenant la pétition autour de vous.';
+        merci.style.display = 'block';
+      }
+      afficherAttente();
+      renvoyerAttente();
+    });
+  }
+
+  function envoyer(e){
+    e.preventDefault();
+    if (petitionClose) return false;
+    var f = e.target;
+    var bouton = f.querySelector('button[type=submit]');
+    var erreur = document.getElementById('erreur-envoi');
+    var merci = document.getElementById('merci');
+    erreur.style.display = 'none';
+    merci.style.display = 'none';
+
+    // Champ piège rempli : un robot, on ne garde rien.
+    if (f.site_web.value){ merci.style.display = 'block'; f.reset(); return false; }
+
+    bouton.disabled = true;
+    var texteBouton = bouton.textContent;
+    bouton.textContent = 'Envoi en cours...';
+
+    var sig = {
+      prenom: f.prenom.value, nom: f.nom.value, pays: f.pays.value,
+      region: f.region.value, email: f.email.value, commentaire: f.commentaire.value,
+      publier: f.publier.checked ? 'oui' : 'non', accord: f.accord.checked ? 'oui' : 'non'
+    };
+
+    function fin(){ bouton.disabled = false; bouton.textContent = texteBouton; }
+    function montrerErreur(t){ erreur.textContent = t; erreur.style.display = 'block'; }
+    function viderFormulaire(){ f.reset(); f.pays.value = 'Mali'; majRegionChamp(); }
+
+    envoyerSignature(sig).then(function(rep){
+      fin();
+      if (rep.etat === 'ok'){
+        afficherDonnees(rep.donnees);
+        merci.textContent = 'Merci, votre signature est enregistrée. Partagez maintenant la pétition autour de vous.';
+        merci.style.display = 'block';
+        viderFormulaire();
+      } else if (rep.erreur === 'deja'){
+        montrerErreur('Cette adresse e-mail a déjà signé la pétition. Merci pour votre soutien.');
+      } else if (rep.erreur === 'fermee'){
+        montrerErreur("La pétition n'est pas ouverte en ce moment.");
+      } else if (rep.erreur === 'champs'){
+        montrerErreur('Un champ est incomplet. Vérifiez le prénom, le nom, le pays, la région et l\'e-mail.');
+      } else if (garderEnAttente(sig)){
+        viderFormulaire();
+        var zone = document.getElementById('attente-envoi');
+        zone.textContent = 'La connexion ne permet pas l\'envoi pour le moment. Votre signature est gardée sur cet appareil et sera envoyée automatiquement dès que la connexion revient. Vous n\'avez rien à refaire.';
+        zone.style.display = 'block';
+      } else {
+        montrerErreur('Envoi impossible pour le moment. Votre signature n\'est pas enregistrée, réessayez plus tard.');
+      }
+    });
+    return false;
+  }
+
+  // Nouvelles tentatives : à l'ouverture de la page, au retour de la connexion,
+  // et chaque minute tant que la page reste ouverte.
+  afficherAttente();
+  renvoyerAttente();
+  window.addEventListener('online', renvoyerAttente);
+  setInterval(renvoyerAttente, 60000);
+</script>
+</body>
+</html>
