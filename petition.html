@@ -377,7 +377,7 @@
       <a id="p-facebook" href="#" target="_blank" rel="noopener">Facebook</a>
       <a id="p-x" href="#" target="_blank" rel="noopener">X (Twitter)</a>
       <a id="p-reddit" href="#" target="_blank" rel="noopener">Reddit</a>
-      <button type="button" onclick="copierLien(this)">Copier le lien (TikTok, autres)</button>
+      <button type="button" onclick="copierLien(this)">Copier le texte et le lien</button>
     </div>
     <div class="qr">
       <img src="assets/petition-qr.png" alt="Code QR vers la pétition">
@@ -542,19 +542,29 @@
     }
   })();
 
-  // Liens de partage
-  var url = encodeURIComponent(location.href);
-  var texte = encodeURIComponent("Je soutiens la reconnaissance des écritures de nos langues nationales. Signez vous aussi :");
-  document.getElementById('p-whatsapp').href = 'https://wa.me/?text=' + texte + '%20' + url;
+  // Liens de partage - un texte adapté à chaque réseau
+  var LIEN = 'https://ayneha.org/petition.html';
+  var url = encodeURIComponent(LIEN);
+  // Texte complet : WhatsApp et bouton Copier (pas de limite de longueur)
+  var TEXTE_COMPLET = "Pétition : Pour la reconnaissance des écritures de nos langues nationales\n\n"
+    + "Nos langues nationales sont devenues langues officielles. Des écritures nées chez nous, créées par des Maliens, les écrivent déjà, avec leurs claviers et leurs applications. Demandons à l'État de les reconnaître.\n\n"
+    + "Signer prend 2 minutes, jusqu'au 14 janvier 2027.\n"
+    + "Chaque signature compte, et merci de partager autour de vous.\n\n"
+    + LIEN;
+  // Texte court : X (Twitter), limité à 280 caractères avec le lien
+  var TEXTE_X = "Pétition pour la reconnaissance des écritures de nos langues nationales (Mali). Des écritures nées chez nous existent déjà, avec leurs claviers et leurs applications. Signez avant le 14 janvier 2027 :";
+  // Titre : Reddit (un lien avec un titre, sans texte)
+  var TITRE_REDDIT = "Pétition pour la reconnaissance des écritures de nos langues nationales (Mali) - ouverte jusqu'au 14 janvier 2027";
+  document.getElementById('p-whatsapp').href = 'https://wa.me/?text=' + encodeURIComponent(TEXTE_COMPLET);
   document.getElementById('p-facebook').href = 'https://www.facebook.com/sharer/sharer.php?u=' + url;
-  document.getElementById('p-x').href = 'https://twitter.com/intent/tweet?text=' + texte + '&url=' + url;
-  document.getElementById('p-reddit').href = 'https://www.reddit.com/submit?url=' + url + '&title=' + encodeURIComponent("Pétition pour la reconnaissance des écritures de nos langues nationales (Mali)");
+  document.getElementById('p-x').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(TEXTE_X) + '&url=' + url;
+  document.getElementById('p-reddit').href = 'https://www.reddit.com/submit?url=' + url + '&title=' + encodeURIComponent(TITRE_REDDIT);
 
   function copierLien(b){
     try{
-      navigator.clipboard.writeText(location.href);
-      b.textContent = 'Lien copié';
-      setTimeout(function(){ b.textContent = 'Copier le lien (TikTok, autres)'; }, 2500);
+      navigator.clipboard.writeText(TEXTE_COMPLET);
+      b.textContent = 'Texte copié';
+      setTimeout(function(){ b.textContent = 'Copier le texte et le lien'; }, 2500);
     }catch(e){}
   }
 
