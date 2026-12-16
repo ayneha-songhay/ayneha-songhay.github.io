@@ -1,6 +1,6 @@
 {
-  "maj": "2026-12-15",
-  "total": 149,
+  "maj": "2026-12-16",
+  "total": 152,
   "applications": {
     "ayneha-school": {
       "total": 25,
@@ -16,7 +16,7 @@
       }
     },
     "ayneha-home": {
-      "total": 8,
+      "total": 9,
       "depuis": "2026-10-19",
       "version": "2.0.0",
       "lien": "https://github.com/maigus223/ayneha-home/releases/download/v2.0.0/AYNEHA-Home-2.0.0.apk",
@@ -29,7 +29,7 @@
       }
     },
     "ayneha-keyboard": {
-      "total": 27,
+      "total": 28,
       "depuis": "2026-10-19",
       "version": "2.5.0",
       "lien": "https://github.com/maigus223/ayneha-keyboard/releases/download/v2.5.0/AYNEHA-Keyboard-2.5.0.apk",
@@ -68,7 +68,7 @@
       }
     },
     "ayneha-numconvert": {
-      "total": 31,
+      "total": 32,
       "depuis": "2026-10-19",
       "version": "1.3.0",
       "lien": "https://github.com/maigus223/ayneha-numconvert/releases/download/v1.3.0/AYNEHA-NumConvert-1.3.0.apk",
