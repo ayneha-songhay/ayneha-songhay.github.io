@@ -1,6 +1,6 @@
 {
-  "maj": "2026-12-16",
-  "total": 152,
+  "maj": "2026-12-17",
+  "total": 153,
   "applications": {
     "ayneha-school": {
       "total": 25,
@@ -94,7 +94,7 @@
       }
     },
     "ayneha-margey": {
-      "total": 24,
+      "total": 25,
       "depuis": "2026-11-02",
       "version": "1.2.0",
       "lien": "https://github.com/maigus223/ayneha-margey/releases/download/v1.2.0/AYNEHA-Margey-1.2.0.apk",
