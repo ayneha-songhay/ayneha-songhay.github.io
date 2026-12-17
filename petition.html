@@ -43,15 +43,24 @@
 
   /* Bandeau */
   .hero{background:linear-gradient(160deg,var(--nuit) 0%,var(--nuit-2) 60%,var(--nuit-3) 100%);color:var(--blanc);padding:56px 0 64px;position:relative;overflow:hidden}
-  .hero::after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;border:40px solid rgba(242,140,40,.15)}
+  .hero::after{content:"";position:absolute;right:-230px;top:-150px;width:380px;height:380px;border-radius:50%;border:40px solid rgba(242,140,40,.15)}
+  .hero .wrap{position:relative;z-index:1}
   .etiquette{display:inline-block;background:var(--orange);color:var(--nuit);font-weight:700;font-size:13px;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border-radius:20px}
   .hero h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:18px 0 14px;max-width:760px}
   .hero p.chapeau{font-size:18px;color:#d7ddf5;max-width:700px;margin:0 0 28px}
   .compteur{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
   .compteur .nombre{font-size:42px;font-weight:800;color:var(--orange);line-height:1}
   .compteur .legende{font-size:15px;color:#d7ddf5}
-  .barre{flex:1;min-width:220px;max-width:420px}
-  .barre .fond{height:10px;background:rgba(255,255,255,.15);border-radius:10px;overflow:hidden}
+  .barre{flex:1;min-width:220px;max-width:480px}
+  .barre .piste{position:relative}
+  .barre .fond{height:16px;background:rgba(255,255,255,.15);border-radius:10px;overflow:hidden}
+  .barre .jalon{position:absolute;top:0;height:16px;width:2px;margin-left:-1px;background:rgba(255,255,255,.35)}
+  .barre .jalon.atteint{background:var(--nuit)}
+  .barre .jalon:last-child{display:none}
+  .barre .reperes{position:relative;height:18px;margin-top:4px}
+  .barre .reperes span{position:absolute;transform:translateX(-50%);font-size:12px;color:#aab3d9;white-space:nowrap}
+  .barre .reperes span:last-child{transform:translateX(-100%)}
+  .barre .reperes span.atteint{color:var(--orange);font-weight:700}
   .barre .plein{height:100%;width:0;background:var(--orange);border-radius:10px;transition:width .8s}
   .barre small{display:block;color:#aab3d9;margin-top:6px}
   .barre .pourcent{color:#fff;font-weight:800;font-size:1.15em;margin-left:10px}
@@ -70,6 +79,7 @@
   section h2{font-size:28px;color:var(--nuit);margin:0 0 18px;position:relative;padding-bottom:10px}
   section h2::after{content:"";position:absolute;left:0;bottom:0;width:60px;height:4px;background:var(--orange);border-radius:2px}
   .blanc{background:var(--blanc)}
+  #ecritures{padding-top:0}
 
   .lettre{background:var(--blanc);border-left:6px solid var(--orange);border-radius:8px;padding:28px 30px;box-shadow:0 2px 14px rgba(15,27,61,.06)}
   .lettre .dest{font-weight:700;color:var(--nuit);margin-bottom:16px}
@@ -116,10 +126,23 @@
   .partage{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
   .partage a,.partage button{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;padding:11px 18px;border-radius:8px;border:2px solid var(--nuit);color:var(--nuit);background:var(--blanc);font:inherit;font-size:15px;cursor:pointer}
   .partage a:hover,.partage button:hover{background:var(--nuit);color:var(--blanc)}
+  .partage #p-whatsapp{background:#128c7e;border-color:#128c7e;color:#fff}
+  .partage #p-facebook{background:#1877f2;border-color:#1877f2;color:#fff}
+  .partage #p-x{background:#000;border-color:#000;color:#fff}
+  .partage #p-reddit{background:#d93a00;border-color:#d93a00;color:#fff}
+  .partage a[id^=p-]:hover{filter:brightness(.88)}
+  .partage .btn-copier{transition:background-color .6s ease,color .6s ease,border-color .6s ease}
+  .partage .btn-copier.copie-ok{background:var(--orange);border-color:var(--orange);color:var(--nuit)}
 
   /* Signatures */
-  .signatures{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
-  .signatures li{background:var(--blanc);border-radius:8px;padding:12px 16px;border-left:4px solid var(--orange)}
+  .signatures{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(380px,1fr))}
+  .signatures li{background:var(--blanc);border-radius:8px;padding:12px 16px;border-left:4px solid var(--orange);box-shadow:0 1px 8px rgba(15,27,61,.06);position:relative}
+  .signatures li[data-initiales]{padding-left:68px}
+  .signatures li[data-initiales]::before{content:attr(data-initiales);position:absolute;left:16px;top:13px;width:38px;height:38px;border-radius:50%;background:var(--orange);color:var(--nuit);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+  .signatures li.vide{grid-column:1/-1;background:none;box-shadow:none;border-left:none;padding-left:0}
+  .signatures.replie .en-plus{display:none}
+  .voir-tous{margin-top:20px;background:var(--blanc);border:2px solid var(--nuit);color:var(--nuit);font:inherit;font-weight:700;font-size:15px;padding:11px 20px;border-radius:8px;cursor:pointer}
+  .voir-tous:hover{background:var(--nuit);color:var(--blanc)}
   .signatures .qui{font-weight:700;color:var(--nuit)}
   .signatures .ou{color:var(--gris);font-size:13.5px}
   .vide{color:var(--gris);font-style:italic}
@@ -158,6 +181,8 @@
     form{grid-template-columns:1fr;padding:20px}
     .lettre{padding:20px}
     section{padding:40px 0}
+    .signatures{grid-template-columns:1fr}
+    .hero::after{width:220px;height:220px;right:-140px;top:-130px;border-width:28px}
   }
 </style>
 </head>
@@ -187,7 +212,8 @@
         <div class="legende">signatures</div>
       </div>
       <div class="barre">
-        <div class="fond"><div class="plein" id="barre-plein"></div></div>
+        <div class="piste"><div class="fond"><div class="plein" id="barre-plein"></div></div><div id="jalons"></div></div>
+        <div class="reperes" id="reperes"></div>
         <small>Objectif : <span id="objectif">1&nbsp;500</span> signatures <span class="pourcent" id="pourcent">0,00&nbsp;%</span></small>
       </div>
     </div>
@@ -380,7 +406,7 @@
       <a id="p-facebook" href="#" target="_blank" rel="noopener">Facebook</a>
       <a id="p-x" href="#" target="_blank" rel="noopener">X (Twitter)</a>
       <a id="p-reddit" href="#" target="_blank" rel="noopener">Reddit</a>
-      <button type="button" onclick="copierLien(this)">Copier le texte et le lien</button>
+      <button type="button" class="btn-copier" onclick="copierLien(this)">Copier le texte et le lien</button>
     </div>
     <div class="qr">
       <img src="assets/petition-qr.png" alt="Code QR vers la pétition">
@@ -492,6 +518,7 @@
     }
     liste.forEach(function(p){
       var li = document.createElement('li');
+      li.setAttribute('data-initiales', initiales(p.qui));
       var qui = document.createElement('div'); qui.className = 'qui'; qui.textContent = p.qui;
       var ou = document.createElement('div'); ou.className = 'ou'; ou.textContent = p.ou;
       li.appendChild(qui); li.appendChild(ou);
@@ -507,6 +534,31 @@
       plus.textContent = 'Et ' + (listeTotal - liste.length).toLocaleString('fr-FR') + ' autres signataires.';
       ul.appendChild(plus);
     }
+    replierListe();
+  }
+
+  // Affichage seulement : initiales du rond et liste repliée aux 20 derniers signataires.
+  function initiales(nom){
+    var m = String(nom || '').trim().split(/\s+/).filter(function(x){ return /\p{L}/u.test(x); });
+    if (!m.length) return '';
+    var a = m[0].match(/\p{L}/u)[0], b = m.length > 1 ? m[m.length-1].match(/\p{L}/u)[0] : '';
+    return (a + b).toUpperCase();
+  }
+  var VISIBLES = 20, listeOuverte = false;
+  function replierListe(){
+    var ul = document.getElementById('liste-signatures');
+    var ancien = document.getElementById('voir-tous'); if (ancien) ancien.remove();
+    var cartes = ul.querySelectorAll('li[data-initiales]');
+    if (cartes.length <= VISIBLES){ ul.classList.remove('replie'); return; }
+    Array.prototype.forEach.call(ul.children, function(li, i){ if (i >= VISIBLES) li.classList.add('en-plus'); });
+    var b = document.createElement('button'); b.type = 'button'; b.id = 'voir-tous'; b.className = 'voir-tous';
+    function maj(){
+      ul.classList.toggle('replie', !listeOuverte);
+      b.textContent = listeOuverte ? 'Réduire la liste' : 'Voir tous les signataires (' + cartes.length.toLocaleString('fr-FR') + ')';
+    }
+    b.onclick = function(){ listeOuverte = !listeOuverte; maj(); if (!listeOuverte) ul.scrollIntoView({block:'start'}); };
+    maj();
+    ul.parentNode.insertBefore(b, ul.nextSibling);
   }
 
   // Met à jour le compteur, les régions et la liste avec les vraies données.
@@ -531,6 +583,19 @@
     document.getElementById('barre-plein').style.width = pct + '%';
     var vrai = (n / OBJECTIF) * 100;
     document.getElementById('pourcent').textContent = vrai.toLocaleString('fr-FR', {minimumFractionDigits:2, maximumFractionDigits:2}) + '\u00a0%';
+    majJalons(n);
+  }
+
+  // Étapes de la barre (affichage seulement).
+  var JALONS = [250, 500, 1000, 1500];
+  function majJalons(n){
+    var traits = document.getElementById('jalons'), noms = document.getElementById('reperes');
+    traits.innerHTML = ''; noms.innerHTML = '';
+    JALONS.forEach(function(v){
+      var pos = Math.min(100, v / OBJECTIF * 100) + '%';
+      var t = document.createElement('div'); t.className = 'jalon' + (n >= v ? ' atteint' : ''); t.style.left = pos; traits.appendChild(t);
+      var s = document.createElement('span'); s.textContent = v.toLocaleString('fr-FR'); s.style.left = pos; if (n >= v) s.className = 'atteint'; noms.appendChild(s);
+    });
   }
   majCompteur(signatures);
   chargerSignatures();
@@ -570,6 +635,14 @@
   document.getElementById('p-facebook').href = 'https://www.facebook.com/sharer/sharer.php?u=' + url;
   document.getElementById('p-x').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(TEXTE_X) + '&url=' + url;
   document.getElementById('p-reddit').href = 'https://www.reddit.com/submit?url=' + url + '&title=' + encodeURIComponent(TITRE_REDDIT);
+
+  // Effet de couleur au clic sur un bouton Copier (la copie ne change pas).
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('.btn-copier'); if (!b) return;
+    b.classList.add('copie-ok');
+    clearTimeout(b._copieTimer);
+    b._copieTimer = setTimeout(function(){ b.classList.remove('copie-ok'); }, 900);
+  });
 
   function copierLien(b){
     try{
