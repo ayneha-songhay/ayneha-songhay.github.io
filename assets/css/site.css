@@ -203,7 +203,7 @@ strong .ay, b .ay, .ay strong, .ay b, .ay.gras { font-weight: 700; }
 .hero h1 { max-width: 12ch; }
 .hero .chapeau { font-size: 1.2rem; color: var(--texte-doux); max-width: 34em; }
 .hero .boutons { margin-top: 28px; }
-.ardoise-titre { text-align: right; font-size: clamp(4.2rem, 11vw, 7.4rem); line-height: 1.15; margin: 4px 0 0; }
+.ardoise-titre { text-align: right; font-size: clamp(3.4rem, 9vw, 6.4rem); line-height: 1.15; margin: 4px 0 0; white-space: nowrap; }
 .ardoise-lecture { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 2px; }
 .essai { margin-top: 22px; border-top: 1px dashed rgba(24, 33, 58, .25); padding-top: 18px; }
 .essai label { display: block; font-weight: 600; color: var(--encre); margin-bottom: 8px; }
