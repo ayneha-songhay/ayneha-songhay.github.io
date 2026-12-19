@@ -205,6 +205,10 @@ strong .ay, b .ay, .ay strong, .ay b, .ay.gras { font-weight: 700; }
 .hero .boutons { margin-top: 28px; }
 .ardoise-titre { text-align: right; font-size: clamp(3.4rem, 9vw, 6.4rem); line-height: 1.15; margin: 4px 0 0; white-space: nowrap; }
 .ardoise-lecture { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 2px; }
+.ardoise-lecture .lecture { white-space: nowrap; }
+@media (max-width: 520px) {
+  .ardoise-lecture { flex-direction: column-reverse; align-items: flex-end; gap: 4px; }
+}
 .essai { margin-top: 22px; border-top: 1px dashed rgba(24, 33, 58, .25); padding-top: 18px; }
 .essai label { display: block; font-weight: 600; color: var(--encre); margin-bottom: 8px; }
 .champ {
