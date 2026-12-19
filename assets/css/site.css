@@ -132,6 +132,9 @@ strong .ay, b .ay, .ay strong, .ay b, .ay.gras { font-weight: 700; }
 .tablette h2, .tablette h3, .tablette h4, .tablette strong, .tablette label { color: var(--encre); }
 .tablette code { color: #8A4A12; }
 .tablette .lecture { color: #5A6378; font-size: .95rem; }
+.exemple-gras { display: flex; gap: 32px; justify-content: center; margin: 18px 0 22px; padding: 18px 20px 14px; }
+.exemple-gras p { margin: 0; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.exemple-gras .ay { font-size: 2.6rem; }
 .tablette a { color: #B24E0B; }
 
 /* ---------- En-tête ---------- */
