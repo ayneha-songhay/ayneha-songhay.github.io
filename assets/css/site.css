@@ -4,9 +4,17 @@
    Thème « Nuit du fleuve » : bleu nuit et orange ; l'écriture AYNEHA est toujours
    posée à l'encre sur une tablette couleur sable, comme sur les tablettes d'école. */
 
+/* Police Ayneha Pro 4.0 : normal (400) et gras dessiné à part (700). */
 @font-face {
   font-family: "Ayneha Pro";
   src: url("../fonts/ayneha-pro.woff2") format("woff2");
+  font-weight: 400;
+  font-display: block;
+}
+@font-face {
+  font-family: "Ayneha Pro";
+  src: url("../fonts/ayneha-pro-bold.woff2") format("woff2");
+  font-weight: 700;
   font-display: block;
 }
 @font-face {

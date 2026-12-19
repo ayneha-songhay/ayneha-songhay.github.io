@@ -64,7 +64,8 @@ TXT = {
 }
 
 CSS = f"""
-@font-face {{ font-family: "Ayneha Pro"; src: url("{FONTS}/ayneha-pro.woff2") format("woff2"); }}
+@font-face {{ font-family: "Ayneha Pro"; src: url("{FONTS}/ayneha-pro.woff2") format("woff2"); font-weight: 400; }}
+@font-face {{ font-family: "Ayneha Pro"; src: url("{FONTS}/ayneha-pro-bold.woff2") format("woff2"); font-weight: 700; }}
 @font-face {{ font-family: "Jost"; src: url("{FONTS}/jost-latin.woff2") format("woff2"); font-weight: 300 700; }}
 @font-face {{ font-family: "Jost"; src: url("{FONTS}/jost-latin-ext.woff2") format("woff2"); font-weight: 300 700; }}
 @font-face {{ font-family: "API"; src: local("DejaVu Sans"), local("DejaVuSans"), local("Noto Sans"), local("Charis SIL"), local("Doulos SIL"); }}

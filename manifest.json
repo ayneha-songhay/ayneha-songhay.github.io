@@ -1,5 +1,5 @@
 {
-  "version": "20261203104758",
+  "version": "20261219093733",
   "files": [
     "404.html",
     "alphabet.html",
@@ -11,6 +11,7 @@
     "assets/fonts/OFL-Jost.txt",
     "assets/fonts/OFL-NotoSansAdlam.txt",
     "assets/fonts/OFL-NotoSansNKo.txt",
+    "assets/fonts/ayneha-pro-bold.woff2",
     "assets/fonts/ayneha-pro.woff2",
     "assets/fonts/jost-latin-ext.woff2",
     "assets/fonts/jost-latin.woff2",
@@ -110,6 +111,8 @@
     "assets/js/quiz.js",
     "assets/js/site.js",
     "assets/js/transcripteur.js",
+    "assets/petition-partage.png",
+    "assets/petition-qr.png",
     "avis.html",
     "ayneha-calc.html",
     "ayneha-carnet.html",
@@ -217,6 +220,7 @@
     "mentions-legales.html",
     "nombres.html",
     "outils.html",
+    "petition.html",
     "presse.html",
     "quiz.html",
     "ressources.html"
