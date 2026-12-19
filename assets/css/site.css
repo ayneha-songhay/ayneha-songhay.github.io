@@ -94,7 +94,7 @@ code { font-family: ui-monospace, "Cascadia Mono", Menlo, monospace; font-size: 
 /* ---------- Écriture AYNEHA ---------- */
 .ay {
   font-family: "Ayneha Pro";
-  font-weight: 400 !important;
+  font-weight: 400;
   font-style: normal !important;
   text-decoration: none !important;
   direction: rtl;
@@ -104,6 +104,8 @@ code { font-family: ui-monospace, "Cascadia Mono", Menlo, monospace; font-size: 
   letter-spacing: .02em;
 }
 .ay-lettre { display: inline-block; }
+/* Gras AYNEHA (police 4.0, gras dessiné à part) : seulement quand on le demande. */
+strong .ay, b .ay, .ay strong, .ay b, .ay.gras { font-weight: 700; }
 
 /* La tablette : surface sable, encre bleu nuit, poignée en haut. */
 .tablette {
