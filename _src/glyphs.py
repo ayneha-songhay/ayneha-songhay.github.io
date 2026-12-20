@@ -47,7 +47,7 @@ INFO = {
     "T": ("T", "t comme dans « tas »", "ta", "t"),
     "N": ("N", "n comme dans « nid »", "na", "n"),
     "L": ("L", "l comme dans « lac »", "la", "l"),
-    "R": ("R", "r comme dans « rat »", "ra", "r"),
+    "R": ("R", "r roulé", "ra", "r"),
     "S": ("S", "s toujours sourd, comme dans « sel »", "sa", "s"),
     "Z": ("Z", "z comme dans « zèbre »", "za", "z"),
     "SH": ("Ʃ", "ch comme dans « chat »", "sha", "sh"),

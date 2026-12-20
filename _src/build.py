@@ -684,7 +684,7 @@ def js_data():
 SON_EN = {
     "A": "a as in “father”", "E": "e as in “they” (French é)", "I": "i as in “machine”", "O": "o as in “go”", "U": "u as in “food”",
     "B": "b as in “bed”", "P": "p as in “pen”", "M": "m as in “man”", "F": "f as in “fan”", "W": "w as in “we”", "D": "d as in “day”",
-    "T": "t as in “top”", "N": "n as in “no”", "L": "l as in “leg”", "R": "r as in “red”", "S": "s always voiceless, as in “sun”",
+    "T": "t as in “top”", "N": "n as in “no”", "L": "l as in “leg”", "R": "rolled r", "S": "s always voiceless, as in “sun”",
     "Z": "z as in “zoo”", "SH": "sh as in “ship”", "TS": "ch as in “church”", "J": "j as in French “jour”", "DJ": "j as in “jam”",
     "GN": "ny as in “canyon”", "Y": "y as in “yes”", "G": "g always hard, as in “go”", "K": "k as in “kite”",
     "H": "h always pronounced, as in “hat”", "NG": "ng as in “sing”",
