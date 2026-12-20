@@ -757,9 +757,9 @@ def relier_en(src):
 VERSIONS_OUTILS = {
     "transcripteur": "4.0",
     "clavier": "1.2.2",
-    "calculatrice": "2.0",
+    "calculatrice": "2.0.1",
     "nombres": "1.0.1",
-    "horloge": "2.2.2",
+    "horloge": "2.2.3",
     "carte": "1.1.0",
 }
 
