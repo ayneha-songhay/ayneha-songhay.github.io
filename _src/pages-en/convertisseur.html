@@ -1,7 +1,7 @@
 title: Latin ⇄ AYNEHA transcriber
 description: Transcribe Songhay text from Latin letters into AYNEHA, or from AYNEHA into Latin letters, live, with an explanation of each letter. Copy or export as an image.
 nav: outils
-scripts: assets/js/ayneha.js assets/js/transcripteur.js
+scripts: assets/js/ayneha.js assets/js/clavier.js assets/js/transcripteur.js
 ---
 <section class="outil-tete">
   <div class="wrap">
@@ -24,6 +24,10 @@ scripts: assets/js/ayneha.js assets/js/transcripteur.js
         <button type="button" data-c="ŋ">ŋ</button><button type="button" data-c="ɲ">ɲ</button><button type="button" data-c="š">š</button>
         <button type="button" data-c="ɛ">ɛ</button><button type="button" data-c="ɔ">ɔ</button>
         <button type="button" data-c="ã">ã</button><button type="button" data-c="ẽ">ẽ</button><button type="button" data-c="ĩ">ĩ</button><button type="button" data-c="õ">õ</button><button type="button" data-c="ũ">ũ</button>
+      </div>
+      <div id="tr-clavier-zone" hidden>
+        <p class="doux petit" style="margin:10px 0 0">AYNEHA keyboard: tap a letter, keep your finger on it for its double, silent, nasal or open forms.</p>
+        <div class="clavier" id="tr-clavier"></div>
       </div>
     </div>
     <div>

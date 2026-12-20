@@ -244,6 +244,7 @@
     if (start !== end) {
       el.value = value.slice(0, start) + value.slice(end);
       el.selectionStart = el.selectionEnd = start;
+      el.dispatchEvent(new Event("input"));
       return;
     }
     if (start === 0) return;

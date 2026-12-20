@@ -756,7 +756,7 @@ def relier_en(src):
 # L'éditeur n'est pas dans cette liste : son numéro est lu dans editeur/version.txt.
 VERSIONS_OUTILS = {
     "transcripteur": "4.0",
-    "clavier": "1.2.1",
+    "clavier": "1.2.2",
     "calculatrice": "2.0",
     "nombres": "1.0.1",
     "horloge": "2.2.2",

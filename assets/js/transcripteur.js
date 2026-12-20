@@ -19,6 +19,7 @@
   var aide = document.getElementById("tr-aide"), touches = document.getElementById("tr-touches");
   var bCopier = document.getElementById("tr-copier"), bImage = document.getElementById("tr-image");
   var expl = document.getElementById("tr-explication"), note = document.getElementById("tr-note");
+  var zoneClavier = document.getElementById("tr-clavier-zone"), clavier = null;
 
   function appliquerSens() {
     var ay = sens === "ayneha";
@@ -26,7 +27,13 @@
     entree.placeholder = ay ? T("Collez ici un texte écrit en AYNEHA", "Paste a text written in AYNEHA here") : T("Par exemple : Maali ni cayɛno ga", "For example: Maali ni cayɛno ga");
     label.textContent = ay ? T("Texte en AYNEHA", "Text in AYNEHA") : T("Texte en lettres latines", "Text in Latin letters");
     bSens.textContent = ay ? T("⇄ Passer du latin à AYNEHA", "⇄ Switch to Latin → AYNEHA") : T("⇄ Passer de AYNEHA au latin", "⇄ Switch to AYNEHA → Latin");
-    aide.hidden = ay; touches.hidden = ay; bImage.hidden = ay; if (expl) expl.hidden = ay; if (note) note.hidden = ay;
+    aide.hidden = ay; touches.hidden = ay;
+    if (zoneClavier) {
+      zoneClavier.hidden = !ay;
+      if (ay && !clavier && window.AynehaKeyboard) clavier = new window.AynehaKeyboard(document.getElementById("tr-clavier"), entree);
+    }
+    // Avec le clavier AYNEHA à l'écran, le clavier du téléphone ne s'ouvre pas (on peut toujours coller).
+    if (ay) entree.setAttribute("inputmode", "none"); else entree.removeAttribute("inputmode"); bImage.hidden = ay; if (expl) expl.hidden = ay; if (note) note.hidden = ay;
     bCopier.textContent = ay ? T("Copier le texte latin", "Copy the Latin text") : T("Copier le texte AYNEHA", "Copy the AYNEHA text");
   }
 

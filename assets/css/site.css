@@ -379,7 +379,7 @@ td .ay { font-size: 2rem; color: var(--sable); }
 .sortie { min-height: 220px; font-size: 2.3rem; text-align: right; white-space: pre-wrap; overflow-wrap: anywhere; }
 .sortie.sortie-latin { font-family: "Jost", sans-serif; direction: ltr; unicode-bidi: normal; font-size: 1.5rem; text-align: left; letter-spacing: 0; }
 .champ.ay { font-family: "Ayneha Pro"; direction: rtl; unicode-bidi: bidi-override; font-size: 1.9rem; }
-#tr-touches[hidden], #tr-aide[hidden] { display: none; }
+#tr-touches[hidden], #tr-aide[hidden], #tr-clavier-zone[hidden] { display: none; }
 .sortie-vide { font-family: "Jost", sans-serif; direction: ltr; unicode-bidi: normal; font-size: 1rem; color: #5A6378; text-align: right; }
 .barre-outils { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 12px; }
 .barre-outils button { font: inherit; font-weight: 600; font-size: .95rem; padding: 8px 14px; border-radius: 999px; border: 2px solid rgba(24, 33, 58, .25); background: #FFFCF6; color: var(--encre); cursor: pointer; }
