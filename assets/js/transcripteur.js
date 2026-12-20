@@ -1,4 +1,4 @@
-/* AYNEHA - page Transcripteur (latin vers AYNEHA).
+/* AYNEHA - page Transcripteur (latin ⇄ AYNEHA, version 4.0 : les deux sens).
    Concepteur et créateur : Mahamadou Issiaka MAIGA (MAIGUS)
    SPDX-License-Identifier: GPL-3.0-or-later */
 (function () {
@@ -12,12 +12,37 @@
   var detail = document.getElementById("tr-detail");
   if (!A || !entree || !sortie) return;
   var dernier = { text: "", words: [] };
-  var CLE = "ayneha-transcripteur";
+  var CLE = "ayneha-transcripteur", CLE_SENS = "ayneha-transcripteur-sens";
+  var sens = "latin"; // "latin" : latin -> AYNEHA ; "ayneha" : AYNEHA -> latin
+  var latinSortie = "";
+  var bSens = document.getElementById("tr-sens"), label = document.getElementById("tr-label");
+  var aide = document.getElementById("tr-aide"), touches = document.getElementById("tr-touches");
+  var bCopier = document.getElementById("tr-copier"), bImage = document.getElementById("tr-image");
+  var expl = document.getElementById("tr-explication"), note = document.getElementById("tr-note");
+
+  function appliquerSens() {
+    var ay = sens === "ayneha";
+    entree.classList.toggle("ay", ay);
+    entree.placeholder = ay ? T("Collez ici un texte écrit en AYNEHA", "Paste a text written in AYNEHA here") : T("Par exemple : Maali ni cayɛno ga", "For example: Maali ni cayɛno ga");
+    label.textContent = ay ? T("Texte en AYNEHA", "Text in AYNEHA") : T("Texte en lettres latines", "Text in Latin letters");
+    bSens.textContent = ay ? T("⇄ Passer du latin à AYNEHA", "⇄ Switch to Latin → AYNEHA") : T("⇄ Passer de AYNEHA au latin", "⇄ Switch to AYNEHA → Latin");
+    aide.hidden = ay; touches.hidden = ay; bImage.hidden = ay; if (expl) expl.hidden = ay; if (note) note.hidden = ay;
+    bCopier.textContent = ay ? T("Copier le texte latin", "Copy the Latin text") : T("Copier le texte AYNEHA", "Copy the AYNEHA text");
+  }
 
   function message(t) { etat.textContent = t; if (t) setTimeout(function () { if (etat.textContent === t) etat.textContent = ""; }, 3500); }
 
   function maj() {
     var v = entree.value;
+    if (sens === "ayneha") {
+      latinSortie = A.toLatin(v);
+      sortie.classList.remove("ay");
+      if (v.trim()) { sortie.classList.remove("sortie-vide"); sortie.classList.add("sortie-latin"); sortie.textContent = latinSortie; }
+      else { sortie.classList.add("sortie-vide"); sortie.classList.remove("sortie-latin"); sortie.textContent = T("Le texte en lettres latines apparaît ici.", "The text in Latin letters appears here."); }
+      try { localStorage.setItem(CLE + "-ay", v); } catch (e) { /* stockage indisponible */ }
+      return;
+    }
+    sortie.classList.add("ay"); sortie.classList.remove("sortie-latin");
     dernier = A.transcribe(v);
     if (v.trim()) {
       sortie.classList.remove("sortie-vide");
@@ -63,7 +88,21 @@
     maj();
   });
 
+  bSens.addEventListener("click", function () {
+    var avant = sens === "latin" ? dernier.text : latinSortie;
+    sens = sens === "latin" ? "ayneha" : "latin";
+    try { localStorage.setItem(CLE_SENS, sens); } catch (e) { /* rien */ }
+    appliquerSens();
+    entree.value = avant || "";
+    maj(); entree.focus();
+  });
+
   document.getElementById("tr-copier").addEventListener("click", function () {
+    if (sens === "ayneha") {
+      if (!latinSortie.trim()) { message(T("Il n'y a rien à copier pour l'instant.", "There is nothing to copy yet.")); return; }
+      window.aynehaCopier(latinSortie).then(function () { message(T("Texte latin copié.", "Latin text copied.")); }, function () { message(T("La copie a échoué. Sélectionnez le texte et copiez-le à la main.", "Copying failed. Select the text and copy it by hand.")); });
+      return;
+    }
     if (!dernier.text) { message(T("Il n'y a rien à copier pour l'instant.", "There is nothing to copy yet.")); return; }
     window.aynehaCopier(A.forPaste(dernier.text)).then(function () { message(T("Texte AYNEHA copié.", "AYNEHA text copied.")); }, function () { message(T("La copie a échoué. Sélectionnez le texte et copiez-le à la main.", "Copying failed. Select the text and copy it by hand.")); });
   });
@@ -77,7 +116,11 @@
     A.enImage(dernier.text, function (r) { message(r === "app" ? (window.AynehaApp.enregistreDansGalerie && !window.AynehaApp.enregistreDansGalerie() ? T("Choisissez où enregistrer ou envoyer l'image.", "Choose where to save or send the image.") : T("Image enregistrée dans vos images (dossier Pictures/AYNEHA).", "Image saved in your pictures (Pictures/AYNEHA folder).")) : r === "echec" ? T("L'image n'a pas pu être enregistrée.", "The image could not be saved.") : T("Image enregistrée dans vos téléchargements.", "Image saved in your downloads.")); });
   });
 
-  try { var sauve = localStorage.getItem(CLE); if (sauve) entree.value = sauve; } catch (e) { /* rien */ }
+  try {
+    if (localStorage.getItem(CLE_SENS) === "ayneha") sens = "ayneha";
+    var sauve = localStorage.getItem(sens === "ayneha" ? CLE + "-ay" : CLE); if (sauve) entree.value = sauve;
+  } catch (e) { /* rien */ }
+  appliquerSens();
   entree.addEventListener("input", maj);
   maj();
 })();

@@ -185,6 +185,34 @@
     }).join("");
   }
 
+  /* ---------- Transcription AYNEHA -> latin (version 4.0 du transcripteur) ----------
+     Chaque caractère AYNEHA donne une seule forme latine, celle du lexique :
+     nasalisées ã ẽ ĩ õ ũ, ouvertes ɛ ɔ, doubles = lettre doublée, muette = consonne seule,
+     Ʃ = sh, TƩ = c, DJ = dj, Ɲ = ɲ, Ŋ = ŋ. */
+  var LAT_BASE = { A: "a", E: "e", I: "i", O: "o", U: "u", B: "b", P: "p", M: "m", F: "f", W: "w", D: "d", T: "t",
+    N: "n", L: "l", R: "r", S: "s", Z: "z", SH: "sh", TS: "c", J: "j", DJ: "dj", GN: "ɲ", Y: "y", G: "g", K: "k", H: "h", NG: "ŋ" };
+  var LAT_DOUBLE = { SH: "shsh", TS: "cc", DJ: "djdj" };
+  var LAT_NASAL = { A: "ã", E: "ẽ", I: "ĩ", O: "õ", U: "ũ" };
+  var LAT_OPEN = { E: "ɛ", O: "ɔ" };
+  var NOM = null;
+  function toLatin(input) {
+    if (!NOM) { NOM = {}; Object.keys(CP).forEach(function (k) { NOM[CP[k]] = k; }); }
+    var src = String(input).replace(/[\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, "");
+    return Array.from(src).map(function (c) {
+      if (c === "\u2E2E") return "?";
+      var name = NOM[c.codePointAt(0)];
+      if (!name) return c;
+      if (name === "," || name === ";") return name;
+      if (/^D\d$/.test(name)) return name.slice(1);
+      if (name.indexOf("acc:") === 0) return "";
+      var p = name.split(":"), b = p[0], m = p[1];
+      if (m === "n") return LAT_NASAL[b];
+      if (m === "o") return LAT_OPEN[b];
+      if (m === "d") return LAT_DOUBLE[b] || (LAT_BASE[b] + LAT_BASE[b]);
+      return LAT_BASE[b];
+    }).join("");
+  }
+
   /* Ordre visuel d'une ligne (pour le dessin sur canvas, qui ignore bidi-override). */
   var MIRROR = { "(": ")", ")": "(", "[": "]", "]": "[", "{": "}", "}": "{", "«": "»", "»": "«", "<": ">", ">": "<" };
   function visualLine(line) {
@@ -252,6 +280,6 @@
 
   window.Ayneha = {
     CP: CP, ch: ch, digits: digits, transcribe: transcribe, explain: explain,
-    tokenName: tokenName, forPaste: forPaste, visualLine: visualLine, enImage: enImage
+    tokenName: tokenName, forPaste: forPaste, toLatin: toLatin, visualLine: visualLine, enImage: enImage
   };
 })();

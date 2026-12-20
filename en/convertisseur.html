@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Latin to AYNEHA transcriber</title>
-<meta name="description" content="Transcribe Songhay text typed in Latin letters into the AYNEHA script, live, with an explanation of each letter. Copy or export as an image.">
+<title>Latin ⇄ AYNEHA transcriber</title>
+<meta name="description" content="Transcribe Songhay text from Latin letters into AYNEHA, or from AYNEHA into Latin letters, live, with an explanation of each letter. Copy or export as an image.">
 <meta name="author" content="Mahamadou Issiaka MAIGA (MAIGUS)">
 <meta name="theme-color" content="#0E1A30">
 <link rel="canonical" href="https://ayneha.org/en/convertisseur.html">
@@ -13,8 +13,8 @@
 <link rel="alternate" hreflang="x-default" href="https://ayneha.org/convertisseur.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AYNEHA">
-<meta property="og:title" content="Latin to AYNEHA transcriber">
-<meta property="og:description" content="Transcribe Songhay text typed in Latin letters into the AYNEHA script, live, with an explanation of each letter. Copy or export as an image.">
+<meta property="og:title" content="Latin ⇄ AYNEHA transcriber">
+<meta property="og:description" content="Transcribe Songhay text from Latin letters into AYNEHA, or from AYNEHA into Latin letters, live, with an explanation of each letter. Copy or export as an image.">
 <meta property="og:url" content="https://ayneha.org/en/convertisseur.html">
 <meta property="og:image" content="https://ayneha.org/assets/img/apercu.png">
 <meta property="og:locale" content="en_GB">
@@ -24,7 +24,7 @@
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/ayneha-pro.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=20261220164049">
+<link rel="stylesheet" href="../assets/css/site.css?v=20261220164812">
 
 </head>
 <body>
@@ -55,18 +55,21 @@
 <main id="contenu">
 <section class="outil-tete">
   <div class="wrap">
-    <h1>Latin → AYNEHA transcriber</h1>
-    <p class="doux">Version 3.1</p>
-    <p>Write Songhay in Latin letters, the way you pronounce it: the text is written in AYNEHA as you type. Nothing is sent over the internet; everything happens in your browser.</p>
+    <h1>Latin ⇄ AYNEHA transcriber</h1>
+    <p class="doux">Version 4.0</p>
+    <p>Write Songhay in Latin letters, the way you pronounce it: the text is written in AYNEHA as you type. With the ⇄ button, paste an AYNEHA text to read it in Latin letters. Nothing is sent over the internet; everything happens in your browser.</p>
   </div>
 </section>
 
 <section class="section-serree">
+  <div class="wrap">
+    <button type="button" class="btn" id="tr-sens" style="margin-bottom:18px">⇄ Switch to AYNEHA → Latin</button>
+  </div>
   <div class="wrap atelier">
     <div>
-      <label for="tr-entree" style="display:block;font-weight:600;color:var(--sable);margin-bottom:8px">Text in Latin letters</label>
+      <label for="tr-entree" id="tr-label" style="display:block;font-weight:600;color:var(--sable);margin-bottom:8px">Text in Latin letters</label>
       <textarea class="champ" id="tr-entree" spellcheck="false" autocapitalize="off" placeholder="For example: Maali ni cayɛno ga"></textarea>
-      <p class="doux petit" style="margin:10px 0 0">Letters missing from your keyboard:</p>
+      <p class="doux petit" style="margin:10px 0 0" id="tr-aide">Letters missing from your keyboard:</p>
       <div class="touches-rapides" id="tr-touches">
         <button type="button" data-c="ŋ">ŋ</button><button type="button" data-c="ɲ">ɲ</button><button type="button" data-c="š">š</button>
         <button type="button" data-c="ɛ">ɛ</button><button type="button" data-c="ɔ">ɔ</button>
@@ -83,7 +86,7 @@
         </div>
         <p class="message-etat" id="tr-etat" role="status"></p>
       </div>
-      <p class="doux petit" style="margin-top:12px">Copied text only appears in AYNEHA for people who have the Ayneha Pro font. To send it on WhatsApp or elsewhere, an image is safer: it can be read everywhere.</p>
+      <p class="doux petit" style="margin-top:12px" id="tr-note">Copied text only appears in AYNEHA for people who have the Ayneha Pro font. To send it on WhatsApp or elsewhere, an image is safer: it can be read everywhere.</p>
     </div>
   </div>
 </section>
@@ -156,7 +159,7 @@
       <div>
         <h2>Online tools</h2>
         <ul>
-          <li><a href="convertisseur.html">Latin → AYNEHA transcriber</a></li>
+          <li><a href="convertisseur.html">Latin ⇄ AYNEHA transcriber</a></li>
           <li><a href="editeur.html">Text editor</a></li>
           <li><a href="clavier.html">Keyboard</a></li>
           <li><a href="calculatrice.html">Calculator</a></li>
@@ -196,7 +199,7 @@
   </div>
 </footer>
 <button class="haut-page" type="button" aria-label="Back to top">&#8593;</button>
-<script src="../assets/js/site.js?v=20261220164049"></script>
+<script src="../assets/js/site.js?v=20261220164812"></script>
 <script src="../assets/js/ayneha.js"></script>
 <script src="../assets/js/transcripteur.js"></script>
 </body>

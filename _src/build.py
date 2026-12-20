@@ -484,7 +484,7 @@ PIED_EN = """<footer class="pied">
       <div>
         <h2>Online tools</h2>
         <ul>
-          <li><a href="convertisseur.html">Latin → AYNEHA transcriber</a></li>
+          <li><a href="convertisseur.html">Latin ⇄ AYNEHA transcriber</a></li>
           <li><a href="editeur.html">Text editor</a></li>
           <li><a href="clavier.html">Keyboard</a></li>
           <li><a href="calculatrice.html">Calculator</a></li>
@@ -555,7 +555,7 @@ def pied(lang="fr", nom="index.html"):
       <div>
         <h2>Outils en ligne</h2>
         <ul>
-          <li><a href="convertisseur.html">Transcripteur latin → AYNEHA</a></li>
+          <li><a href="convertisseur.html">Transcripteur latin ⇄ AYNEHA</a></li>
           <li><a href="editeur.html">Éditeur de texte</a></li>
           <li><a href="clavier.html">Clavier</a></li>
           <li><a href="calculatrice.html">Calculatrice</a></li>
@@ -755,7 +755,7 @@ def relier_en(src):
 # Quand un outil change, on change son numéro ici (décision de Maïgus, 3 déc. 2026).
 # L'éditeur n'est pas dans cette liste : son numéro est lu dans editeur/version.txt.
 VERSIONS_OUTILS = {
-    "transcripteur": "3.1",
+    "transcripteur": "4.0",
     "clavier": "1.2.1",
     "calculatrice": "2.0",
     "nombres": "1.0.1",

@@ -1,22 +1,25 @@
-title: Latin to AYNEHA transcriber
-description: Transcribe Songhay text typed in Latin letters into the AYNEHA script, live, with an explanation of each letter. Copy or export as an image.
+title: Latin ⇄ AYNEHA transcriber
+description: Transcribe Songhay text from Latin letters into AYNEHA, or from AYNEHA into Latin letters, live, with an explanation of each letter. Copy or export as an image.
 nav: outils
 scripts: assets/js/ayneha.js assets/js/transcripteur.js
 ---
 <section class="outil-tete">
   <div class="wrap">
-    <h1>Latin → AYNEHA transcriber</h1>
+    <h1>Latin ⇄ AYNEHA transcriber</h1>
     <p class="doux">Version {{version-transcripteur}}</p>
-    <p>Write Songhay in Latin letters, the way you pronounce it: the text is written in AYNEHA as you type. Nothing is sent over the internet; everything happens in your browser.</p>
+    <p>Write Songhay in Latin letters, the way you pronounce it: the text is written in AYNEHA as you type. With the ⇄ button, paste an AYNEHA text to read it in Latin letters. Nothing is sent over the internet; everything happens in your browser.</p>
   </div>
 </section>
 
 <section class="section-serree">
+  <div class="wrap">
+    <button type="button" class="btn" id="tr-sens" style="margin-bottom:18px">⇄ Switch to AYNEHA → Latin</button>
+  </div>
   <div class="wrap atelier">
     <div>
-      <label for="tr-entree" style="display:block;font-weight:600;color:var(--sable);margin-bottom:8px">Text in Latin letters</label>
+      <label for="tr-entree" id="tr-label" style="display:block;font-weight:600;color:var(--sable);margin-bottom:8px">Text in Latin letters</label>
       <textarea class="champ" id="tr-entree" spellcheck="false" autocapitalize="off" placeholder="For example: Maali ni cayɛno ga"></textarea>
-      <p class="doux petit" style="margin:10px 0 0">Letters missing from your keyboard:</p>
+      <p class="doux petit" style="margin:10px 0 0" id="tr-aide">Letters missing from your keyboard:</p>
       <div class="touches-rapides" id="tr-touches">
         <button type="button" data-c="ŋ">ŋ</button><button type="button" data-c="ɲ">ɲ</button><button type="button" data-c="š">š</button>
         <button type="button" data-c="ɛ">ɛ</button><button type="button" data-c="ɔ">ɔ</button>
@@ -33,7 +36,7 @@ scripts: assets/js/ayneha.js assets/js/transcripteur.js
         </div>
         <p class="message-etat" id="tr-etat" role="status"></p>
       </div>
-      <p class="doux petit" style="margin-top:12px">Copied text only appears in AYNEHA for people who have the Ayneha Pro font. To send it on WhatsApp or elsewhere, an image is safer: it can be read everywhere.</p>
+      <p class="doux petit" style="margin-top:12px" id="tr-note">Copied text only appears in AYNEHA for people who have the Ayneha Pro font. To send it on WhatsApp or elsewhere, an image is safer: it can be read everywhere.</p>
     </div>
   </div>
 </section>
