@@ -793,3 +793,5 @@ td .ay { font-size: 2rem; color: var(--sable); }
 .capture-vue .capture-fermer { position: absolute; top: max(14px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right)); }
 @media (max-width: 560px) { .capture-vue .capture-prec, .capture-vue .capture-suiv { position: absolute; bottom: max(16px, env(safe-area-inset-bottom)); } .capture-vue .capture-prec { left: 22%; } .capture-vue .capture-suiv { right: 22%; } .capture-vue img { max-height: calc(100dvh - 160px); } }
 html.capture-ouverte { overflow: hidden; }
+
+#tr-sens, #tr-sens:hover, #tr-sens:focus { color: #fff; }
