@@ -41,7 +41,7 @@ APPS = [
         "statut": "nouveau",
         "glyphe": "H",
         "orange": True,
-        "resume": "Apprendre à lire et à écrire l'AYNEHA, seul et à son rythme.",
+        "resume": "Apprendre à lire et à écrire AYNEHA, seul et à son rythme.",
         "intro": [
             "AYNEHA School accompagne l'apprenant de la première lettre jusqu'à la lecture de vrais mots songhay. Tout se fait dans l'application, sans connexion : on peut apprendre au village comme en ville.",
         ],
@@ -84,7 +84,7 @@ APPS = [
             "AYNEHA Home est l'application officielle du site : l'alphabet, les règles, les outils en ligne et les ressources, toujours à portée de main. Elle reste utilisable en mode avion et se met à jour toute seule dès que la connexion revient.",
         ],
         "points": [
-            "Tout le site dans l'application : l'alphabet, les règles d'écriture, les quiz, le lexique, la galerie, les ressources et les pages Enseigner l'AYNEHA",
+            "Tout le site dans l'application : l'alphabet, les règles d'écriture, les quiz, le lexique, la galerie, les ressources et les pages Enseigner AYNEHA",
             "Les outils en ligne aussi : le transcripteur, le clavier, la calculatrice, le convertisseur de nombres, l'horloge et la carte à partager",
             'En français et en anglais, avec le bouton FR | EN du site',
             "Fonctionne en mode avion dès l'installation : le site est déjà copié dans l'application",
@@ -113,7 +113,7 @@ APPS = [
         "glyphe": "K",
         "resume": "Le clavier pour écrire en AYNEHA sur votre téléphone et partager vos textes en image.",
         "intro": [
-            "AYNEHA Keyboard s'installe comme un clavier Android. Comme l'AYNEHA se trouve dans la zone d'usage privé d'Unicode, il n'est pas encore affiché par les téléphones ni par les applications comme WhatsApp ou Facebook : un texte AYNEHA tapé directement s'y afficherait en carrés. Écrivez donc votre texte dans la zone de test du clavier, puis touchez Partager : il devient une image, lisible par tous, même sans la police AYNEHA.",
+            "AYNEHA Keyboard s'installe comme un clavier Android. Comme AYNEHA se trouve dans la zone d'usage privé d'Unicode, il n'est pas encore affiché par les téléphones ni par les applications comme WhatsApp ou Facebook : un texte AYNEHA tapé directement s'y afficherait en carrés. Écrivez donc votre texte dans la zone de test du clavier, puis touchez Partager : il devient une image, lisible par tous, même sans la police AYNEHA.",
         ],
         "points": [
             'Toutes les lettres AYNEHA : les 22 consonnes et les 5 voyelles, sur une disposition en trois rangées (10, 10 et 7 touches)',
@@ -213,7 +213,7 @@ APPS = [
         "points": [
             "Six systèmes de chiffres : AYNEHA, N'Ko, adlam, Dogon NÈNÈ, arabe et français",
             "Conversion dans tous les sens, jusqu'à 10 chiffres, avec séparateurs de milliers",
-            "Le pavé numérique affiche les chiffres du système de départ, de droite à gauche pour l'AYNEHA, le N'Ko, l'adlam et le Dogon NÈNÈ",
+            "Le pavé numérique affiche les chiffres du système de départ, de droite à gauche pour AYNEHA, le N'Ko, l'adlam et le Dogon NÈNÈ",
             "Les six résultats s'affichent en même temps, à mesure que vous tapez",
             "Les polices AYNEHA et adlam sont intégrées à l'application",
             "Mise à jour depuis ayneha.org : tirez vers le bas (l'écran principal, tout en haut) pour vérifier s'il existe une nouvelle version",
@@ -281,7 +281,7 @@ APPS = [
         "confidentialite": "Aucun compte, aucun numéro de téléphone, aucun serveur, aucune publicité. Les messages ne passent jamais par Internet : ils restent sur les téléphones. Internet sert uniquement à chercher une nouvelle version, quand vous le demandez.",
         "intro": [
             "Margey est une messagerie qui fonctionne sans Internet, sans compte et sans serveur. Les téléphones proches se parlent en Bluetooth et forment un réseau maillé : chaque téléphone relaie les messages des autres, de proche en proche.",
-            "Margey n'est pas réservée aux personnes qui écrivent l'AYNEHA : elle est faite pour tout le monde. Elle s'utilise au choix en AYNEHA, en français ou en anglais, et on change de langue à tout moment. Celles et ceux qui le souhaitent peuvent ainsi découvrir l'AYNEHA en voyant les mêmes mentions dans leur langue.",
+            "Margey n'est pas réservée aux personnes qui écrivent AYNEHA : elle est faite pour tout le monde. Elle s'utilise au choix en AYNEHA, en français ou en anglais, et on change de langue à tout moment. Celles et ceux qui le souhaitent peuvent ainsi découvrir AYNEHA en voyant les mêmes mentions dans leur langue.",
             "Elle est pensée pour les villages, les marchés, les rassemblements et toutes les zones où la connexion manque, au Mali comme ailleurs.",
         ],
         "reserve": "Version de test. Le réseau maillé fonctionne d'autant mieux que beaucoup de téléphones proches ont Margey. Vos retours aident à améliorer l'application.",

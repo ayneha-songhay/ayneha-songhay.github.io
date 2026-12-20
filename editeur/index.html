@@ -550,7 +550,7 @@ window.EDITOR_CONFIG = {
   appName: "AYNEHA Editor",
   displayName: "AYNEHA Web Editor",
   scriptName: "AYNEHA",
-  version: "1.1.1",
+  version: "1.2.0",
   site: "https://ayneha.org",
   sourceCode: "https://github.com/maigus223/ayneha-web-editor",
   devContact: "contact@ayneha.org",
@@ -615,7 +615,7 @@ window.EDITOR_CONFIG = {
   /* Plages de caractères. Les codes ci-dessus sont les codes de référence de la
      matrice officielle (U+E000-U+E061). L'éditeur écrit les documents dans la
      plage actuelle de la police Ayneha Pro, celle du site, du transcripteur et
-     d'AYNEHA School : plan 16 (U+10FF7C-U+10FFDD), même ordre, décalage fixe.
+     de AYNEHA School : plan 16 (U+10FF7C-U+10FFDD), même ordre, décalage fixe.
      Un texte reçu dans l'ancienne plage est converti automatiquement. */
   legacyRangeStart: 0xE000,
   legacyRangeEnd: 0xE061,
@@ -643,7 +643,7 @@ window.EDITOR_CONFIG = {
     spaceWord: [0xE020, 0xE01B, 0xE011, 0xE021, 0xE01E, 0xE020]
   },
 
-  // Couleurs proposées pour le texte (comme dans l'ancienne version d'AYNEHA Editor)
+  // Couleurs proposées pour le texte (comme dans l'ancienne version de AYNEHA Editor)
   colors: [
     ["#18213A", { fr: "Encre", en: "Ink" }],
     ["#C25F12", { fr: "Orange", en: "Orange" }],
@@ -661,7 +661,7 @@ window.EDITOR_CONFIG = {
 };
 </script>
 <script>/* AYNEHA - transcription latin -> AYNEHA, explication des lettres, copie pour WhatsApp.
-   Repris de l'ancienne version d'AYNEHA Editor (v0.3) et du transcripteur officiel,
+   Repris de l'ancienne version de AYNEHA Editor (v0.3) et du transcripteur officiel,
    avec les règles du 13 octobre 2026. Écrit dans la plage actuelle (plan 16).
    Concepteur et créateur : Mahamadou Issiaka MAIGA (MAIGUS)
    SPDX-License-Identifier: GPL-3.0-or-later */
@@ -669,7 +669,7 @@ window.EDITOR_CONFIG = {
   "use strict";
 
   var CP = {"D0": 1113980, "D1": 1113981, "D2": 1113982, "D3": 1113983, "D4": 1113984, "D5": 1113985, "D6": 1113986, "D7": 1113987, "D8": 1113988, "D9": 1113989, "B": 1113990, "P": 1113991, "M": 1113992, "F": 1113993, "W": 1113994, "D": 1113995, "T": 1113996, "N": 1113997, "L": 1113998, "R": 1113999, "S": 1114000, "Z": 1114001, "SH": 1114002, "TS": 1114003, "J": 1114004, "DJ": 1114005, "GN": 1114006, "Y": 1114007, "G": 1114008, "K": 1114009, "H": 1114010, "NG": 1114011, "A": 1114012, "E": 1114013, "I": 1114014, "O": 1114015, "U": 1114016, "A:d": 1114017, "A:n": 1114018, "E:d": 1114019, "E:n": 1114020, "E:o": 1114021, "I:d": 1114022, "I:n": 1114023, "O:d": 1114024, "O:n": 1114025, "O:o": 1114026, "U:d": 1114027, "U:n": 1114028, "B:d": 1114029, "B:m": 1114030, "P:d": 1114031, "P:m": 1114032, "M:d": 1114033, "M:m": 1114034, "F:d": 1114035, "F:m": 1114036, "W:d": 1114037, "W:m": 1114038, "D:d": 1114039, "D:m": 1114040, "T:d": 1114041, "T:m": 1114042, "N:d": 1114043, "N:m": 1114044, "L:d": 1114045, "L:m": 1114046, "R:d": 1114047, "R:m": 1114048, "S:d": 1114049, "S:m": 1114050, "Z:d": 1114051, "Z:m": 1114052, "SH:d": 1114053, "TS:d": 1114054, "J:d": 1114055, "DJ:d": 1114056, "DJ:m": 1114057, "GN:d": 1114058, "Y:d": 1114059, "Y:m": 1114060, "G:d": 1114061, "G:m": 1114062, "K:d": 1114063, "K:m": 1114064, "NG:d": 1114065, "NG:m": 1114066, "acc:nA": 1114067, "acc:nE": 1114068, "acc:nI": 1114069, "acc:nO": 1114070, "acc:nU": 1114071, "acc:oE": 1114072, "acc:oO": 1114073, "acc:d": 1114074, "acc:m": 1114075, ",": 1114076, ";": 1114077};
-  var LATIN = {"A": {"label": "A", "son": "a comme dans « papa »", "epel": "a", "lat": "a"}, "E": {"label": "E", "son": "é comme dans « été »", "epel": "e", "lat": "e"}, "I": {"label": "I", "son": "i comme dans « lit »", "epel": "i", "lat": "i"}, "O": {"label": "O", "son": "o comme dans « mot »", "epel": "o", "lat": "o"}, "U": {"label": "U", "son": "ou comme dans « loup »", "epel": "u", "lat": "u"}, "B": {"label": "B", "son": "b comme dans « bol »", "epel": "ba", "lat": "b"}, "P": {"label": "P", "son": "p comme dans « pain »", "epel": "pa", "lat": "p"}, "M": {"label": "M", "son": "m comme dans « mur »", "epel": "ma", "lat": "m"}, "F": {"label": "F", "son": "f comme dans « fer »", "epel": "fa", "lat": "f"}, "W": {"label": "W", "son": "w comme dans « oui »", "epel": "wa", "lat": "w"}, "D": {"label": "D", "son": "d comme dans « dé »", "epel": "da", "lat": "d"}, "T": {"label": "T", "son": "t comme dans « tas »", "epel": "ta", "lat": "t"}, "N": {"label": "N", "son": "n comme dans « nid »", "epel": "na", "lat": "n"}, "L": {"label": "L", "son": "l comme dans « lac »", "epel": "la", "lat": "l"}, "R": {"label": "R", "son": "r roulé", "epel": "ra", "lat": "r"}, "S": {"label": "S", "son": "s toujours sourd, comme dans « sel »", "epel": "sa", "lat": "s"}, "Z": {"label": "Z", "son": "z comme dans « zèbre »", "epel": "za", "lat": "z"}, "SH": {"label": "Ʃ", "son": "ch comme dans « chat »", "epel": "sha", "lat": "sh"}, "TS": {"label": "TƩ", "son": "tch comme dans « tchèque »", "epel": "tcha", "lat": "tch"}, "J": {"label": "J", "son": "j comme dans « jour »", "epel": "ja", "lat": "j"}, "DJ": {"label": "DJ", "son": "dj comme dans « djembé »", "epel": "dja", "lat": "dj"}, "GN": {"label": "Ɲ", "son": "gn comme dans « agneau »", "epel": "ɲa", "lat": "ɲ"}, "Y": {"label": "Y", "son": "y comme dans « yeux »", "epel": "ya", "lat": "y"}, "G": {"label": "G", "son": "g toujours dur, comme dans « gare »", "epel": "ga", "lat": "g"}, "K": {"label": "K", "son": "k comme dans « kilo »", "epel": "ka", "lat": "k"}, "H": {"label": "H", "son": "h toujours prononcé (aspiré)", "epel": "ha", "lat": "h"}, "NG": {"label": "Ŋ", "son": "ng comme dans l'anglais « sing »", "epel": "ŋa", "lat": "ŋ"}};
+  var LATIN = {"A": {"label": "A", "son": "a comme dans « papa »", "epel": "a", "lat": "a"}, "E": {"label": "E", "son": "é comme dans « été »", "epel": "e", "lat": "e"}, "I": {"label": "I", "son": "i comme dans « lit »", "epel": "i", "lat": "i"}, "O": {"label": "O", "son": "o comme dans « mot »", "epel": "o", "lat": "o"}, "U": {"label": "U", "son": "ou comme dans « loup »", "epel": "u", "lat": "u"}, "B": {"label": "B", "son": "b comme dans « bol »", "epel": "ba", "lat": "b"}, "P": {"label": "P", "son": "p comme dans « pain »", "epel": "pa", "lat": "p"}, "M": {"label": "M", "son": "m comme dans « mur »", "epel": "ma", "lat": "m"}, "F": {"label": "F", "son": "f comme dans « fer »", "epel": "fa", "lat": "f"}, "W": {"label": "W", "son": "w comme dans « oui »", "epel": "wa", "lat": "w"}, "D": {"label": "D", "son": "d comme dans « dé »", "epel": "da", "lat": "d"}, "T": {"label": "T", "son": "t comme dans « tas »", "epel": "ta", "lat": "t"}, "N": {"label": "N", "son": "n comme dans « nid »", "epel": "na", "lat": "n"}, "L": {"label": "L", "son": "l comme dans « lac »", "epel": "la", "lat": "l"}, "R": {"label": "R", "son": "r comme dans « rat »", "epel": "ra", "lat": "r"}, "S": {"label": "S", "son": "s toujours sourd, comme dans « sel »", "epel": "sa", "lat": "s"}, "Z": {"label": "Z", "son": "z comme dans « zèbre »", "epel": "za", "lat": "z"}, "SH": {"label": "Ʃ", "son": "ch comme dans « chat »", "epel": "sha", "lat": "sh"}, "TS": {"label": "TƩ", "son": "tch comme dans « tchèque »", "epel": "tcha", "lat": "tch"}, "J": {"label": "J", "son": "j comme dans « jour »", "epel": "ja", "lat": "j"}, "DJ": {"label": "DJ", "son": "dj comme dans « djembé »", "epel": "dja", "lat": "dj"}, "GN": {"label": "Ɲ", "son": "gn comme dans « agneau »", "epel": "ɲa", "lat": "ɲ"}, "Y": {"label": "Y", "son": "y comme dans « yaourt »", "epel": "ya", "lat": "y"}, "G": {"label": "G", "son": "g toujours dur, comme dans « gare »", "epel": "ga", "lat": "g"}, "K": {"label": "K", "son": "k comme dans « kilo »", "epel": "ka", "lat": "k"}, "H": {"label": "H", "son": "h toujours prononcé (aspiré)", "epel": "ha", "lat": "h"}, "NG": {"label": "Ŋ", "son": "ng comme dans l'anglais « sing »", "epel": "ŋa", "lat": "ŋ"}};
 
   function ch(name) { return String.fromCodePoint(CP[name]); }
 
@@ -754,6 +754,12 @@ window.EDITOR_CONFIG = {
         var nx = tokens[k + 1];
         if (!nx || nx.t !== "V") tk.m = "m";
       }
+    }
+    /* Règle de l'auteur (20 déc. 2026) : en début de mot, nb et np
+       s'écrivent mb et mp (nbala -> mbala). */
+    for (var q = 0; q < 1 && tokens.length > 1; q++) {
+      var a = tokens[q], bq = tokens[q + 1];
+      if (a.t === "C" && a.b === "N" && a.m === "m" && bq.t === "C" && (bq.b === "B" || bq.b === "P")) a.b = "M";
     }
     return tokens;
   }
@@ -2676,7 +2682,7 @@ window.EDITOR_CONFIG = {
       ['stats', null, t('stats'), fr ? "Compte les mots, les glyphes " + C.scriptName + ", les paragraphes et les lettres latines, et montre les lettres " + C.scriptName + " les plus fréquentes." : "Counts words, " + C.scriptName + " glyphs, paragraphs and Latin letters, and shows the most frequent " + C.scriptName + " letters."],
       [fr ? 'Documents' : 'Documents'],
       ['plus', null, fr ? 'Onglets' : 'Tabs', fr ? "Chaque document s'ouvre dans son propre onglet (par exemple un Coran, une Bible et un dictionnaire en même temps). Le « + » ouvre un nouvel onglet, la croix le ferme." : "Each document opens in its own tab (for example a Quran, a Bible and a dictionary at the same time). The \"+\" opens a new tab, the cross closes it."],
-      ['save', null, t('save'), fr ? "Enregistre le document dans un fichier .ayneha sur l'appareil. « Ouvrir un document » permet de le reprendre plus tard, avec toute sa mise en forme. Il ouvre aussi les fichiers texte (.txt) et les documents de l'ancienne version d'AYNEHA Editor." : "Saves the document as a .ayneha file on the device. \"Open a document\" lets you resume it later, with all its formatting. It also opens text files (.txt) and documents from the old version of AYNEHA Editor."],
+      ['save', null, t('save'), fr ? "Enregistre le document dans un fichier .ayneha sur l'appareil. « Ouvrir un document » permet de le reprendre plus tard, avec toute sa mise en forme. Il ouvre aussi les fichiers texte (.txt) et les documents de l'ancienne version de AYNEHA Editor." : "Saves the document as a .ayneha file on the device. \"Open a document\" lets you resume it later, with all its formatting. It also opens text files (.txt) and documents from the old version of AYNEHA Editor."],
       ['clock', null, t('autosaves'), fr ? "Toutes les 60 secondes, l'outil garde une copie de vos documents sur l'appareil, nommée avec la date, le jour et l'heure à la seconde. Rien n'est envoyé sur Internet." : "Every 60 seconds, the tool keeps a copy of your documents on the device, named with the date, day and time to the second. Nothing is sent to the Internet."],
       ['dict', null, t('dictionary'), fr ? "Trois dictionnaires à deux colonnes : " + C.scriptName + "-Français, " + C.scriptName + "-Anglais et " + C.scriptName + "-N'ko. Le tri se fait par l'ordre alphabétique " + C.scriptName + " (voyelles puis consonnes) ou par l'ordre latin, croissant ou décroissant. Chaque mot reste toujours sur la même ligne que son sens." : "Three two-column dictionaries: " + C.scriptName + "-French, " + C.scriptName + "-English and " + C.scriptName + "-N'ko. Sorting uses the " + C.scriptName + " alphabetical order (vowels then consonants) or the Latin order, ascending or descending. Each word always stays on the same row as its meaning."],
       ['edit', null, t('authorLabel'), t('authorHelp') + (lang === 'fr' ? " Le champ se trouve tout en haut du menu « Fichier ». Le lien du site est toujours à droite." : " The field is at the very top of the \"File\" menu. The site link is always on the right.")],

@@ -1,4 +1,4 @@
-/* AYNEHA - Quiz : les 6 jeux d'AYNEHA School, 10 questions chacun, meilleur score gardé.
+/* AYNEHA - Quiz : les 6 jeux de AYNEHA School, 10 questions chacun, meilleur score gardé.
    Concepteur et créateur : Mahamadou Issiaka MAIGA (MAIGUS)
    SPDX-License-Identifier: GPL-3.0-or-later */
 (function () {

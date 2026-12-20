@@ -97,6 +97,12 @@
         if (!nx || nx.t !== "V") tk.m = "m";
       }
     }
+    /* Règle de l'auteur (20 déc. 2026) : en début de mot, nb et np
+       s'écrivent mb et mp (nbala -> mbala, npɛsoba -> mpɛsoba). */
+    for (var q = 0; q < 1 && tokens.length > 1; q++) {
+      var a = tokens[q], bq = tokens[q + 1];
+      if (a.t === "C" && a.b === "N" && a.m === "m" && bq.t === "C" && (bq.b === "B" || bq.b === "P")) a.b = "M";
+    }
     return tokens;
   }
 

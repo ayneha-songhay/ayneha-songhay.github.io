@@ -27,7 +27,7 @@ def libre(nom, code=""):
 ANDROID = [
     {
         "id": "ayneha-school", "maj": "1er novembre 2026", "nom": "AYNEHA School", "type": "Application Android",
-        "intro": "AYNEHA School est une application pour apprendre à lire et à écrire l'AYNEHA. Cette page explique ce qu'elle fait, et surtout ce qu'elle ne fait pas, avec vos informations.",
+        "intro": "AYNEHA School est une application pour apprendre à lire et à écrire AYNEHA. Cette page explique ce qu'elle fait, et surtout ce qu'elle ne fait pas, avec vos informations.",
         "sections": [
             ("Aucune donnée collectée", "Tout fonctionne sur votre appareil, sans connexion. Vos réponses aux quiz, vos tracés et vos textes de l'Atelier ne sont envoyés nulle part."),
             ("Ce qui reste sur votre appareil", "Vos meilleurs scores, vos réglages (thème, taille du texte) et, si vous le saisissez, votre pseudo pour les images partagées. Désinstaller l'application les efface."),
@@ -199,7 +199,7 @@ WEB = [
     },
     {
         "id": "quiz", "nom": "Quiz", "type": "Outil web", "page": "quiz.html",
-        "intro": "Les quiz permettent de s'exercer à lire l'AYNEHA, directement dans le navigateur.",
+        "intro": "Les quiz permettent de s'exercer à lire AYNEHA, directement dans le navigateur.",
         "sections": [
             ("Tout reste dans votre navigateur", "Vos réponses ne sont ni enregistrées ni envoyées."),
             ("Meilleurs scores", "Votre meilleur score à chaque jeu est gardé dans le stockage de votre navigateur, sur votre appareil seulement. Effacer les données du site dans votre navigateur le supprime."),

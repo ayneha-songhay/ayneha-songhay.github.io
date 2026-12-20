@@ -29,7 +29,7 @@ import captures as CAPTURES  # noqa: E402
 
 SITE_URL = "https://ayneha.org"
 CONTACT = "contact@ayneha.org"
-# Sur le site, tout contact passe par l'e-mail pro d'AYNEHA (décision de Maïgus, 9 nov. 2026).
+# Sur le site, tout contact passe par l'e-mail pro de AYNEHA (décision de Maïgus, 9 nov. 2026).
 # L'alias du développeur (ALIAS_DEV) reste seulement dans les dépôts GitHub maigus223 ;
 # s'il arrive sur le site avec une copie d'outil (ex. editeur/), il est remplacé à la construction.
 CONTACT_DEV = CONTACT
@@ -42,7 +42,7 @@ NAV = [
     ("quiz", "quiz.html", "Quiz"),
     ("applications", "applications.html", "Applications"),
     ("outils", "outils.html", "Outils en ligne"),
-    ("education", "education.html", "Enseigner l'AYNEHA"),
+    ("education", "education.html", "Enseigner AYNEHA"),
     ("galerie", "galerie.html", "Galerie"),
     ("lexique", "lexique.html", "Lexique"),
     ("ressources", "ressources.html", "Ressources"),
@@ -549,7 +549,7 @@ def pied(lang="fr", nom="index.html"):
           <li><a href="lexique.html">Lexique</a></li>
           <li><a href="ressources.html">Ressources</a></li>
           <li><a href="ecritures-afrique.html">Les écritures d'Afrique de l'Ouest</a></li>
-          <li><a href="education.html">Enseigner l'AYNEHA</a></li>
+          <li><a href="education.html">Enseigner AYNEHA</a></li>
         </ul>
       </div>
       <div>
@@ -684,8 +684,8 @@ def js_data():
 SON_EN = {
     "A": "a as in “father”", "E": "e as in “they” (French é)", "I": "i as in “machine”", "O": "o as in “go”", "U": "u as in “food”",
     "B": "b as in “bed”", "P": "p as in “pen”", "M": "m as in “man”", "F": "f as in “fan”", "W": "w as in “we”", "D": "d as in “day”",
-    "T": "t as in “top”", "N": "n as in “no”", "L": "l as in “leg”", "R": "rolled r", "S": "s always voiceless, as in “sun”",
-    "Z": "z as in “zoo”", "SH": "sh as in “ship”", "TS": "ch as in “church”", "J": "s as in “measure”", "DJ": "j as in “jam”",
+    "T": "t as in “top”", "N": "n as in “no”", "L": "l as in “leg”", "R": "r as in “red”", "S": "s always voiceless, as in “sun”",
+    "Z": "z as in “zoo”", "SH": "sh as in “ship”", "TS": "ch as in “church”", "J": "j as in French “jour”", "DJ": "j as in “jam”",
     "GN": "ny as in “canyon”", "Y": "y as in “yes”", "G": "g always hard, as in “go”", "K": "k as in “kite”",
     "H": "h always pronounced, as in “hat”", "NG": "ng as in “sing”",
 }
@@ -755,12 +755,12 @@ def relier_en(src):
 # Quand un outil change, on change son numéro ici (décision de Maïgus, 3 déc. 2026).
 # L'éditeur n'est pas dans cette liste : son numéro est lu dans editeur/version.txt.
 VERSIONS_OUTILS = {
-    "transcripteur": "3.0",
-    "clavier": "1.2.0",
+    "transcripteur": "3.1",
+    "clavier": "1.2.1",
     "calculatrice": "2.0",
-    "nombres": "1.0.0",
+    "nombres": "1.0.1",
     "horloge": "2.2.2",
-    "carte": "1.0.0",
+    "carte": "1.1.0",
 }
 
 
@@ -930,7 +930,7 @@ def main():
             if chemin.startswith("./"):
                 chemin = chemin[2:]
             if chemin in ("manifest.json", "version.txt", "mises-a-jour.json", "assets/data/telechargements.json", "sitemap.xml", "robots.txt", "README.md", "LICENSE", ".gitignore", "_headers", "netlify.toml", "CNAME") or n.startswith("."):
-                # CNAME : non servi par GitHub Pages (404) - sa présence bloquait la mise à jour d'AYNEHA Home
+                # CNAME : non servi par GitHub Pages (404) - sa présence bloquait la mise à jour de AYNEHA Home
                 continue
             if chemin.startswith("assets/telechargements/"):
                 continue  # fichiers à télécharger : pas besoin de les embarquer dans l'appli
