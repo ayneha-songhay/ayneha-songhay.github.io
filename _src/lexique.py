@@ -1013,7 +1013,7 @@ MOTS = [
     ('kɔriãze', 'Korientzé', 'Korientzé', 'mali', 'Cercle (région de Mopti)', 'Circle (Mopti region)'),
     ('sofaka', 'Sofara', 'Sofara', 'mali', 'Cercle (région de Mopti)', 'Circle (Mopti region)'),
     ('togere-kũbe', 'Toguéré-Coumbé', 'Toguéré-Coumbé', 'mali', 'Cercle (région de Mopti)', 'Circle (Mopti region)'),
-    ('tɔbuktu', 'Tombouctou', 'Tombouctou', 'mali', 'Cercle (région de Tombouctou)', 'Circle (Tombouctou region)'),
+    ('tõbuktu', 'Tombouctou', 'Tombouctou', 'mali', 'Cercle (région de Tombouctou)', 'Circle (Tombouctou region)'),
     ('gũdam', 'Goundam', 'Goundam', 'mali', 'Cercle (région de Tombouctou)', 'Circle (Tombouctou region)'),
     ('dire', 'Diré', 'Diré', 'mali', 'Cercle (région de Tombouctou)', 'Circle (Tombouctou region)'),
     ('ɲafũke', 'Niafunké', 'Niafunké', 'mali', 'Cercle (région de Tombouctou)', 'Circle (Tombouctou region)'),
