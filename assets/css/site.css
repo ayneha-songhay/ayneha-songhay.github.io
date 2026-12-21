@@ -201,6 +201,9 @@ strong .ay, b .ay, .ay strong, .ay b, .ay.gras { font-weight: 700; }
 .hero { padding: 64px 0 72px; }
 .hero .wrap { display: grid; grid-template-columns: 1.02fr 1fr; gap: 56px; align-items: center; }
 .hero h1 { max-width: 12ch; }
+.annonce { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 22px; padding: 7px 16px 7px 7px; border-radius: 999px; border: 1px solid var(--orange); color: var(--texte); text-decoration: none; font-size: .95rem; line-height: 1.3; }
+.annonce b { background: var(--orange); color: #fff; border-radius: 999px; padding: 3px 11px; font-size: .85rem; }
+.annonce:hover { background: rgba(240,124,34,.14); }
 .hero .chapeau { font-size: 1.2rem; color: var(--texte-doux); max-width: 34em; }
 .hero .boutons { margin-top: 28px; }
 .ardoise-titre { text-align: right; font-size: clamp(3.4rem, 9vw, 6.4rem); line-height: 1.15; margin: 4px 0 0; white-space: nowrap; }
