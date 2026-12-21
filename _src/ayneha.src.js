@@ -97,11 +97,14 @@
         if (!nx || nx.t !== "V") tk.m = "m";
       }
     }
-    /* Règle de l'auteur (20 déc. 2026) : en début de mot, nb et np
-       s'écrivent mb et mp (nbala -> mbala, npɛsoba -> mpɛsoba). */
-    for (var q = 0; q < 1 && tokens.length > 1; q++) {
-      var a = tokens[q], bq = tokens[q + 1];
-      if (a.t === "C" && a.b === "N" && a.m === "m" && bq.t === "C" && (bq.b === "B" || bq.b === "P")) a.b = "M";
+    /* Règle de l'auteur (21 déc. 2026), en début de mot, n devant une consonne :
+       nb -> mb, np -> mp (nbala -> mbala) ; nm -> mm ;
+       n devant toute autre consonne -> ŋ (nw -> ŋw, ng -> ŋg, nt -> ŋt, nl -> ŋl, ns -> ŋs, nc -> ŋc, nr -> ŋr, nd -> ŋd). */
+    if (tokens.length > 1 && tokens[0].t === "C" && tokens[0].b === "N" && tokens[0].m === "m" && tokens[1].t === "C") {
+      var b1 = tokens[1].b;
+      if (b1 === "B" || b1 === "P") tokens[0].b = "M";
+      else if (b1 === "M") { if (tokens[1].m === null) tokens[1].m = "d"; tokens[1].r = tokens[0].r + tokens[1].r; tokens.shift(); }
+      else tokens[0].b = "NG";
     }
     return tokens;
   }
