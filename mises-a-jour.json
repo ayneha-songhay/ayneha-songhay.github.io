@@ -16,10 +16,10 @@
     },
     {
       "id": "ayneha-keyboard",
-      "version": "2.5.0",
-      "apk": "https://github.com/maigus223/ayneha-keyboard/releases/download/v2.5.0/AYNEHA-Keyboard-2.5.0.apk",
-      "sha256": "3844ea00e20e4f7024fcf74802ca0812d1508514f4c96bf35839f446807ead55",
-      "taille": 2588073
+      "version": "2.6.0",
+      "apk": "https://github.com/maigus223/ayneha-keyboard/releases/download/v2.6.0/AYNEHA-Keyboard-2.6.0.apk",
+      "sha256": "0f7535bb7bde471a566ef19d0b56ef0c964abcdeea0b53efc37a9ae3c86bd137",
+      "taille": 2610637
     },
     {
       "id": "ayneha-calc",
