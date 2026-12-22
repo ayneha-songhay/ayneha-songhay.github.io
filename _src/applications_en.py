@@ -70,6 +70,8 @@ TEXTES = {
             'Every AYNEHA letter: the 22 consonants and 5 vowels, on a three-row layout (10, 10 and 7 keys)',
             'Right-to-left layout: the first key of each row is on the right',
             'Long press on a letter for its other forms: nasal, open, double or silent',
+            'Typing help: while you type, the bar above the keys suggests 3 AYNEHA words that start with what you type; tap a word to write it in full',
+            'Personal dictionary: the AYNEHA words you type are learned and suggested first; long-press a suggested word to remove it',
             'Four pages: letters, symbols and punctuation, number pad in AYNEHA digits with operators, emojis',
             'Built-in test area, black writing on a white background, to write and reread your text',
             'Share button: the text becomes an image with the AYNEHA header, your nickname and the time if you wish, sent to the app of your choice',
@@ -84,7 +86,7 @@ TEXTES = {
             "To update: open the app, pull the main screen down, then tap the orange button if a new version is offered.",
         ],
         "compat": "Android 7 or newer.",
-        "reglages": "Vibration on touch; timestamp on shared images; nickname shown on images (20 characters at most).",
+        "reglages": "Vibration on touch; timestamp on shared images; nickname shown on images (20 characters at most); « Mon dictionnaire »: number of learned words and clearing.",
     },
     "ayneha-calc": {
         "outil": "Try the calculator online",
