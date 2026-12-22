@@ -1,0 +1,110 @@
+/* AYNEHA Dico - thème « papier ».
+   Concepteur et créateur : Mahamadou Issiaka MAIGA (MAIGUS)
+   SPDX-License-Identifier: GPL-3.0-or-later */
+@font-face { font-family: "Ayneha Pro"; src: url(ayneha-pro.woff2) format("woff2"); font-display: block; }
+
+:root {
+  --papier: #FBF6EC; --papier-2: #F3EADB; --blanc: #FFFDF8;
+  --encre: #1C1A17; --doux: #6B6459; --brique: #A63D2A; --brique-clair: #F4DED6;
+  --trait: #E2D6C2; --trait-fort: #D9CCB6;
+  --texte: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --titre: Georgia, "Times New Roman", serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--papier); color: var(--encre); font-family: var(--texte); line-height: 1.45; }
+a { color: var(--brique); }
+button { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+
+.ay { font-family: "Ayneha Pro"; direction: rtl; unicode-bidi: bidi-override; font-weight: 400; line-height: 1.35; }
+
+.entete { display: flex; align-items: center; gap: 12px; padding: 12px 24px; border-bottom: 2px solid var(--encre); background: var(--papier); position: sticky; top: 0; z-index: 30; }
+.marque { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--encre); }
+.marque b { font-size: 20px; letter-spacing: .5px; }
+.marque i { font-style: normal; font-weight: 700; font-size: 20px; color: var(--brique); }
+.langues { margin-left: auto; display: flex; border: 1.5px solid var(--encre); border-radius: 20px; overflow: hidden; }
+.langues button { border: 0; background: none; padding: 5px 12px; font-weight: 600; font-size: 13px; cursor: pointer; }
+.langues button[aria-pressed="true"] { background: var(--encre); color: var(--papier); }
+
+main { max-width: 780px; margin: 0 auto; padding: 24px 18px 10px; }
+h1 { font-family: var(--titre); font-size: 30px; margin: 0; }
+.sous { color: var(--doux); margin: 4px 0 14px; font-family: var(--titre); }
+.aide { color: var(--doux); font-size: 14px; margin: 0 0 8px; }
+
+.recherche { position: relative; }
+#champ { width: 100%; border: 2px solid var(--encre); background: var(--blanc); border-radius: 10px; padding: 12px 16px; font-size: 19px; color: var(--encre); outline: none; font-family: var(--texte); min-height: 56px; -webkit-appearance: none; appearance: none; }
+#champ:focus { box-shadow: 0 0 0 3px var(--brique-clair); }
+#champ.saisie-ay { font-family: "Ayneha Pro", var(--texte); font-size: 28px; direction: rtl; unicode-bidi: bidi-override; text-align: right; padding: 6px 16px 6px 48px; }
+#champ { padding-left: 48px; }
+.vider { position: absolute; left: 8px; top: 9px; width: 38px; height: 38px; border: 0; border-radius: 50%; background: var(--papier-2); color: var(--brique); font-size: 24px; line-height: 1; cursor: pointer; }
+#propositions.en-flux { position: static; margin: 0 0 14px; border-top: 1.5px solid var(--trait); border-radius: 10px; box-shadow: none; }
+#propositions.en-flux li:first-child { border-top: 0; }
+#propositions { list-style: none; margin: -4px 4px 0; padding: 0; background: var(--blanc); border: 1.5px solid var(--trait); border-top: 0; border-radius: 0 0 10px 10px; position: absolute; left: 0; right: 0; z-index: 20; box-shadow: 0 8px 18px rgba(28, 26, 23, .08); }
+#propositions li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 14px; border-top: 1px solid var(--trait); cursor: pointer; }
+#propositions li.actif, #propositions li:hover { background: var(--papier-2); box-shadow: inset 4px 0 0 var(--brique); }
+#propositions .ay { font-size: 26px; }
+.etat { min-height: 1.3em; margin: 6px 2px 0; font-size: 14px; color: var(--brique); }
+
+.claviers { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.onglet { border: 1.5px solid var(--trait-fort); background: var(--blanc); border-radius: 8px; padding: 6px 12px; font-weight: 600; font-size: 13px; color: var(--doux); cursor: pointer; }
+.onglet[aria-pressed="true"] { background: var(--brique); border-color: var(--brique); color: #fff; }
+.clavier { background: var(--papier-2); border: 1.5px solid var(--trait); border-radius: 10px; padding: 6px; margin-bottom: 14px; user-select: none; -webkit-user-select: none; }
+
+/* Clavier AYNEHA (même code que le clavier du site, couleurs « papier ») */
+.ak-row { display: flex; gap: 5px; margin-bottom: 5px; }
+.ak-row:last-child { margin-bottom: 0; }
+.ak-key { position: relative; flex: 1 1 0; min-width: 0; height: 52px; border: 1px solid var(--trait-fort); border-radius: 8px; background: var(--blanc); color: var(--encre); box-shadow: 0 2px 0 var(--trait-fort); display: flex; align-items: center; justify-content: center; cursor: pointer; touch-action: manipulation; padding: 0; }
+.ak-key .ak-glyph { font-family: "Ayneha Pro", var(--texte); font-size: 2.1rem; line-height: 1; pointer-events: none; }
+.ak-key-action, .ak-key-enter { background: var(--brique); border-color: var(--brique); color: #fff; box-shadow: 0 2px 0 #7d2c1e; }
+.ak-key-space .ak-glyph { font-size: 1.5rem; }
+.ak-key.ak-icon { font-size: 1.5rem; }
+.ak-key.ak-pressed { background: var(--brique-clair); }
+.ak-has-variants::after { content: ""; position: absolute; top: 5px; right: 6px; width: 5px; height: 5px; border-radius: 50%; background: var(--brique); }
+.ak-mirror, .ak-icon-mirror { display: inline-block; transform: scaleX(-1); }
+.ak-popup { position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); display: flex; gap: 5px; background: var(--blanc); border: 2px solid var(--brique); border-radius: 12px; padding: 6px; z-index: 40; box-shadow: 0 10px 24px rgba(28, 26, 23, .25); }
+.ak-popup-key { min-width: 60px; height: 60px; border: 1px solid var(--trait-fort); border-radius: 9px; background: var(--papier); color: var(--encre); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.ak-popup-key .ak-glyph { font-family: "Ayneha Pro", var(--texte); font-size: 2.5rem; }
+.ak-popup-key:hover { background: var(--brique-clair); }
+
+.fiche { background: var(--blanc); border: 1.5px solid var(--trait); border-top: 5px solid var(--brique); border-radius: 10px; padding: 18px 22px; margin: 14px 0 18px; box-shadow: 0 2px 0 var(--trait); scroll-margin-top: 80px; }
+.fiche-theme { margin: 0; font-size: 12px; color: var(--brique); text-transform: uppercase; letter-spacing: 1px; }
+.fiche-mot { font-size: 64px; text-align: right; margin: 4px 0 6px; line-height: 1.25; overflow-wrap: anywhere; }
+.fiche table { width: 100%; border-collapse: collapse; font-size: 17px; }
+.fiche td { padding: 9px 0; border-top: 1px dashed var(--trait); vertical-align: top; font-family: var(--titre); }
+.fiche td:first-child { font: 13px var(--texte); color: var(--doux); width: 100px; padding-top: 12px; }
+.fiche td.vide { font-family: var(--titre); font-style: italic; font-size: 14px; color: var(--doux); direction: ltr; }
+.boutons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.btn { border: 1.5px solid var(--encre); background: var(--blanc); border-radius: 8px; padding: 8px 14px; font-weight: 600; font-size: 14px; cursor: pointer; }
+.btn:hover { background: var(--papier-2); }
+
+.themes { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+.themes button { border: 1.5px solid var(--trait); background: none; border-radius: 16px; padding: 4px 12px; font-size: 13px; color: var(--doux); cursor: pointer; }
+.themes button[aria-pressed="true"] { border-color: var(--brique); color: var(--brique); font-weight: 700; background: var(--blanc); }
+
+.liste { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
+.liste li { background: var(--blanc); border: 1px solid var(--trait); border-radius: 8px; padding: 8px 12px; cursor: pointer; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.liste li:hover { border-color: var(--brique); }
+.liste .ay { font-size: 26px; }
+.liste .sens { align-self: flex-start; font-size: 14px; color: var(--doux); }
+.vide-liste { color: var(--doux); font-style: italic; }
+.plus { display: block; margin: 14px auto 0; }
+
+.apropos { margin: 26px 0 0; font-size: 14px; color: var(--doux); border-top: 1px solid var(--trait); padding-top: 12px; }
+.apropos summary { cursor: pointer; font-weight: 600; color: var(--encre); }
+.apropos p { margin: 8px 0; }
+.pied { text-align: center; color: var(--doux); font-size: 13px; padding: 22px 12px 28px; }
+
+@media (max-width: 560px) {
+  .entete { padding: 10px 14px; }
+  main { padding: 18px 12px 8px; }
+  h1 { font-size: 24px; }
+  .fiche-mot { font-size: 50px; }
+  .themes { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; }
+  .themes button { flex: 0 0 auto; }
+  .ak-key { height: 44px; border-radius: 7px; }
+  .ak-key .ak-glyph { font-size: 1.5rem; }
+  .ak-row { gap: 3px; margin-bottom: 4px; }
+  .ak-popup-key { min-width: 50px; height: 50px; }
+  .liste { grid-template-columns: 1fr 1fr; }
+}

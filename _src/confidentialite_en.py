@@ -161,6 +161,17 @@ WEB = [
         ],
     },
     {
+        "id": "dico", "nom": "AYNEHA Dico", "type": "Web tool", "page": "dico.html",
+        "intro": "AYNEHA Dico is an AYNEHA, French and English dictionary that works in the browser, even offline.",
+        "sections": [
+            ("Everything stays on your device", "The words you search for are not sent anywhere: the search runs in your browser. No account, no server, no tracker, no advertising."),
+            ("Chosen language", "The interface language (French or English) is kept in your browser's storage, on your device only."),
+            ("Copy and share", "“Copy” puts the word in your clipboard. “Share” opens your phone's share window: you choose who to send it to."),
+            ("Working offline", "After the first visit, the Dico's files are kept by your browser so it works without a connection. They contain no personal data."),
+            CHANGES,
+        ],
+    },
+    {
         "id": "clavier", "nom": "Keyboard", "type": "Web tool", "page": "clavier.html",
         "intro": "The online keyboard lets you write AYNEHA in the browser.",
         "sections": [

@@ -12,6 +12,7 @@ import json
 from urllib.parse import quote
 import os
 import re
+import shutil
 import sys
 
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -102,6 +103,8 @@ def macros(src, lang="fr"):
     src = src.replace("{{apps-accueil}}", rendu_apps_accueil())
     src = re.sub(r"\{\{apps-nav:([a-z-]+)\}\}", lambda m: apps_nav(m.group(1), lang == "en"), src)
     src = re.sub(r"\{\{version-([a-z]+)\}\}", lambda m: version_outil(m.group(1)), src)
+    src = src.replace("{{dico-mots}}", "{:,}".format(len(LEXIQUE.MOTS)).replace(",", "\u202f"))
+    src = src.replace("{{dico-themes}}", str(len({m[3] for m in LEXIQUE.MOTS})))
     src = src.replace("{{contact-dev}}", CONTACT_DEV).replace("{{contact}}", CONTACT).replace("{{annee}}", str(ANNEE))
     return src
 
@@ -486,6 +489,7 @@ PIED_EN = """<footer class="pied">
         <ul>
           <li><a href="convertisseur.html">Latin ⇄ AYNEHA transcriber</a></li>
           <li><a href="editeur.html">Text editor</a></li>
+          <li><a href="dico.html">Dictionary</a></li>
           <li><a href="clavier.html">Keyboard</a></li>
           <li><a href="calculatrice.html">Calculator</a></li>
           <li><a href="nombres.html">Number converter</a></li>
@@ -557,6 +561,7 @@ def pied(lang="fr", nom="index.html"):
         <ul>
           <li><a href="convertisseur.html">Transcripteur latin ⇄ AYNEHA</a></li>
           <li><a href="editeur.html">Éditeur de texte</a></li>
+          <li><a href="dico.html">Dictionnaire</a></li>
           <li><a href="clavier.html">Clavier</a></li>
           <li><a href="calculatrice.html">Calculatrice</a></li>
           <li><a href="nombres.html">Convertisseur de nombres</a></li>
@@ -777,6 +782,23 @@ def version_outil(dossier):
         return ""
 
 
+def ecrire_dico(lexique):
+    """AYNEHA Dico (dossier dico/) : mots et thèmes pris dans _src/lexique.py, et copie du transcripteur,
+    du clavier AYNEHA et de la police du site. Tout nouveau mot du lexique arrive ainsi seul dans le Dico."""
+    dossier = os.path.join(RACINE, "dico")
+    if not os.path.isdir(dossier):
+        return
+    mots = [{"l": m[0], "fr": m[1], "en": m[2], "cat": m[3]} for m in lexique.MOTS]
+    themes = [{"id": c[0], "fr": c[1], "en": c[2]} for c in lexique.CATEGORIES]
+    with open(os.path.join(dossier, "donnees.js"), "w", encoding="utf-8") as fh:
+        fh.write("/* AYNEHA Dico - généré par _src/build.py depuis _src/lexique.py - ne pas modifier à la main.\n"
+                 "   Concepteur et créateur : Mahamadou Issiaka MAIGA (MAIGUS) - SPDX-License-Identifier: GPL-3.0-or-later */\n"
+                 "window.AYNEHA_DICO = " + json.dumps({"mots": mots, "themes": themes}, ensure_ascii=False) + ";\n")
+    for source, cible in (("assets/js/ayneha.js", "ayneha.js"), ("assets/js/clavier.js", "clavier.js"),
+                          ("assets/fonts/ayneha-pro.woff2", "ayneha-pro.woff2")):
+        shutil.copyfile(os.path.join(RACINE, source), os.path.join(dossier, cible))
+
+
 def alias_hors_du_site():
     """Remplace l'alias du développeur par l'e-mail pro dans les outils copiés sur le site."""
     for dossier in ("editeur",):
@@ -867,6 +889,7 @@ def main():
         fh.write("/* Généré par _src/build.py depuis _src/lexique.py - ne pas modifier à la main. */\n"
                  "window.AYNEHA_LEXIQUE = " + json.dumps(mots, ensure_ascii=False) + ";\n"
                  "window.AYNEHA_LEXIQUE_CAT = " + json.dumps(cats, ensure_ascii=False) + ";\n")
+    ecrire_dico(LEXIQUE)
     with open(os.path.join(RACINE, "assets", "js", "cartes-data.js"), "w", encoding="utf-8") as fh:
         fh.write("/* Généré par _src/build.py depuis _src/cartes.py - ne pas modifier à la main. */\n"
                  "window.AYNEHA_CARTES = " + json.dumps(CARTES.CARTES, ensure_ascii=False, indent=1) + ";\n")

@@ -161,6 +161,17 @@ WEB = [
         ],
     },
     {
+        "id": "dico", "nom": "AYNEHA Dico", "type": "Outil web", "page": "dico.html",
+        "intro": "AYNEHA Dico est un dictionnaire AYNEHA, français et anglais qui fonctionne dans le navigateur, même hors connexion.",
+        "sections": [
+            ("Tout reste sur votre appareil", "Les mots que vous cherchez ne sont envoyés nulle part : la recherche se fait dans votre navigateur. Pas de compte, pas de serveur, pas de traceur, pas de publicité."),
+            ("Langue choisie", "La langue de l'interface (français ou anglais) est gardée dans le stockage de votre navigateur, sur votre appareil seulement."),
+            ("Copier et partager", "« Copier » met le mot dans votre presse-papiers. « Partager » ouvre la fenêtre de partage de votre téléphone : c'est vous qui choisissez à qui l'envoyer."),
+            ("Fonctionnement hors ligne", "Après la première ouverture, les fichiers du Dico sont gardés par votre navigateur pour fonctionner sans connexion. Ils ne contiennent aucune donnée personnelle."),
+            MODIFS,
+        ],
+    },
+    {
         "id": "clavier", "nom": "Clavier", "type": "Outil web", "page": "clavier.html",
         "intro": "Le clavier en ligne permet d'écrire en AYNEHA dans le navigateur.",
         "sections": [

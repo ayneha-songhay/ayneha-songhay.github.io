@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AYNEHA Dico</title>
+<meta name="description" content="Dictionnaire AYNEHA - français - anglais : chercher un mot en AYNEHA, en français ou en anglais. Fonctionne sans Internet.">
+<meta name="theme-color" content="#FBF6EC">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="dico.css">
+</head>
+<body>
+<header class="entete">
+  <a class="marque" href="index.html"><img src="icons/logo.svg" alt="" width="38" height="38"><b>AYNEHA</b><i>Dico</i></a>
+  <div class="langues" role="group" aria-label="Langue">
+    <button type="button" data-langue="fr">FR</button><button type="button" data-langue="en">EN</button>
+  </div>
+</header>
+
+<main>
+  <h1 data-t="titre">Dictionnaire AYNEHA</h1>
+  <p class="sous" id="compte"></p>
+  <p class="aide" data-t="aide">Écrivez en AYNEHA, en français ou en anglais : le Dico reconnaît l'écriture tout seul.</p>
+
+  <div class="recherche">
+    <input id="champ" type="text" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" data-tp="chercher" placeholder="Chercher un mot..." aria-autocomplete="list" aria-controls="propositions">
+    <button type="button" id="vider" class="vider" hidden aria-label="Effacer">&times;</button>
+    <ul id="propositions" role="listbox" hidden></ul>
+  </div>
+  <p class="etat" id="etat" role="status"></p>
+
+  <div class="claviers" role="group">
+    <button type="button" class="onglet" data-clavier="ay" data-t="clavierAy">Clavier AYNEHA</button>
+    <button type="button" class="onglet" data-clavier="" data-t="fermer" hidden>Fermer le clavier</button>
+  </div>
+  <div id="clavier-ay" class="clavier" hidden></div>
+
+  <article id="fiche" class="fiche" hidden>
+    <p class="fiche-theme" id="fiche-theme"></p>
+    <p class="fiche-mot ay" id="fiche-mot"></p>
+    <table>
+      <tr><td data-t="francais">Français</td><td id="fiche-fr"></td></tr>
+      <tr><td>English</td><td id="fiche-en" lang="en"></td></tr>
+    </table>
+    <div class="boutons">
+      <button type="button" class="btn" id="copier" data-t="copier">Copier le mot AYNEHA</button>
+      <button type="button" class="btn" id="partager" data-t="partager">Partager</button>
+    </div>
+  </article>
+
+  <div class="themes" id="themes" role="group"></div>
+  <ul class="liste" id="liste"></ul>
+  <button type="button" class="btn plus" id="plus" hidden data-t="plus">Voir plus de mots</button>
+
+  <details class="apropos">
+    <summary data-t="apropos">À propos du Dico</summary>
+    <div data-html="aproposTexte"></div>
+  </details>
+</main>
+
+<footer class="pied">
+  <span>AYNEHA Dico <span id="version"></span> - Mahamadou Issiaka MAIGA (MAIGUS) - <a href="https://ayneha.org" target="_blank" rel="noopener">ayneha.org</a></span>
+</footer>
+
+<script src="ayneha.js"></script>
+<script src="donnees.js"></script>
+<script src="clavier.js"></script>
+<script src="dico.js"></script>
+</body>
+</html>
