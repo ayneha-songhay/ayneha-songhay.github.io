@@ -1,6 +1,6 @@
 {
   "maj": "2026-12-22",
-  "total": 163,
+  "total": 165,
   "applications": {
     "ayneha-school": {
       "total": 28,
@@ -31,7 +31,7 @@
       }
     },
     "ayneha-keyboard": {
-      "total": 31,
+      "total": 33,
       "depuis": "2026-10-19",
       "version": "2.6.0",
       "lien": "https://github.com/maigus223/ayneha-keyboard/releases/download/v2.6.0/AYNEHA-Keyboard-2.6.0.apk",
