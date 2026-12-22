@@ -85,7 +85,8 @@ def main():
                     quand = publie
                     derniere = {"version": tag, "lien": f.get("browser_download_url", ""),
                                 "sha256": (f.get("digest") or "").split(":")[-1].lower(),
-                                "taille": int(f.get("size") or 0)}
+                                "taille": int(f.get("size") or 0),
+                                "date": publie[:10]}
                 # Lien du bouton : l'APK de la release qui a la même version que le site
                 if tag == version_site and not lien:
                     lien = f.get("browser_download_url", "")

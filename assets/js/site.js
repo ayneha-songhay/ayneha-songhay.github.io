@@ -86,4 +86,11 @@
     }
     return repli();
   };
+
+  // Étiquette « Mise à jour X.Y.Z » : retirée après sa date de fin (14 jours après la publication),
+  // même si le site n'a pas été reconstruit depuis.
+  var aujourdhui = new Date().toISOString().slice(0, 10);
+  Array.prototype.forEach.call(document.querySelectorAll(".etiquette-maj[data-fin]"), function (e) {
+    if (aujourdhui >= e.getAttribute("data-fin")) e.remove();
+  });
 })();

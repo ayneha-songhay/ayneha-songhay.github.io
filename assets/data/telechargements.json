@@ -38,7 +38,8 @@
         "version": "2.6.0",
         "lien": "https://github.com/maigus223/ayneha-keyboard/releases/download/v2.6.0/AYNEHA-Keyboard-2.6.0.apk",
         "sha256": "0f7535bb7bde471a566ef19d0b56ef0c964abcdeea0b53efc37a9ae3c86bd137",
-        "taille": 2610637
+        "taille": 2610637,
+        "date": "2026-12-22"
       }
     },
     "ayneha-calc": {

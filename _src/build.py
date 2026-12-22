@@ -99,6 +99,7 @@ def macros(src, lang="fr"):
         return ay_span(names, cls, lab)
     src = re.sub(r"\{\{ay:([^}]*)\}\}", rep, src)
     src = re.sub(r"\{\{lecture:([^}]*)\}\}", lambda m: html.escape(G.reading(m.group(1))), src)
+    src = ajouter_maj_titres(src, en=(lang == "en"))
     src = src.replace("{{applications}}", rendu_apps_grille())
     src = src.replace("{{apps-accueil}}", rendu_apps_accueil())
     src = re.sub(r"\{\{apps-nav:([a-z-]+)\}\}", lambda m: apps_nav(m.group(1), lang == "en"), src)
@@ -141,7 +142,58 @@ def logo_app(a, taille=""):
     return f'<img class="app-logo{taille}" src="assets/img/apps/{a["id"]}-logo.png?v={empreinte_img(a["id"] + "-logo.png")}" width="256" height="256" alt="">'
 
 
+JOURS_MISE_A_JOUR = 14
+
+
+def etiquette_maj(a, en=False):
+    """« Mise à jour X.Y.Z » pendant 14 jours après la publication de la release GitHub.
+    data-fin : site.js retire l'étiquette ensuite, même si le site n'a pas été reconstruit."""
+    d = a.get("date_maj")
+    if not d:
+        return ""
+    try:
+        debut = datetime.date.fromisoformat(d)
+    except ValueError:
+        return ""
+    fin = debut + datetime.timedelta(days=JOURS_MISE_A_JOUR)
+    if datetime.date.today() >= fin:
+        return ""
+    v = E(a.get("version", ""))
+    return f'<span class="etiquette etiquette-maj" data-fin="{fin.isoformat()}">{"Update" if en else "Mise à jour"} {v}</span>'
+
+
 def etiquette(a, en=False):
+    return etiquette_statut(a, en) + etiquette_maj(a, en)
+
+
+def version_carte(a, balise="span"):
+    """Numéro de version sur la carte de l'application : toujours visible, avant et après les 14 jours."""
+    if not a.get("version") or a.get("statut") == "preparation":
+        return ""
+    return f'<{balise} class="petit doux version-app">Version {E(a["version"])}</{balise}>'
+
+
+def ajouter_maj_titres(src, en=False):
+    """Pages écrites à la main (liste des applications en anglais, accueil...) : ajoute l'étiquette
+    « Mise à jour » après le nom de l'application dans les titres <h3>/<h4>, sans rien écrire à la main."""
+    for a in APPS.APPS:
+        m = etiquette_maj(a, en)
+        if not m:
+            continue
+        for h in ("h3", "h4"):
+            src = re.sub(r'(<%s>\s*<a href="%s\.html">%s</a>)' % (h, re.escape(a["id"]), re.escape(E(a["nom"]))),
+                         lambda x: x.group(1) + " " + m, src)
+    # Listes écrites à la main (ex. applications en anglais) : numéro de version avant le compteur.
+    for a in APPS.APPS:
+        v = version_carte(a, "p")
+        if v:
+            # seulement dans les listes (<li>) : la page de l'application affiche déjà sa version
+            src = src.replace(f'<p class="petit doux compteur" data-compteur="{a["id"]}" hidden></p></div></li>',
+                              v + f'<p class="petit doux compteur" data-compteur="{a["id"]}" hidden></p></div></li>')
+    return src
+
+
+def etiquette_statut(a, en=False):
     st = a.get("statut")
     if st == "nouveau":
         return f'<span class="etiquette">{"New" if en else "Nouveau"}</span>'
@@ -170,6 +222,7 @@ def rendu_apps_grille():
   {logo_app(a)}
   <span><strong>{E(a['nom'])}</strong> {etiquette(a)}</span>
   <span class="doux">{E(a['resume'])}</span>
+  {version_carte(a)}
   <span class="petit doux compteur" data-compteur="{a['id']}" hidden></span>
 </a>""")
     return '<div class="grille-apps">' + "\n".join(cartes) + "</div>"
@@ -203,6 +256,10 @@ def appliquer_releases():
             a["apk"] = d["lien"]
             a["sha256"] = d.get("sha256", "")
             a["taille"] = d.get("taille") or 0
+            # Date de la mise à jour (pas pour la toute première release de l'application)
+            depuis = (tele.get(a["id"]) or {}).get("depuis", "")
+            if d.get("date") and depuis and d["date"] > depuis:
+                a["date_maj"] = d["date"]
 
 
 def boutons_app(a, en=False):
