@@ -28,6 +28,7 @@ import cartes as CARTES  # noqa: E402
 import lexique as LEXIQUE  # noqa: E402
 import captures as CAPTURES  # noqa: E402
 import livres as LIVRES  # noqa: E402
+import reperer as REPERER  # noqa: E402
 import ouvertures as OUVERTURES  # noqa: E402
 
 SITE_URL = "https://ayneha.org"
@@ -91,6 +92,10 @@ def ay_span(names, cls="", label=None):
     return f'<span class="{c}" role="img" aria-label="{html.escape(lecture)}">{txt}</span>'
 
 
+def placer_compteurs(nom, corps):
+    return REPERER.placer(nom, corps, LIVRES.LIVRES, OUVERTURES.OUTILS, OUVERTURES.NOMS)
+
+
 def macros(src, lang="fr"):
     # {{ay:A Y:m N E H A}}  ou  {{ay:A Y:m N E H A|classe|lecture}}
     def rep(m):
@@ -107,8 +112,8 @@ def macros(src, lang="fr"):
     src = re.sub(r"\{\{apps-nav:([a-z-]+)\}\}", lambda m: apps_nav(m.group(1), lang == "en"), src)
     src = re.sub(r"\{\{version-([a-z]+)\}\}", lambda m: version_outil(m.group(1)), src)
     src = LIVRES.marquer_liens(src)
-    src = re.sub(r"\{\{compteur-livre:([a-z-]+)\}\}", lambda m: LIVRES.compteur(m.group(1)), src)
-    src = re.sub(r"\{\{compteur-outil:([a-z-]+)\}\}", lambda m: OUVERTURES.compteur(m.group(1)), src)
+    src = re.sub(r"\{\{compteur-livre:([a-z0-9-]+)\}\}", lambda m: LIVRES.compteur(m.group(1)), src)
+    src = re.sub(r"\{\{compteur-outil:([a-z0-9-]+)\}\}", lambda m: OUVERTURES.compteur(m.group(1)), src)
     src = src.replace("{{dico-mots}}", "{:,}".format(len(LEXIQUE.MOTS)).replace(",", "\u202f"))
     src = src.replace("{{dico-themes}}", str(len({m[3] for m in LEXIQUE.MOTS})))
     src = src.replace("{{contact-dev}}", CONTACT_DEV).replace("{{contact}}", CONTACT).replace("{{annee}}", str(ANNEE))
@@ -891,6 +896,7 @@ def alias_hors_du_site():
 def main():
     alias_hors_du_site()
     OUVERTURES.outils_copies()
+    OUVERTURES.liste_publique()
     appliquer_releases()
     pages_dir = os.path.join(ICI, "pages")
     pages_en_dir = os.path.join(ICI, "pages-en")
@@ -905,7 +911,7 @@ def main():
             continue
         meta, corps = lire_page(os.path.join(pages_dir, f))
         meta["_file"] = f
-        out = page(meta, macros(corps))
+        out = page(meta, macros(placer_compteurs(f, corps)))
         with open(os.path.join(RACINE, f), "w", encoding="utf-8") as fh:
             fh.write(out)
         produits.append(f)
@@ -914,7 +920,7 @@ def main():
     for f in sorted(x for x in PAGES_EN if os.path.exists(os.path.join(pages_en_dir, x))):
         meta, corps = lire_page(os.path.join(pages_en_dir, f))
         meta["_file"] = f
-        out = relier_en(page(meta, macros(corps, "en"), "en"))
+        out = relier_en(page(meta, macros(placer_compteurs(f, corps), "en"), "en"))
         with open(os.path.join(RACINE, "en", f), "w", encoding="utf-8") as fh:
             fh.write(out)
         produits.append("en/" + f)
@@ -1027,7 +1033,7 @@ def main():
             chemin = os.path.normpath(os.path.join(rel, n)).replace(os.sep, "/")
             if chemin.startswith("./"):
                 chemin = chemin[2:]
-            if chemin in ("manifest.json", "version.txt", "mises-a-jour.json", "assets/data/telechargements.json", "sitemap.xml", "robots.txt", "README.md", "LICENSE", ".gitignore", "_headers", "netlify.toml", "CNAME") or n.startswith("."):
+            if chemin in ("manifest.json", "version.txt", "mises-a-jour.json", "assets/data/telechargements.json", "assets/data/outils.json", "sitemap.xml", "robots.txt", "README.md", "LICENSE", ".gitignore", "_headers", "netlify.toml", "CNAME") or n.startswith("."):
                 # CNAME : non servi par GitHub Pages (404) - sa présence bloquait la mise à jour de AYNEHA Home
                 continue
             if chemin.startswith("assets/telechargements/"):

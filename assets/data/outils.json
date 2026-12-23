@@ -1,0 +1,13 @@
+{
+  "outils": [
+    "transcripteur",
+    "editeur",
+    "dico",
+    "clavier",
+    "calculatrice",
+    "nombres",
+    "horloge",
+    "carte",
+    "quiz"
+  ]
+}

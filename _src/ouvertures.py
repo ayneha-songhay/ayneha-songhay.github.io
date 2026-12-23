@@ -8,8 +8,11 @@
 # site ne contacte donc aucun autre service.
 # ADRESSE vide = compteur éteint : rien n'est envoyé ni affiché.
 
+import json
 import os
 import re
+
+import reperer as REPERER
 
 ADRESSE = "https://ayneha-ouvertures.mahamadouissiakamaiga.workers.dev"
 
@@ -17,16 +20,9 @@ ICI = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.dirname(ICI)
 
 # outil : (mot affiché, page du site ou fichier de l'outil où se fait l'ouverture)
-OUTILS = {
-    "transcripteur": ("Ouvert", "convertisseur.html"),
-    "editeur": ("Ouvert", "editeur/index.html"),
-    "dico": ("Ouvert", "dico/index.html"),
-    "clavier": ("Ouvert", "clavier.html"),
-    "calculatrice": ("Ouverte", "calculatrice.html"),
-    "nombres": ("Ouvert", "nombres.html"),
-    "horloge": ("Ouverte", "horloge.html"),
-    "carte": ("Ouverte", "carte.html"),
-}
+# La liste se fait toute seule : ce sont les cartes de la page « Outils en ligne » (reperer.py).
+NOMS = {"convertisseur.html": "transcripteur"}
+OUTILS = REPERER.outils(NOMS)
 DEBUT, FIN = "<!-- ouvertures -->", "<!-- /ouvertures -->"
 
 
@@ -42,6 +38,14 @@ def script_page(nom):
         if ADRESSE and page == nom:
             return "\n" + script(outil)
     return ""
+
+
+def liste_publique():
+    """assets/data/outils.json : le programme Cloudflare y vérifie qu'un outil existe vraiment."""
+    chemin = os.path.join(RACINE, "assets", "data", "outils.json")
+    with open(chemin, "w", encoding="utf-8") as fh:
+        json.dump({"outils": list(OUTILS)}, fh, indent=2)
+        fh.write("\n")
 
 
 def compteur(outil, balise="p"):

@@ -120,6 +120,7 @@ def main():
         print(f"Livres : lecture impossible ({e}), anciens chiffres conservés")
         livres = anciens_livres
 
+    OUVERTURES.outils_copies()  # un outil remplacé par sa nouvelle version retrouve son compteur
     outils = OUVERTURES.relever(lire_simple, anciens_outils)
 
     donnees = {

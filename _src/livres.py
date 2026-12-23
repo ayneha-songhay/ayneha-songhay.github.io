@@ -11,32 +11,33 @@
 # SEULEMENT si elle contient exactement le même fichier (empreinte SHA-256). Sinon le lien reste
 # celui du site.
 #
+# La liste se fait toute seule (reperer.py) : chaque bouton de téléchargement d'un PDF dans les pages
+# « Enseigner AYNEHA » et « Ressources » est compté.
 # "fichiers" : (fichier du site, nom dans la release - sans espace ni accent, règle de GitHub).
 # Les versions française et anglaise d'un même document sont additionnées.
 
 import hashlib
+import html
 import json
 import os
 import urllib.parse
 import urllib.request
+
+import reperer as REPERER
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOSSIER = "assets/telechargements/"
 DEPOT = "ayneha-songhay/ayneha-songhay.github.io"
 PREFIXE = "livres-"
 
-LIVRES = [
-    {"id": "livre-adultes", "mot": "Téléchargé", "fichiers": [
-        ("Apprendre AYNEHA - Adultes - Mahamadou Issiaka MAIGA.pdf", "Apprendre-AYNEHA-Adultes-Mahamadou-Issiaka-MAIGA.pdf")]},
-    {"id": "livre-enfants", "mot": "Téléchargé", "fichiers": [
-        ("Apprendre AYNEHA - Enfants - Mahamadou Issiaka MAIGA.pdf", "Apprendre-AYNEHA-Enfants-Mahamadou-Issiaka-MAIGA.pdf")]},
-    {"id": "affiche", "mot": "Téléchargée", "fichiers": [
-        ("ayneha-affiche-alphabet.pdf", "ayneha-affiche-alphabet.pdf"),
-        ("ayneha-alphabet-poster.pdf", "ayneha-alphabet-poster.pdf")]},
-    {"id": "cahier", "mot": "Téléchargé", "fichiers": [
-        ("ayneha-cahier-trace.pdf", "ayneha-cahier-trace.pdf"),
-        ("ayneha-tracing-workbook.pdf", "ayneha-tracing-workbook.pdf")]},
-]
+# Noms courts des quatre premiers documents (les autres prennent le nom de leur fichier)
+NOMS = {
+    "Apprendre AYNEHA - Adultes - Mahamadou Issiaka MAIGA.pdf": "livre-adultes",
+    "Apprendre AYNEHA - Enfants - Mahamadou Issiaka MAIGA.pdf": "livre-enfants",
+    "ayneha-affiche-alphabet.pdf": "affiche",
+    "ayneha-cahier-trace.pdf": "cahier",
+}
+LIVRES = REPERER.livres(NOMS)
 
 
 def empreinte(fichier):
@@ -49,12 +50,15 @@ def empreinte(fichier):
 
 # ---------------------------------------------------------------- pages (build.py)
 def marquer_liens(src):
-    """Ajoute data-livre et data-empreinte aux liens vers les PDF comptés."""
-    for livre in LIVRES:
-        for fichier, nom in livre["fichiers"]:
-            lien = f'href="{DOSSIER}{urllib.parse.quote(fichier)}"'
-            src = src.replace(lien, f'data-livre="{nom}" data-empreinte="{empreinte(fichier)}" {lien}')
-    return src
+    """Ajoute data-livre et data-empreinte aux liens de téléchargement des PDF comptés."""
+    noms = {fichier: nom for livre in LIVRES for fichier, nom in livre["fichiers"]}
+
+    def marquer(m):
+        fichier = urllib.parse.unquote(html.unescape(m.group(1)))
+        if fichier not in noms or "_blank" in m.group(0):
+            return m.group(0)
+        return m.group(0).replace("href=", f'data-livre="{noms[fichier]}" data-empreinte="{empreinte(fichier)}" href=', 1)
+    return REPERER.LIEN_PDF.sub(marquer, src)
 
 
 def compteur(ident):
