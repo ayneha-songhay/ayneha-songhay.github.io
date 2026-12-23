@@ -21,6 +21,17 @@
   ],
   "sha256": "03d126a3970abd07e692986624fa03b3cc3c7b348d5edb7ad355c3d59961adc8"
  },
+ "Mon imagier AYNEHA - Mahamadou Issiaka MAIGA.pdf": {
+  "pages": [
+   "assets/img/apercus/mon-imagier-ayneha-mahamadou-issiaka-maiga/p001.webp",
+   "assets/img/apercus/mon-imagier-ayneha-mahamadou-issiaka-maiga/p017.webp",
+   "assets/img/apercus/mon-imagier-ayneha-mahamadou-issiaka-maiga/p042.webp",
+   "assets/img/apercus/mon-imagier-ayneha-mahamadou-issiaka-maiga/p067.webp",
+   "assets/img/apercus/mon-imagier-ayneha-mahamadou-issiaka-maiga/p092.webp",
+   "assets/img/apercus/mon-imagier-ayneha-mahamadou-issiaka-maiga/p118.webp"
+  ],
+  "sha256": "754f8511c0013e086fa5cd0319e256d82b485c69c5acc384295770fe2b6f8e3b"
+ },
  "ayneha-affiche-alphabet.pdf": {
   "pages": [
    "assets/img/apercus/ayneha-affiche-alphabet/p001.webp"
