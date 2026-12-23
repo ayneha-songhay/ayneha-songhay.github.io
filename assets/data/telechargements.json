@@ -164,9 +164,9 @@
   "outils": {
     "transcripteur": 0,
     "editeur": 0,
-    "dico": 0,
+    "dico": 1,
     "clavier": 0,
-    "calculatrice": 0,
+    "calculatrice": 1,
     "nombres": 0,
     "horloge": 0,
     "carte": 0
