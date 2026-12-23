@@ -9,6 +9,8 @@ MAJ = "9 novembre 2026"
 
 ENFANTS = ("Utilisation par des enfants",
            "Comme aucune donnée personnelle n'est collectée, l'application peut être utilisée sans risque particulier par un public jeune, par exemple dans un cadre scolaire.")
+import ouvertures as COMPTEUR
+
 MODIFS = ("Modifications",
           "Cette politique peut être mise à jour si l'application évolue. La version en vigueur est toujours celle publiée sur cette page, avec sa date de mise à jour.")
 PAS_DE_SUIVI = ("Aucun compte, aucun suivi",
@@ -133,7 +135,7 @@ WEB = [
             ("Aucune donnée collectée", "Aucun cookie, aucun traceur, aucune mesure d'audience, aucune publicité."),
             ("Aucun service tiers", "Les polices et les scripts sont hébergés sur le site lui-même : en affichant les pages, votre navigateur ne contacte aucun autre service."),
             ("Hébergement", "Le site est hébergé par GitHub Pages, qui peut enregistrer des informations techniques de connexion (comme l'adresse IP) pour assurer le service et sa sécurité."),
-            ("Téléchargements des applications et des livres", "Les fichiers des applications, des livres et des documents à imprimer sont déposés sur GitHub. Quand vous touchez « Télécharger l'application » ou « Télécharger le PDF », le fichier vient de GitHub, qui compte le nombre total de téléchargements (comme tout hébergeur, GitHub peut aussi enregistrer des informations techniques de connexion). Ce total est affiché sur le site ; aucun traceur ni outil d'analyse n'est utilisé."),
+            ("Téléchargements des applications et des livres", "Les fichiers des applications, des livres et des documents à imprimer sont déposés sur GitHub. Quand vous touchez « Télécharger l'application » ou « Télécharger le PDF », le fichier vient de GitHub, qui compte le nombre total de téléchargements (comme tout hébergeur, GitHub peut aussi enregistrer des informations techniques de connexion). Ce total est affiché sur le site ; aucun traceur n'est utilisé."),
             ("Liens externes", "Les liens vers d'autres sites (Omniglot, réseaux sociaux, Google Drive) mènent à des services qui ont leurs propres règles."),
             MODIFS,
         ],
@@ -221,9 +223,22 @@ WEB = [
         "id": "horloge", "nom": "Horloge et calendrier", "type": "Outil web", "page": "horloge.html", "maj": "29 octobre 2026",
         "intro": "L'horloge affiche l'heure et le calendrier en AYNEHA.",
         "sections": [
-            ("Tout reste dans votre navigateur", "L'horloge lit l'heure, la date et le fuseau horaire de votre appareil. Rien n'est envoyé."),
+            ("Tout reste dans votre navigateur", "L'horloge lit l'heure, la date et le fuseau horaire de votre appareil. Ces informations ne sont pas envoyées."),
             ("Position (facultative)", "Le jour lunaire change au coucher du soleil. Par défaut, il est calculé pour la grande ville de votre fuseau horaire. Si vous touchez le bouton position, votre navigateur vous demande votre position approximative : elle est arrondie, gardée uniquement dans votre navigateur et jamais envoyée."),
             MODIFS,
         ],
     },
 ]
+
+# Compteur d'ouvertures des outils web : ces textes ne paraissent que s'il est allumé (voir ouvertures.py)
+OUVERTURES = ("Nombre d'ouvertures",
+              "Le site compte combien de fois cet outil est ouvert, une fois par jour et par appareil au plus. Seul le nom de l'outil est envoyé, et seul un nombre est gardé : aucun cookie, aucune information sur vous. La date de votre dernière ouverture reste sur votre appareil. Ce compteur est hébergé par Cloudflare, qui peut enregistrer des informations techniques de connexion, comme tout hébergeur.")
+if COMPTEUR.ADRESSE:
+    for _c in WEB:
+        if _c["id"] in COMPTEUR.OUTILS:
+            _c["sections"].insert(-1, OUVERTURES)
+            _c["maj"] = "23 décembre 2026"
+        elif _c["id"] == "site":
+            _c["maj"] = "23 décembre 2026"
+            _c["sections"][0] = ("Aucune donnée personnelle collectée", "Aucun cookie, aucun traceur, aucune publicité. Le site compte seulement le nombre d'ouvertures de chaque outil en ligne : aucun cookie, aucune information sur vous n'est gardée.")
+            _c["sections"][1] = ("Services extérieurs", "Les polices et les scripts sont hébergés sur le site lui-même. Quand vous ouvrez un outil en ligne, votre navigateur envoie seulement le nom de cet outil à notre compteur, une fois par jour au plus. Ce compteur est hébergé par Cloudflare, qui peut enregistrer des informations techniques de connexion, comme tout hébergeur. Les autres pages ne contactent aucun autre service.")

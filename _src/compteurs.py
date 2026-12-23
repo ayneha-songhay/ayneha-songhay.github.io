@@ -22,6 +22,7 @@ RACINE = os.path.dirname(ICI)
 sys.path.insert(0, ICI)
 import applications as APPS  # noqa: E402
 import livres as LIVRES  # noqa: E402
+import ouvertures as OUVERTURES  # noqa: E402
 
 SORTIE = os.path.join(RACINE, "assets", "data", "telechargements.json")
 
@@ -38,14 +39,23 @@ def lire(url):
         return json.load(r)
 
 
+def lire_simple(url):
+    """Lecture sans le jeton GitHub (compteur d'ouvertures sur Cloudflare)."""
+    req = urllib.request.Request(url, headers={"User-Agent": "ayneha.org-compteurs"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.load(r)
+
+
 def main():
     ancien = {}
     anciens_livres = {}
+    anciens_outils = {}
     if os.path.isfile(SORTIE):
         with open(SORTIE, encoding="utf-8") as fh:
             donnees = json.load(fh)
             ancien = donnees.get("applications", {})
             anciens_livres = donnees.get("livres", {})
+            anciens_outils = donnees.get("outils", {})
 
     apps = {}
     for app in APPS.APPS:
@@ -110,15 +120,18 @@ def main():
         print(f"Livres : lecture impossible ({e}), anciens chiffres conservés")
         livres = anciens_livres
 
+    outils = OUVERTURES.relever(lire_simple, anciens_outils)
+
     donnees = {
         "maj": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d"),
         "total": sum(a["total"] for a in apps.values()),
         "applications": apps,
         "livres": livres,
+        "outils": outils,
     }
     os.makedirs(os.path.dirname(SORTIE), exist_ok=True)
     # On ne réécrit pas le fichier si seuls les chiffres de la date changent
-    if ancien == apps and anciens_livres == livres and os.path.isfile(SORTIE):
+    if ancien == apps and anciens_livres == livres and anciens_outils == outils and os.path.isfile(SORTIE):
         print("Aucun changement.")
     else:
         with open(SORTIE, "w", encoding="utf-8") as fh:

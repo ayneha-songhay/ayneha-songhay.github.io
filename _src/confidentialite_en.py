@@ -9,6 +9,8 @@ MAJ = "9 November 2026"
 
 CHILDREN = ("Use by children",
             "Since no personal data is collected, the app can be used without particular risk by young people, for example at school.")
+import ouvertures as COMPTEUR
+
 CHANGES = ("Changes",
            "This policy may be updated if the app changes. The version in force is always the one published on this page, with its update date.")
 NO_TRACKING = ("No account, no tracking",
@@ -133,7 +135,7 @@ WEB = [
             ("No data collected", "No cookies, no trackers, no audience measurement, no advertising."),
             ("No third-party services", "Fonts and scripts are hosted on the website itself: when displaying the pages, your browser does not contact any other service."),
             ("Hosting", "The website is hosted by GitHub Pages, which may record technical connection information (such as the IP address) to provide the service and keep it secure."),
-            ("App and book downloads", "The files of the apps, books and printable documents are stored on GitHub. When you tap the Download button, the file comes from GitHub, which counts the total number of downloads (like any host, GitHub may also record technical connection information). This total is shown on the website; no tracker or analytics tool is used."),
+            ("App and book downloads", "The files of the apps, books and printable documents are stored on GitHub. When you tap the Download button, the file comes from GitHub, which counts the total number of downloads (like any host, GitHub may also record technical connection information). This total is shown on the website; no tracker is used."),
             ("External links", "Links to other websites (Omniglot, social networks, Google Drive) lead to services that have their own rules."),
             CHANGES,
         ],
@@ -221,9 +223,22 @@ WEB = [
         "id": "horloge", "nom": "Clock and calendar", "type": "Web tool", "page": "horloge.html", "maj": "29 October 2026",
         "intro": "The clock shows the time and the calendar in AYNEHA.",
         "sections": [
-            ("Everything stays in your browser", "The clock reads the time, date and time zone of your device. Nothing is sent."),
+            ("Everything stays in your browser", "The clock reads the time, date and time zone of your device. This information is not sent."),
             ("Location (optional)", "The lunar day changes at sunset. By default, sunset is calculated for the main city of your time zone. If you tap the location button, your browser asks for your approximate location: it is rounded, kept only in your browser and never sent."),
             CHANGES,
         ],
     },
 ]
+
+# Opening counter of the web tools: these texts only appear when it is on (see ouvertures.py)
+OPENINGS = ("Number of openings",
+            "The website counts how many times this tool is opened, at most once a day per device. Only the name of the tool is sent, and only a number is kept: no cookies, no information about you. The date of your last opening stays on your device. This counter is hosted by Cloudflare, which may record technical connection information, like any host.")
+if COMPTEUR.ADRESSE:
+    for _c in WEB:
+        if _c["id"] in COMPTEUR.OUTILS:
+            _c["sections"].insert(-1, OPENINGS)
+            _c["maj"] = "23 December 2026"
+        elif _c["id"] == "site":
+            _c["maj"] = "23 December 2026"
+            _c["sections"][0] = ("No personal data collected", "No cookies, no trackers, no advertising. The website only counts how many times each online tool is opened: no cookies, no information about you is kept.")
+            _c["sections"][1] = ("Outside services", "Fonts and scripts are hosted on the website itself. When you open an online tool, your browser only sends the name of that tool to our counter, at most once a day. This counter is hosted by Cloudflare, which may record technical connection information, like any host. The other pages do not contact any other service.")

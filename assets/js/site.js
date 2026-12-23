@@ -32,7 +32,7 @@
   /* Compteurs de téléchargements : lus dans assets/data/telechargements.json
      (fichier du site, mis à jour chaque jour à partir des chiffres de GitHub).
      Aucun service tiers n'est contacté à l'affichage de la page. */
-  var cibles = document.querySelectorAll("[data-compteur], [data-app], [data-total-telechargements], [data-livre]");
+  var cibles = document.querySelectorAll("[data-compteur], [data-app], [data-total-telechargements], [data-livre], [data-compteur-outil]");
   if (cibles.length && window.fetch) {
     var en = (document.documentElement.lang || "fr").indexOf("en") === 0;
     var nombre = function (n) { return n.toLocaleString(en ? "en" : "fr-FR"); };
@@ -75,6 +75,14 @@
           el.textContent = en
             ? "Downloaded " + nombre(a.total) + (a.total > 1 ? " times" : " time")
             : el.getAttribute("data-mot") + " " + nombre(a.total) + " fois";
+          el.hidden = false;
+        });
+        Array.prototype.forEach.call(document.querySelectorAll("[data-compteur-outil]"), function (el) {
+          var n = (d.outils || {})[el.getAttribute("data-compteur-outil")];
+          if (!n) { return; }
+          el.textContent = en
+            ? "Opened " + nombre(n) + (n > 1 ? " times" : " time")
+            : el.getAttribute("data-mot") + " " + nombre(n) + " fois";
           el.hidden = false;
         });
         Array.prototype.forEach.call(document.querySelectorAll("[data-total-telechargements]"), function (el) {
