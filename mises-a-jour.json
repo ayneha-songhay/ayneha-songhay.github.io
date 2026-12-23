@@ -24,7 +24,7 @@
     {
       "id": "ayneha-calc",
       "version": "1.4.1",
-      "apk": "https://ayneha.org/assets/telechargements/AYNEHA-Calc-1.4.1.apk",
+      "apk": "https://github.com/maigus223/ayneha-calculator/releases/download/v1.4.1/AYNEHA-Calc-1.4.1.apk",
       "sha256": "6fb4d7b0b0db5eb72c3bf336ad51888f311de62004e091ce26ab6942ac8bf6c2",
       "taille": 4735865
     },
