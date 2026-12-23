@@ -162,13 +162,14 @@
     }
   },
   "outils": {
-    "transcripteur": 0,
+    "transcripteur": 1,
     "editeur": 0,
     "dico": 1,
     "clavier": 0,
     "calculatrice": 1,
     "nombres": 0,
     "horloge": 0,
-    "carte": 0
+    "carte": 0,
+    "quiz": 0
   }
 }
