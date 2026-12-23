@@ -804,3 +804,23 @@ td .ay { font-size: 2rem; color: var(--sable); }
 html.capture-ouverte { overflow: hidden; }
 
 #tr-sens, #tr-sens:hover, #tr-sens:focus { color: #fff; }
+
+/* Aperçu des livres (vignette + « Feuilleter ») */
+.apercu-vignette { padding: 0; border: 0; background: none; cursor: pointer; border-radius: 6px; overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,.35); width: 96px; flex: none; transition: transform .15s; }
+.apercu-vignette:hover, .apercu-vignette:focus-visible { transform: translateY(-2px) rotate(-1deg); }
+.apercu-vignette img { display: block; width: 100%; height: auto; }
+.ressources li[data-avec-apercu] { grid-template-columns: auto 1fr auto; }
+.grille-materiel .encadre .apercu-vignette { width: 110px; }
+@media (max-width: 640px) { .ressources li[data-avec-apercu] { grid-template-columns: auto 1fr; } .ressources li[data-avec-apercu] > .boutons, .ressources li[data-avec-apercu] > a { grid-column: 1 / -1; } }
+.apercu-fond { position: fixed; inset: 0; z-index: 1000; background: rgba(5,10,22,.88); display: flex; align-items: center; justify-content: center; padding: 12px; }
+.apercu-fond[hidden] { display: none; }
+body.apercu-ouvert { overflow: hidden; }
+.apercu-boite { width: min(100%, 640px); max-height: 100%; display: flex; flex-direction: column; gap: 8px; }
+.apercu-haut { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #fff; }
+.apercu-fermer { background: var(--orange); color: #fff; border: 0; border-radius: 50%; width: 40px; height: 40px; font-size: 26px; line-height: 1; cursor: pointer; flex: none; }
+.apercu-scene { position: relative; display: flex; align-items: center; justify-content: center; min-height: 0; }
+.apercu-img { max-width: 100%; max-height: calc(100vh - 140px); border-radius: 6px; background: #fff; box-shadow: 0 8px 30px rgba(0,0,0,.5); }
+.apercu-fl { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(240,124,34,.92); color: #fff; border: 0; border-radius: 50%; width: 44px; height: 44px; font-size: 30px; line-height: 1; cursor: pointer; }
+.apercu-fl:disabled { opacity: .3; cursor: default; }
+.apercu-prec { left: 4px; } .apercu-suiv { right: 4px; }
+.apercu-bas { color: #cfd6e4; text-align: center; font-size: .9rem; }

@@ -122,3 +122,55 @@
     if (aujourdhui >= e.getAttribute("data-fin")) e.remove();
   });
 })();
+
+/* Aperçu des livres : vignette ou bouton « Feuilleter » -> fenêtre avec quelques pages du PDF. */
+(function () {
+  "use strict";
+  var en = (document.documentElement.lang || "fr").indexOf("en") === 0;
+  var T = en ? { page: "Page", sur: "of", fermer: "Close", prec: "Previous page", suiv: "Next page", tel: "The full book is in the PDF." }
+             : { page: "Page", sur: "sur", fermer: "Fermer", prec: "Page précédente", suiv: "Page suivante", tel: "Le livre complet est dans le PDF." };
+  var boite = null, pages = [], i = 0, img, compte, titre;
+  function creer() {
+    boite = document.createElement("div");
+    boite.className = "apercu-fond";
+    boite.setAttribute("role", "dialog");
+    boite.setAttribute("aria-modal", "true");
+    boite.innerHTML = '<div class="apercu-boite"><div class="apercu-haut"><b class="apercu-titre"></b>' +
+      '<button type="button" class="apercu-fermer" aria-label="' + T.fermer + '">×</button></div>' +
+      '<div class="apercu-scene"><button type="button" class="apercu-fl apercu-prec" aria-label="' + T.prec + '">‹</button>' +
+      '<img class="apercu-img" alt=""><button type="button" class="apercu-fl apercu-suiv" aria-label="' + T.suiv + '">›</button></div>' +
+      '<div class="apercu-bas"><span class="apercu-compte"></span> · <span>' + T.tel + '</span></div></div>';
+    document.body.appendChild(boite);
+    img = boite.querySelector(".apercu-img"); compte = boite.querySelector(".apercu-compte"); titre = boite.querySelector(".apercu-titre");
+    boite.addEventListener("click", function (e) { if (e.target === boite) fermer(); });
+    boite.querySelector(".apercu-fermer").addEventListener("click", fermer);
+    boite.querySelector(".apercu-prec").addEventListener("click", function () { aller(i - 1); });
+    boite.querySelector(".apercu-suiv").addEventListener("click", function () { aller(i + 1); });
+    var x0 = null;
+    img.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    img.addEventListener("touchend", function (e) { if (x0 === null) return; var d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) aller(i + (d < 0 ? 1 : -1)); x0 = null; });
+    document.addEventListener("keydown", function (e) {
+      if (boite.hidden) return;
+      if (e.key === "Escape") fermer(); else if (e.key === "ArrowRight") aller(i + 1); else if (e.key === "ArrowLeft") aller(i - 1);
+    });
+  }
+  function aller(n) {
+    if (n < 0 || n >= pages.length) return;
+    i = n; img.src = pages[i];
+    compte.textContent = T.page + " " + (i + 1) + " " + T.sur + " " + pages.length;
+    boite.querySelector(".apercu-prec").disabled = i === 0;
+    boite.querySelector(".apercu-suiv").disabled = i === pages.length - 1;
+  }
+  function ouvrir(el) {
+    try { pages = JSON.parse(el.getAttribute("data-apercu")); } catch (e) { return; }
+    if (!boite) creer();
+    titre.textContent = el.getAttribute("data-apercu-titre") || "";
+    boite.hidden = false; document.body.classList.add("apercu-ouvert");
+    aller(0); boite.querySelector(".apercu-fermer").focus();
+  }
+  function fermer() { boite.hidden = true; document.body.classList.remove("apercu-ouvert"); }
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest && e.target.closest("[data-apercu]");
+    if (el) { e.preventDefault(); ouvrir(el); }
+  });
+})();

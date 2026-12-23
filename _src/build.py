@@ -30,6 +30,7 @@ import captures as CAPTURES  # noqa: E402
 import livres as LIVRES  # noqa: E402
 import reperer as REPERER  # noqa: E402
 import ouvertures as OUVERTURES  # noqa: E402
+import apercus as APERCUS  # noqa: E402
 
 SITE_URL = "https://ayneha.org"
 CONTACT = "contact@ayneha.org"
@@ -112,6 +113,7 @@ def macros(src, lang="fr"):
     src = re.sub(r"\{\{apps-nav:([a-z-]+)\}\}", lambda m: apps_nav(m.group(1), lang == "en"), src)
     src = re.sub(r"\{\{version-([a-z]+)\}\}", lambda m: version_outil(m.group(1)), src)
     src = LIVRES.marquer_liens(src)
+    src = APERCUS.ajouter(src, lang)
     src = re.sub(r"\{\{compteur-livre:([a-z0-9-]+)\}\}", lambda m: LIVRES.compteur(m.group(1)), src)
     src = re.sub(r"\{\{compteur-outil:([a-z0-9-]+)\}\}", lambda m: OUVERTURES.compteur(m.group(1)), src)
     src = src.replace("{{dico-mots}}", "{:,}".format(len(LEXIQUE.MOTS)).replace(",", "\u202f"))

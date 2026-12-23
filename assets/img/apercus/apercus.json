@@ -1,0 +1,77 @@
+{
+ "Apprendre AYNEHA - Adultes - Mahamadou Issiaka MAIGA.pdf": {
+  "pages": [
+   "assets/img/apercus/apprendre-ayneha-adultes-mahamadou-issiaka-maiga/p001.webp",
+   "assets/img/apercus/apprendre-ayneha-adultes-mahamadou-issiaka-maiga/p018.webp",
+   "assets/img/apercus/apprendre-ayneha-adultes-mahamadou-issiaka-maiga/p044.webp",
+   "assets/img/apercus/apprendre-ayneha-adultes-mahamadou-issiaka-maiga/p071.webp",
+   "assets/img/apercus/apprendre-ayneha-adultes-mahamadou-issiaka-maiga/p098.webp",
+   "assets/img/apercus/apprendre-ayneha-adultes-mahamadou-issiaka-maiga/p124.webp"
+  ],
+  "sha256": "c5f7a3b4a499dc2e7da14ade29fa41afc6f7a42267171a554b292aaa2bd62c04"
+ },
+ "Apprendre AYNEHA - Enfants - Mahamadou Issiaka MAIGA.pdf": {
+  "pages": [
+   "assets/img/apercus/apprendre-ayneha-enfants-mahamadou-issiaka-maiga/p001.webp",
+   "assets/img/apercus/apprendre-ayneha-enfants-mahamadou-issiaka-maiga/p021.webp",
+   "assets/img/apercus/apprendre-ayneha-enfants-mahamadou-issiaka-maiga/p052.webp",
+   "assets/img/apercus/apprendre-ayneha-enfants-mahamadou-issiaka-maiga/p083.webp",
+   "assets/img/apercus/apprendre-ayneha-enfants-mahamadou-issiaka-maiga/p114.webp",
+   "assets/img/apercus/apprendre-ayneha-enfants-mahamadou-issiaka-maiga/p144.webp"
+  ],
+  "sha256": "03d126a3970abd07e692986624fa03b3cc3c7b348d5edb7ad355c3d59961adc8"
+ },
+ "ayneha-affiche-alphabet.pdf": {
+  "pages": [
+   "assets/img/apercus/ayneha-affiche-alphabet/p001.webp"
+  ],
+  "sha256": "0dc173c419ec87bc108ae9d5f5c57e5584ff5a01be2ae14f638f72c1a5f74a1e"
+ },
+ "ayneha-alphabet-complet.pdf": {
+  "pages": [
+   "assets/img/apercus/ayneha-alphabet-complet/p001.webp"
+  ],
+  "sha256": "9176eda2d9176b46fdf924e8549d0af6badb5e0d89790a898e2e169d79d0ad01"
+ },
+ "ayneha-alphabet-poster.pdf": {
+  "pages": [
+   "assets/img/apercus/ayneha-alphabet-poster/p001.webp"
+  ],
+  "sha256": "e401cd3980661db24f25a69a9c19b6979dc984fbc3dcfbd8a8a392c654f91c9c"
+ },
+ "ayneha-cahier-trace.pdf": {
+  "pages": [
+   "assets/img/apercus/ayneha-cahier-trace/p001.webp",
+   "assets/img/apercus/ayneha-cahier-trace/p002.webp",
+   "assets/img/apercus/ayneha-cahier-trace/p003.webp",
+   "assets/img/apercus/ayneha-cahier-trace/p004.webp"
+  ],
+  "sha256": "0db7162c76c5759aa5dfa5f9e6ce5d3d6463875f2b030c18d624ee2b371743ff"
+ },
+ "ayneha-hymne-national-mali-songhay.pdf": {
+  "pages": [
+   "assets/img/apercus/ayneha-hymne-national-mali-songhay/p001.webp",
+   "assets/img/apercus/ayneha-hymne-national-mali-songhay/p002.webp"
+  ],
+  "sha256": "24b6848283c4dc5e15fb1e16831263c272c4fc2b33ab3e67eaa8ec8c23aa4019"
+ },
+ "ayneha-repartition-administrative-mali.pdf": {
+  "pages": [
+   "assets/img/apercus/ayneha-repartition-administrative-mali/p001.webp",
+   "assets/img/apercus/ayneha-repartition-administrative-mali/p002.webp",
+   "assets/img/apercus/ayneha-repartition-administrative-mali/p003.webp",
+   "assets/img/apercus/ayneha-repartition-administrative-mali/p005.webp",
+   "assets/img/apercus/ayneha-repartition-administrative-mali/p006.webp"
+  ],
+  "sha256": "aa825161b3ed6f06c9e5f75b529f73b7ec1883d1bc6184105b13ad45fcde0e7c"
+ },
+ "ayneha-tracing-workbook.pdf": {
+  "pages": [
+   "assets/img/apercus/ayneha-tracing-workbook/p001.webp",
+   "assets/img/apercus/ayneha-tracing-workbook/p002.webp",
+   "assets/img/apercus/ayneha-tracing-workbook/p003.webp",
+   "assets/img/apercus/ayneha-tracing-workbook/p004.webp"
+  ],
+  "sha256": "0fce03287b3621d0f9f069645696f241d611c511841e1566dbc35d38ad1f1d59"
+ }
+}
