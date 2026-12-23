@@ -1,9 +1,9 @@
 {
   "maj": "2026-12-23",
-  "total": 199,
+  "total": 203,
   "applications": {
     "ayneha-school": {
-      "total": 31,
+      "total": 32,
       "depuis": "2026-10-19",
       "version": "1.3.0",
       "lien": "https://github.com/maigus223/ayneha-school/releases/download/v1.3.0/AYNEHA-School-1.3.0.apk",
@@ -17,7 +17,7 @@
       }
     },
     "ayneha-home": {
-      "total": 12,
+      "total": 14,
       "depuis": "2026-10-19",
       "version": "2.0.0",
       "lien": "https://github.com/maigus223/ayneha-home/releases/download/v2.0.0/AYNEHA-Home-2.0.0.apk",
@@ -59,7 +59,7 @@
       }
     },
     "ayneha-horloge": {
-      "total": 18,
+      "total": 19,
       "depuis": "2026-10-19",
       "version": "2.2.3",
       "lien": "https://github.com/maigus223/ayneha-horloge/releases/download/v2.2.3/AYNEHA-Horloge-2.2.3.apk",
@@ -117,7 +117,7 @@
   },
   "livres": {
     "livre-adultes": {
-      "total": 3,
+      "total": 4,
       "fichiers": {
         "Apprendre-AYNEHA-Adultes-Mahamadou-Issiaka-MAIGA.pdf": {
           "lien": "https://github.com/ayneha-songhay/ayneha-songhay.github.io/releases/download/livres-20261223-115006/Apprendre-AYNEHA-Adultes-Mahamadou-Issiaka-MAIGA.pdf",
@@ -126,7 +126,7 @@
       }
     },
     "livre-enfants": {
-      "total": 2,
+      "total": 3,
       "fichiers": {
         "Apprendre-AYNEHA-Enfants-Mahamadou-Issiaka-MAIGA.pdf": {
           "lien": "https://github.com/ayneha-songhay/ayneha-songhay.github.io/releases/download/livres-20261223-115006/Apprendre-AYNEHA-Enfants-Mahamadou-Issiaka-MAIGA.pdf",
@@ -135,7 +135,7 @@
       }
     },
     "mon-imagier-ayneha-mahamadou-issiaka-maiga": {
-      "total": 0,
+      "total": 4,
       "fichiers": {
         "Mon-imagier-AYNEHA-Mahamadou-Issiaka-MAIGA.pdf": {
           "lien": "https://github.com/ayneha-songhay/ayneha-songhay.github.io/releases/download/livres-20261223-174715/Mon-imagier-AYNEHA-Mahamadou-Issiaka-MAIGA.pdf",
@@ -144,7 +144,7 @@
       }
     },
     "affiche": {
-      "total": 2,
+      "total": 3,
       "fichiers": {
         "ayneha-affiche-alphabet.pdf": {
           "lien": "https://github.com/ayneha-songhay/ayneha-songhay.github.io/releases/download/livres-20261223-115006/ayneha-affiche-alphabet.pdf",
@@ -157,7 +157,7 @@
       }
     },
     "cahier": {
-      "total": 3,
+      "total": 4,
       "fichiers": {
         "ayneha-cahier-trace.pdf": {
           "lien": "https://github.com/ayneha-songhay/ayneha-songhay.github.io/releases/download/livres-20261223-115006/ayneha-cahier-trace.pdf",
@@ -170,7 +170,7 @@
       }
     },
     "ayneha-alphabet-complet": {
-      "total": 1,
+      "total": 2,
       "fichiers": {
         "ayneha-alphabet-complet.pdf": {
           "lien": "https://github.com/ayneha-songhay/ayneha-songhay.github.io/releases/download/livres-20261223-143217/ayneha-alphabet-complet.pdf",
@@ -179,7 +179,7 @@
       }
     },
     "ayneha-hymne-national-mali-songhay": {
-      "total": 1,
+      "total": 2,
       "fichiers": {
         "ayneha-hymne-national-mali-songhay.pdf": {
           "lien": "https://github.com/ayneha-songhay/ayneha-songhay.github.io/releases/download/livres-20261223-143217/ayneha-hymne-national-mali-songhay.pdf",
@@ -188,7 +188,7 @@
       }
     },
     "ayneha-repartition-administrative-mali": {
-      "total": 1,
+      "total": 2,
       "fichiers": {
         "ayneha-repartition-administrative-mali.pdf": {
           "lien": "https://github.com/ayneha-songhay/ayneha-songhay.github.io/releases/download/livres-20261223-143217/ayneha-repartition-administrative-mali.pdf",
