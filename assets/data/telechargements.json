@@ -1,9 +1,9 @@
 {
   "maj": "2026-12-23",
-  "total": 175,
+  "total": 186,
   "applications": {
     "ayneha-school": {
-      "total": 28,
+      "total": 30,
       "depuis": "2026-10-19",
       "version": "1.3.0",
       "lien": "https://github.com/maigus223/ayneha-school/releases/download/v1.3.0/AYNEHA-School-1.3.0.apk",
@@ -17,7 +17,7 @@
       }
     },
     "ayneha-home": {
-      "total": 10,
+      "total": 11,
       "depuis": "2026-10-19",
       "version": "2.0.0",
       "lien": "https://github.com/maigus223/ayneha-home/releases/download/v2.0.0/AYNEHA-Home-2.0.0.apk",
@@ -31,7 +31,7 @@
       }
     },
     "ayneha-keyboard": {
-      "total": 37,
+      "total": 38,
       "depuis": "2026-10-19",
       "version": "2.6.0",
       "lien": "https://github.com/maigus223/ayneha-keyboard/releases/download/v2.6.0/AYNEHA-Keyboard-2.6.0.apk",
@@ -45,7 +45,7 @@
       }
     },
     "ayneha-calc": {
-      "total": 11,
+      "total": 12,
       "depuis": "2026-10-19",
       "version": "1.4.1",
       "lien": "https://github.com/maigus223/ayneha-calculator/releases/download/v1.4.1/AYNEHA-Calc-1.4.1.apk",
@@ -59,21 +59,21 @@
       }
     },
     "ayneha-horloge": {
-      "total": 13,
+      "total": 16,
       "depuis": "2026-10-19",
-      "version": "2.2.2",
-      "lien": "https://github.com/maigus223/ayneha-horloge/releases/download/v2.2.2/AYNEHA-Horloge-2.2.2.apk",
-      "sha256": "e28fb4d1278e3fd22bb2aef3102fcc30b193d1be67739a1552a2c458d38514d0",
+      "version": "2.2.3",
+      "lien": "https://github.com/maigus223/ayneha-horloge/releases/download/v2.2.3/AYNEHA-Horloge-2.2.3.apk",
+      "sha256": "48a33b1c0119b1e148ca74e53bfeb51f66bbb5af01b0b377c1bbe770e5baf2f7",
       "derniere": {
-        "version": "2.2.2",
-        "lien": "https://github.com/maigus223/ayneha-horloge/releases/download/v2.2.2/AYNEHA-Horloge-2.2.2.apk",
-        "sha256": "e28fb4d1278e3fd22bb2aef3102fcc30b193d1be67739a1552a2c458d38514d0",
-        "taille": 3267906,
-        "date": "2026-11-01"
+        "version": "2.2.3",
+        "lien": "https://github.com/maigus223/ayneha-horloge/releases/download/v2.2.3/AYNEHA-Horloge-2.2.3.apk",
+        "sha256": "48a33b1c0119b1e148ca74e53bfeb51f66bbb5af01b0b377c1bbe770e5baf2f7",
+        "taille": 3267102,
+        "date": "2026-12-23"
       }
     },
     "ayneha-numconvert": {
-      "total": 32,
+      "total": 33,
       "depuis": "2026-10-19",
       "version": "1.3.0",
       "lien": "https://github.com/maigus223/ayneha-numconvert/releases/download/v1.3.0/AYNEHA-NumConvert-1.3.0.apk",
@@ -87,7 +87,7 @@
       }
     },
     "ayneha-carnet": {
-      "total": 16,
+      "total": 17,
       "depuis": "2026-10-19",
       "version": "1.1.0",
       "lien": "https://github.com/maigus223/ayneha-carnet/releases/download/v1.1.0/AYNEHA-Carnet-1.1.0.apk",
@@ -101,7 +101,7 @@
       }
     },
     "ayneha-margey": {
-      "total": 28,
+      "total": 29,
       "depuis": "2026-11-02",
       "version": "1.2.0",
       "lien": "https://github.com/maigus223/ayneha-margey/releases/download/v1.2.0/AYNEHA-Margey-1.2.0.apk",
@@ -161,7 +161,7 @@
       }
     },
     "ayneha-alphabet-complet": {
-      "total": 0,
+      "total": 1,
       "fichiers": {
         "ayneha-alphabet-complet.pdf": {
           "lien": "https://github.com/ayneha-songhay/ayneha-songhay.github.io/releases/download/livres-20261223-143217/ayneha-alphabet-complet.pdf",
@@ -170,7 +170,7 @@
       }
     },
     "ayneha-hymne-national-mali-songhay": {
-      "total": 0,
+      "total": 1,
       "fichiers": {
         "ayneha-hymne-national-mali-songhay.pdf": {
           "lien": "https://github.com/ayneha-songhay/ayneha-songhay.github.io/releases/download/livres-20261223-143217/ayneha-hymne-national-mali-songhay.pdf",
@@ -179,7 +179,7 @@
       }
     },
     "ayneha-repartition-administrative-mali": {
-      "total": 0,
+      "total": 1,
       "fichiers": {
         "ayneha-repartition-administrative-mali.pdf": {
           "lien": "https://github.com/ayneha-songhay/ayneha-songhay.github.io/releases/download/livres-20261223-143217/ayneha-repartition-administrative-mali.pdf",
@@ -196,7 +196,7 @@
     "calculatrice": 1,
     "nombres": 0,
     "horloge": 0,
-    "quiz": 0,
+    "quiz": 1,
     "carte": 0
   }
 }
