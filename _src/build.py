@@ -240,6 +240,13 @@ def rendu_apps_accueil():
     return '<ul class="liste-apps">' + "".join(items) + "</ul>"
 
 
+def _version_tuple(v):
+    try:
+        return tuple(int(x) for x in str(v).split("."))
+    except ValueError:
+        return ()
+
+
 def appliquer_releases():
     """Applications "source": "release" : il suffit de publier la release GitHub (avec l'APK).
     Version, lien, taille et empreinte viennent de la dernière release, relevée par compteurs.py
@@ -254,6 +261,9 @@ def appliquer_releases():
         if a.get("source") != "release":
             continue
         d = (tele.get(a["id"]) or {}).get("derniere") or {}
+        # Release GitHub plus ancienne que l'APK déposé sur le site : l'APK du site reste utilisé
+        if d.get("version") and _version_tuple(d["version"]) < _version_tuple(a.get("version", "")):
+            continue
         if d.get("lien") and d.get("version"):
             a["version"] = d["version"]
             a["apk"] = d["lien"]

@@ -101,7 +101,9 @@ TEXTES = {
             'Read from right to left, like all AYNEHA writing',
             'The previous calculation is shown above the result',
             'Delete one digit or the whole calculation (AC)',
-            'Large, very readable keys',
+            'Large, very readable keys, each family of keys with its own colour: black digits on a light background, operations in orange',
+            "« Apprendre » (Learn) page: the 10 AYNEHA digits shown large, their value as dots, a « Which digit is this? » quiz and « Write a number in AYNEHA »",
+            "« À propos » (About) page: version, description and privacy, with a bar at the bottom to switch pages",
             "Updates from ayneha.org: pull down (the top of the screen (display area)) to check for a new version",
         ],
         "etapes": [
