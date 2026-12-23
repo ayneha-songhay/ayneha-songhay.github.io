@@ -6,6 +6,7 @@
 # Pour chaque application qui a un "depot" dans applications.py, lit les
 # « Releases » publiques sur GitHub et additionne le nombre de téléchargements
 # des fichiers .apk (chiffre compté par GitHub lui-même, sans aucun traceur).
+# Les livres et documents à imprimer sont comptés de la même façon : voir livres.py.
 # Résultat : assets/data/telechargements.json, lu par assets/js/site.js.
 #
 # Essai à la main :  python3 _src/compteurs.py
@@ -20,6 +21,7 @@ ICI = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.dirname(ICI)
 sys.path.insert(0, ICI)
 import applications as APPS  # noqa: E402
+import livres as LIVRES  # noqa: E402
 
 SORTIE = os.path.join(RACINE, "assets", "data", "telechargements.json")
 
@@ -38,9 +40,12 @@ def lire(url):
 
 def main():
     ancien = {}
+    anciens_livres = {}
     if os.path.isfile(SORTIE):
         with open(SORTIE, encoding="utf-8") as fh:
-            ancien = json.load(fh).get("applications", {})
+            donnees = json.load(fh)
+            ancien = donnees.get("applications", {})
+            anciens_livres = donnees.get("livres", {})
 
     apps = {}
     for app in APPS.APPS:
@@ -98,14 +103,22 @@ def main():
             apps[app["id"]]["derniere"] = derniere
         print(f"{app['id']} : {total} téléchargements depuis {depuis or '?'} ; lien {'trouvé' if lien else 'ABSENT (bouton vers le site)'}")
 
+    # Livres et documents à imprimer : comptés à part (le total des applications ne change pas)
+    try:
+        livres = LIVRES.compter(lire, datetime.datetime.now(datetime.timezone.utc))
+    except Exception as e:
+        print(f"Livres : lecture impossible ({e}), anciens chiffres conservés")
+        livres = anciens_livres
+
     donnees = {
         "maj": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d"),
         "total": sum(a["total"] for a in apps.values()),
         "applications": apps,
+        "livres": livres,
     }
     os.makedirs(os.path.dirname(SORTIE), exist_ok=True)
     # On ne réécrit pas le fichier si seuls les chiffres de la date changent
-    if ancien == apps and os.path.isfile(SORTIE):
+    if ancien == apps and anciens_livres == livres and os.path.isfile(SORTIE):
         print("Aucun changement.")
     else:
         with open(SORTIE, "w", encoding="utf-8") as fh:

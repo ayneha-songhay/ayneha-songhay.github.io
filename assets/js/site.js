@@ -32,7 +32,7 @@
   /* Compteurs de téléchargements : lus dans assets/data/telechargements.json
      (fichier du site, mis à jour chaque jour à partir des chiffres de GitHub).
      Aucun service tiers n'est contacté à l'affichage de la page. */
-  var cibles = document.querySelectorAll("[data-compteur], [data-app], [data-total-telechargements]");
+  var cibles = document.querySelectorAll("[data-compteur], [data-app], [data-total-telechargements], [data-livre]");
   if (cibles.length && window.fetch) {
     var en = (document.documentElement.lang || "fr").indexOf("en") === 0;
     var nombre = function (n) { return n.toLocaleString(en ? "en" : "fr-FR"); };
@@ -55,6 +55,26 @@
           el.textContent = en
             ? "Downloaded " + nombre(a.total) + (a.total > 1 ? " times" : " time")
             : "Téléchargée " + nombre(a.total) + " fois";
+          el.hidden = false;
+        });
+        /* Livres et documents : le lien passe par la release GitHub (téléchargement compté)
+           seulement si elle contient exactement le même fichier que le site. */
+        var livres = d.livres || {};
+        Array.prototype.forEach.call(document.querySelectorAll("[data-livre]"), function (b) {
+          for (var id in livres) {
+            var f = (livres[id].fichiers || {})[b.getAttribute("data-livre")];
+            if (f && f.lien && f.sha256 && f.sha256 === b.getAttribute("data-empreinte")) {
+              b.href = f.lien;
+              b.removeAttribute("download");
+            }
+          }
+        });
+        Array.prototype.forEach.call(document.querySelectorAll("[data-compteur-livre]"), function (el) {
+          var a = livres[el.getAttribute("data-compteur-livre")];
+          if (!a || !a.total) { return; }
+          el.textContent = en
+            ? "Downloaded " + nombre(a.total) + (a.total > 1 ? " times" : " time")
+            : el.getAttribute("data-mot") + " " + nombre(a.total) + " fois";
           el.hidden = false;
         });
         Array.prototype.forEach.call(document.querySelectorAll("[data-total-telechargements]"), function (el) {

@@ -27,6 +27,7 @@ import confidentialite_en as CONF_EN  # noqa: E402
 import cartes as CARTES  # noqa: E402
 import lexique as LEXIQUE  # noqa: E402
 import captures as CAPTURES  # noqa: E402
+import livres as LIVRES  # noqa: E402
 
 SITE_URL = "https://ayneha.org"
 CONTACT = "contact@ayneha.org"
@@ -104,6 +105,8 @@ def macros(src, lang="fr"):
     src = src.replace("{{apps-accueil}}", rendu_apps_accueil())
     src = re.sub(r"\{\{apps-nav:([a-z-]+)\}\}", lambda m: apps_nav(m.group(1), lang == "en"), src)
     src = re.sub(r"\{\{version-([a-z]+)\}\}", lambda m: version_outil(m.group(1)), src)
+    src = LIVRES.marquer_liens(src)
+    src = re.sub(r"\{\{compteur-livre:([a-z-]+)\}\}", lambda m: LIVRES.compteur(m.group(1)), src)
     src = src.replace("{{dico-mots}}", "{:,}".format(len(LEXIQUE.MOTS)).replace(",", "\u202f"))
     src = src.replace("{{dico-themes}}", str(len({m[3] for m in LEXIQUE.MOTS})))
     src = src.replace("{{contact-dev}}", CONTACT_DEV).replace("{{contact}}", CONTACT).replace("{{annee}}", str(ANNEE))
