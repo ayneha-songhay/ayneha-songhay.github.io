@@ -159,6 +159,33 @@
           "sha256": "0fce03287b3621d0f9f069645696f241d611c511841e1566dbc35d38ad1f1d59"
         }
       }
+    },
+    "ayneha-alphabet-complet": {
+      "total": 0,
+      "fichiers": {
+        "ayneha-alphabet-complet.pdf": {
+          "lien": "https://github.com/ayneha-songhay/ayneha-songhay.github.io/releases/download/livres-20261223-143217/ayneha-alphabet-complet.pdf",
+          "sha256": "9176eda2d9176b46fdf924e8549d0af6badb5e0d89790a898e2e169d79d0ad01"
+        }
+      }
+    },
+    "ayneha-hymne-national-mali-songhay": {
+      "total": 0,
+      "fichiers": {
+        "ayneha-hymne-national-mali-songhay.pdf": {
+          "lien": "https://github.com/ayneha-songhay/ayneha-songhay.github.io/releases/download/livres-20261223-143217/ayneha-hymne-national-mali-songhay.pdf",
+          "sha256": "24b6848283c4dc5e15fb1e16831263c272c4fc2b33ab3e67eaa8ec8c23aa4019"
+        }
+      }
+    },
+    "ayneha-repartition-administrative-mali": {
+      "total": 0,
+      "fichiers": {
+        "ayneha-repartition-administrative-mali.pdf": {
+          "lien": "https://github.com/ayneha-songhay/ayneha-songhay.github.io/releases/download/livres-20261223-143217/ayneha-repartition-administrative-mali.pdf",
+          "sha256": "aa825161b3ed6f06c9e5f75b529f73b7ec1883d1bc6184105b13ad45fcde0e7c"
+        }
+      }
     }
   },
   "outils": {
@@ -169,7 +196,7 @@
     "calculatrice": 1,
     "nombres": 0,
     "horloge": 0,
-    "carte": 0,
-    "quiz": 0
+    "quiz": 0,
+    "carte": 0
   }
 }
