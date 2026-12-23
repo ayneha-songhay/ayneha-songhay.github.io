@@ -151,7 +151,8 @@ def placer(page, src, livres, outils, anciens_noms):
             boutons = avant.rfind('<div class="boutons">')
             if boutons > -1 and "</div>" not in avant[boutons:]:
                 ou = fin + boutons                      # au-dessus de la rangée de boutons
-            elif avant.rstrip().endswith("</div>"):
+                avant = avant[:boutons]
+            if avant.rstrip().endswith("</div>"):
                 ou = fin + avant.rindex("</div>")       # liste de Ressources : sous le texte
             morceaux += [src[fin:ou], "{{compteur-livre:%s}}" % i]
             fin = ou
