@@ -18,6 +18,10 @@ CAPTURES = {
         ("ayneha-calc-02", "Une soustraction : l'opération en haut, le résultat en dessous", "A subtraction: the operation on top, the result below"),
         ("ayneha-calc-03", "Une multiplication, lue de droite à gauche", "A multiplication, read from right to left"),
         ("ayneha-calc-04", "Une division avec virgule décimale", "A division with a decimal comma"),
+        ("ayneha-calc-05", "Une addition", "An addition"),
+        ("ayneha-calc-06", "Les 10 chiffres AYNEHA à l'écran", "The 10 AYNEHA digits on screen"),
+        ("ayneha-calc-07", "Page « Apprendre » : regarder un chiffre, le quiz et écrire un nombre en AYNEHA", "« Apprendre » (Learn) page: look at a digit, the quiz and write a number in AYNEHA"),
+        ("ayneha-calc-08", "Page « À propos » : présentation et confidentialité", "« À propos » (About) page: description and privacy"),
     ],
     "ayneha-horloge": [
         ("ayneha-horloge-01", "L'heure, le jour, la lune et la date lunaire songhay, en AYNEHA", "The time, the day, the moon and the Songhay lunar date, in AYNEHA"),
