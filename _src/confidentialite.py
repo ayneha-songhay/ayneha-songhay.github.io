@@ -40,6 +40,31 @@ ANDROID = [
         ],
     },
     {
+        "id": "ayneha-words", "maj": "24 décembre 2026", "nom": "AYNEHA Words", "type": "Application Android",
+        "intro": "AYNEHA Words propose deux jeux de mots songhay en AYNEHA.",
+        "sections": [
+            ("Aucune donnée collectée", "Les jeux fonctionnent sur votre appareil, sans connexion. Vos réponses et vos scores ne sont envoyés nulle part."),
+            ("Ce qui reste sur votre appareil", "Vos réglages (thème, horodatage), vos trophées, vos meilleurs scores et, si vous le saisissez, votre pseudo pour les images partagées. Désinstaller l'application les efface."),
+            ("Partage en image", "Quand vous partagez un trophée ou une grille, l'image est créée sur votre téléphone et transmise seulement à l'application que vous choisissez."),
+            ("Mise à jour depuis ayneha.org", "Seulement quand vous tirez le bandeau de l'accueil vers le bas, l'application lit sur ayneha.org un petit fichier qui indique la dernière version. Si une version plus récente existe, elle peut être téléchargée ; son empreinte est vérifiée et c'est vous qui confirmez l'installation. Aucune donnée personnelle n'est envoyée."),
+            ("Permissions", "Internet et installation d'applications, uniquement pour la mise à jour depuis ayneha.org. Aucun accès aux contacts, à la position ou à l'appareil photo. Tout le reste fonctionne sans connexion."),
+            PAS_DE_SUIVI, ENFANTS, MODIFS,
+            libre("AYNEHA Words", "https://github.com/maigus223/ayneha-words"),
+        ],
+    },
+    {
+        "id": "ayneha-editor", "maj": "24 décembre 2026", "nom": "AYNEHA Editor", "type": "Application Android",
+        "intro": "AYNEHA Editor est un éditeur de documents en AYNEHA, qui fonctionne entièrement sur votre téléphone.",
+        "sections": [
+            ("Aucune donnée collectée", "L'application n'a pas accès à Internet. Vos documents ne sont envoyés nulle part."),
+            ("Ce qui reste sur votre appareil", "Vos documents, les sauvegardes automatiques, vos réglages et, si vous le saisissez, votre nom ou pseudo pour le bas de page. Désinstaller l'application les efface : pour garder un document, enregistrez-le ou exportez-le."),
+            ("Exports et partage", "Un document sort de l'application seulement quand vous l'enregistrez, l'exportez ou le copiez vous-même."),
+            ("Permissions", "Aucune autorisation n'est demandée au téléphone : ni Internet, ni contacts, ni position, ni appareil photo."),
+            PAS_DE_SUIVI, ENFANTS, MODIFS,
+            ("Logiciel libre", "AYNEHA Editor est un logiciel libre, développé par MAIGUS avec l'aide d'outils d'intelligence artificielle (Claude, Anthropic). Code sous licence GNU GPL v3 ou ultérieure, police AYNEHA sous SIL Open Font License 1.1. Bibliothèques incluses : Quill (BSD-3-Clause) et html-to-image (MIT). Le nom AYNEHA, les logos et l'identité visuelle ne sont pas couverts par la GPL. Code source : https://github.com/maigus223/ayneha-editor"),
+        ],
+    },
+    {
         "id": "ayneha-home", "maj": "1er novembre 2026", "nom": "AYNEHA Home", "type": "Application Android",
         "intro": "AYNEHA Home garde le site AYNEHA dans votre téléphone, même hors connexion.",
         "sections": [

@@ -40,6 +40,31 @@ ANDROID = [
         ],
     },
     {
+        "id": "ayneha-words", "maj": "24 December 2026", "nom": "AYNEHA Words", "type": "Android app",
+        "intro": "AYNEHA Words offers two Songhay word games in AYNEHA.",
+        "sections": [
+            ("No data collected", "The games work on your device, offline. Your answers and scores are not sent anywhere."),
+            ("What stays on your device", "Your settings (theme, timestamp), your trophies, your best scores and, if you enter one, your nickname for shared images. Uninstalling the app erases them."),
+            ("Sharing as an image", "When you share a trophy or a grid, the image is created on your phone and passed only to the app you choose."),
+            ("Updates from ayneha.org", "Only when you pull the home screen banner down, the app reads a small file on ayneha.org that gives the latest version. If a newer version exists, it can be downloaded; its fingerprint is checked and you confirm the installation yourself. No personal data is sent."),
+            ("Permissions", "Internet and app installation, only for updates from ayneha.org. No access to contacts, location or camera. Everything else works offline."),
+            NO_TRACKING, CHILDREN, CHANGES,
+            libre("AYNEHA Words", "https://github.com/maigus223/ayneha-words"),
+        ],
+    },
+    {
+        "id": "ayneha-editor", "maj": "24 December 2026", "nom": "AYNEHA Editor", "type": "Android app",
+        "intro": "AYNEHA Editor is a document editor in AYNEHA that works entirely on your phone.",
+        "sections": [
+            ("No data collected", "The app has no Internet access. Your documents are not sent anywhere."),
+            ("What stays on your device", "Your documents, the automatic backups, your settings and, if you enter one, your name or nickname for the footer. Uninstalling the app erases them: to keep a document, save it or export it."),
+            ("Exports and sharing", "A document leaves the app only when you save, export or copy it yourself."),
+            ("Permissions", "The app asks for no phone permissions: no Internet, no contacts, no location, no camera."),
+            NO_TRACKING, CHILDREN, CHANGES,
+            ("Free software", "AYNEHA Editor is free software, developed by MAIGUS with the help of artificial intelligence tools (Claude, Anthropic). Code under the GNU GPL v3 or later, AYNEHA font under the SIL Open Font License 1.1. Included libraries: Quill (BSD-3-Clause) and html-to-image (MIT). The AYNEHA name, logos and visual identity are not covered by the GPL. Source code: https://github.com/maigus223/ayneha-editor"),
+        ],
+    },
+    {
         "id": "ayneha-home", "maj": "1 November 2026", "nom": "AYNEHA Home", "type": "Android app",
         "intro": "AYNEHA Home keeps the AYNEHA website on your phone, even offline.",
         "sections": [

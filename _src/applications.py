@@ -11,6 +11,8 @@
 #   - "source": "release" : il suffit de publier la release vX.Y.Z (avec l'APK) dans le dépôt :
 #     version, lien, taille et empreinte du site et de mises-a-jour.json suivent tout seuls ;
 #     "apk" et "version" ne servent qu'en secours ;
+#   - étiquette « Nouveau » : automatique pendant 30 jours à partir de "en_ligne" (date d'arrivée
+#     sur le site) ou, à défaut, de la première release GitHub ; rien à retirer à la main ;
 #   - logo et couverture : remplacer assets/img/apps/<id>-logo.png et <id>-couverture.jpg
 #     par les vrais fichiers (mêmes noms), puis relancer  python3 _src/build.py
 
@@ -38,7 +40,6 @@ APPS = [
         "id": "ayneha-school",
         "nom": "AYNEHA School",
         "outil": ("quiz.html", "Faire les quiz en ligne"),
-        "statut": "nouveau",
         "glyphe": "H",
         "orange": True,
         "resume": "Apprendre à lire et à écrire AYNEHA, seul et à son rythme.",
@@ -73,6 +74,42 @@ APPS = [
         "version": "1.3.0",
         "code": "https://github.com/maigus223/ayneha-school",
         "depot": "maigus223/ayneha-school",
+        "source": "release",
+    },
+    {
+        "id": "ayneha-words",
+        "nom": "AYNEHA Words",
+        "en_ligne": "2026-12-24",
+        "resume": "Deux jeux de mots songhay pour s'exercer à lire AYNEHA en s'amusant.",
+        "confidentialite": "Aucun compte, aucun serveur, aucune publicité, aucun outil d'analyse. Vos réglages, vos trophées et vos scores restent sur votre téléphone. Internet sert uniquement à chercher une nouvelle version, quand vous le demandez.",
+        "intro": [
+            "AYNEHA Words propose deux jeux avec de vrais mots songhay écrits en AYNEHA : remettre les lettres d'un mot dans l'ordre, ou retrouver des mots cachés dans une grille. Chaque mot trouvé montre sa transcription et son sens : c'est un trophée, que l'on garde dans sa collection.",
+        ],
+        "points": [
+            "Mot mélangé : le sens du mot est donné, ses lettres AYNEHA sont mélangées ; on les touche pour les remettre dans l'ordre, de droite à gauche. Série de 10 mots, 10 points par mot, 3 points de moins par indice",
+            "Trois niveaux pour le mot mélangé : Facile (2 à 3 lettres), Moyen (4 à 5) et Difficile (6 et plus)",
+            "Mot mêlé : des mots AYNEHA sont cachés dans une grille ; on les trace du doigt dans le sens de lecture, de droite à gauche, de haut en bas ou en diagonale",
+            "Trois niveaux pour le mot mêlé : Débutant (grille 6 x 6, 4 mots), Moyen (8 x 8, 6 mots) et Expert (10 x 10, 8 mots)",
+            "Environ 1 030 mots en 31 thèmes, choisis et transcrits par l'auteur : famille, animaux, verbes, noms de famille songhay, localités du Mali...",
+            "Mes trophées : la collection des mots trouvés, rangés par thème, avec la progression",
+            "Partage en image d'un trophée ou de la grille terminée, avec votre pseudo et l'heure si vous le souhaitez",
+            "Mise à jour depuis ayneha.org : tirez vers le bas (le bandeau de l'accueil) pour vérifier s'il existe une nouvelle version",
+        ],
+        "etapes": [
+            "Ouvrez l'application et choisissez « Mot mélangé » ou « Mot mêlé ».",
+            "Choisissez le niveau et le thème, puis touchez « Jouer ».",
+            "Mot mélangé : touchez les lettres dans l'ordre. Mot mêlé : tracez chaque mot du doigt, depuis sa première lettre.",
+            "Retrouvez vos mots dans « Mes trophées » et partagez-les en image.",
+            "Pour la mise à jour : sur l'accueil, tirez le bandeau du haut vers le bas, puis touchez le bouton orange si une nouvelle version est proposée.",
+        ],
+        "compat": "Android 8 ou plus récent. Fonctionne sans connexion ; Internet sert uniquement à chercher une mise à jour.",
+        "reglages": "Thème automatique, clair ou sombre ; pseudo (20 caractères au plus) et horodatage pour les images partagées.",
+        "apk": "https://github.com/maigus223/ayneha-words/releases/download/v1.1.0/AYNEHA-Words-1.1.0.apk",
+        "version": "1.1.0",
+        "taille": 6071000,   # secours, comme "apk" et "version"
+        "sha256": "02eff67cc5a9a787e3e196f35173087591baf7033d95fb2e5e235151e9a287b2",
+        "code": "https://github.com/maigus223/ayneha-words",
+        "depot": "maigus223/ayneha-words",
         "source": "release",
     },
     {
@@ -141,6 +178,46 @@ APPS = [
         "code": "https://github.com/maigus223/ayneha-keyboard",
         "depot": "maigus223/ayneha-keyboard",
         "source": "release",
+    },
+    {
+        "id": "ayneha-editor",
+        "nom": "AYNEHA Editor",
+        "en_ligne": "2026-12-24",
+        # Pas de mise à jour depuis ayneha.org dans cette application (aucune connexion Internet)
+        "mise_a_jour": False,
+        "resume": "Écrire, mettre en forme et exporter des documents en AYNEHA, sur votre téléphone.",
+        "intro": [
+            "AYNEHA Editor est un éditeur de documents en AYNEHA : on écrit de droite à gauche sur des pages A4, on met en forme, puis on exporte en PDF ou en image, lisibles partout. Tout se fait sur le téléphone, sans connexion.",
+        ],
+        "points": [
+            "Clavier AYNEHA intégré, avec la même disposition que AYNEHA Keyboard et les variantes de chaque lettre",
+            "Transcripteur intégré : on tape en lettres latines, le texte s'écrit en AYNEHA, avec l'explication de chaque lettre",
+            "Écriture de droite à gauche correcte, même quand la ligne se coupe ; texte latin possible dans le même document",
+            "Pages A4 avec bas de page : votre nom, le numéro de page en chiffres AYNEHA et l'adresse du site",
+            "Mise en forme : styles de paragraphe, taille, couleurs, listes numérotées en chiffres AYNEHA, images avec description, frise, numéros de verset",
+            "Dictionnaires à deux colonnes AYNEHA - français, AYNEHA - anglais et AYNEHA - N'ko, avec tri AYNEHA ou latin",
+            "Exports : PDF (police incluse), image PNG, page web, texte brut et Word (expérimental) ; copie pour WhatsApp",
+            "Statistiques : mots, glyphes et lettres les plus fréquentes",
+            "Sauvegarde automatique toutes les 60 secondes, sur votre téléphone",
+            "Interface en français et en anglais, avec « Infos+ », le mode d'emploi de chaque bouton",
+        ],
+        "etapes": [
+            "Ouvrez l'application : un document d'exemple s'affiche. Modifiez-le, ou touchez + pour en créer un autre.",
+            "Touchez le bouton clavier pour écrire en AYNEHA, ou le bouton « Abc » pour transcrire depuis le latin.",
+            "Mettez en forme avec la barre d'outils ; le bouton ? explique chaque bouton.",
+            "Dans le menu Fichier, ajoutez votre nom en bas de page si vous le souhaitez.",
+            "Exportez en PDF ou en image depuis le menu Fichier, ou enregistrez le document pour le rouvrir plus tard.",
+        ],
+        "compat": "Android 7 ou plus récent. Fonctionne sans connexion et ne demande aucune autorisation.",
+        "reglages": "Langue français ou anglais ; nom ou pseudo affiché en bas de page (50 caractères au plus).",
+        "apk": "https://github.com/maigus223/ayneha-editor/releases/download/v1.2.1/AYNEHA-Editor-1.2.1.apk",
+        "version": "1.2.1",
+        "taille": 1866166,   # secours, comme "apk" et "version"
+        "sha256": "3452331c45bbd87e515e322d5ecc727b52c073dac92f5c72b21510b89733f7d2",
+        "code": "https://github.com/maigus223/ayneha-editor",
+        "depot": "maigus223/ayneha-editor",
+        "source": "release",
+        "outil": ("editeur.html", "Essayer l'éditeur en ligne"),
     },
     {
         "id": "ayneha-calc",

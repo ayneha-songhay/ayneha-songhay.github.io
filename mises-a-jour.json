@@ -8,6 +8,13 @@
       "taille": 6090344
     },
     {
+      "id": "ayneha-words",
+      "version": "1.1.0",
+      "apk": "https://github.com/maigus223/ayneha-words/releases/download/v1.1.0/AYNEHA-Words-1.1.0.apk",
+      "sha256": "02eff67cc5a9a787e3e196f35173087591baf7033d95fb2e5e235151e9a287b2",
+      "taille": 6071000
+    },
+    {
       "id": "ayneha-home",
       "version": "2.0.0",
       "apk": "https://github.com/maigus223/ayneha-home/releases/download/v2.0.0/AYNEHA-Home-2.0.0.apk",

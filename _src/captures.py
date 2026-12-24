@@ -70,4 +70,23 @@ CAPTURES = {
         ("ayneha-carnet-06", "Activer le clavier AYNEHA Carnet dans Android", "Turn on the AYNEHA Carnet keyboard in Android"),
         ("ayneha-carnet-07", "Confidentialité : aucune donnée collectée", "Privacy: no data collected"),
     ],
+    "ayneha-editor": [
+        ("ayneha-editor-01", "Un document AYNEHA en page A4, avec la barre d'outils", "An AYNEHA document on an A4 page, with the toolbar"),
+        ("ayneha-editor-02", "Le clavier AYNEHA intégré et les variantes d'une lettre", "The built-in AYNEHA keyboard and the variants of a letter"),
+        ("ayneha-editor-03", "Transcrire depuis le latin, puis insérer dans le document", "Transcribe from Latin letters, then insert into the document"),
+        ("ayneha-editor-04", "Trois dictionnaires au choix : français, anglais ou N'ko", "Three dictionaries to choose from: French, English or N'ko"),
+        ("ayneha-editor-05", "Le menu Fichier : votre nom en bas de page, créer, ouvrir, enregistrer", "The File menu: your name in the footer, create, open, save"),
+        ("ayneha-editor-06", "Les exports, les statistiques et les sauvegardes automatiques", "Exports, statistics and automatic backups"),
+        ("ayneha-editor-07", "Infos+ : le mode d'emploi de chaque bouton", "Infos+: the user guide for every button"),
+        ("ayneha-editor-08", "L'interface en anglais", "The interface in English"),
+    ],
+    "ayneha-words": [
+        ("ayneha-words-01", "L'accueil : deux jeux et vos trophées", "The home screen: two games and your trophies"),
+        ("ayneha-words-02", "Mot mélangé : choisir le niveau et le thème", "Mot mélangé (scrambled word): choose the level and the theme"),
+        ("ayneha-words-03", "Remettre les lettres dans l'ordre, de droite à gauche", "Put the letters back in order, from right to left"),
+        ("ayneha-words-04", "Mot mêlé : choisir le niveau et le thème", "Mot mêlé (word search): choose the level and the theme"),
+        ("ayneha-words-05", "Une grille de niveau Expert, avec un mot trouvé", "An Expert grid, with one word found"),
+        ("ayneha-words-06", "Réglages : thème, pseudo et horodatage", "Settings: theme, nickname and timestamp"),
+        ("ayneha-words-07", "Le thème clair", "The light theme"),
+    ],
 }

@@ -155,13 +155,30 @@ def logo_app(a, taille=""):
 
 
 JOURS_MISE_A_JOUR = 14
+JOURS_NOUVEAU = 30
+
+
+def etiquette_nouveau(a, en=False):
+    """« Nouveau » pendant 30 jours, sans rien retirer à la main : à partir de "en_ligne" (date
+    d'arrivée sur le site) ou, à défaut, de la première release GitHub ("depuis", compteurs.py).
+    data-fin : site.js retire l'étiquette ensuite, même si le site n'a pas été reconstruit."""
+    d = a.get("en_ligne") or a.get("depuis")
+    if not d or a.get("statut"):
+        return ""
+    try:
+        fin = datetime.date.fromisoformat(d) + datetime.timedelta(days=JOURS_NOUVEAU)
+    except ValueError:
+        return ""
+    if datetime.date.today() >= fin:
+        return ""
+    return f'<span class="etiquette" data-fin="{fin.isoformat()}">{"New" if en else "Nouveau"}</span>'
 
 
 def etiquette_maj(a, en=False):
     """« Mise à jour X.Y.Z » pendant 14 jours après la publication de la release GitHub.
     data-fin : site.js retire l'étiquette ensuite, même si le site n'a pas été reconstruit."""
     d = a.get("date_maj")
-    if not d:
+    if not d or etiquette_nouveau(a, en):  # une seule étiquette à la fois
         return ""
     try:
         debut = datetime.date.fromisoformat(d)
@@ -175,7 +192,7 @@ def etiquette_maj(a, en=False):
 
 
 def etiquette(a, en=False):
-    return etiquette_statut(a, en) + etiquette_maj(a, en)
+    return etiquette_statut(a, en) + etiquette_nouveau(a, en) + etiquette_maj(a, en)
 
 
 def version_carte(a, balise="span"):
@@ -189,7 +206,7 @@ def ajouter_maj_titres(src, en=False):
     """Pages écrites à la main (liste des applications en anglais, accueil...) : ajoute l'étiquette
     « Mise à jour » après le nom de l'application dans les titres <h3>/<h4>, sans rien écrire à la main."""
     for a in APPS.APPS:
-        m = etiquette_maj(a, en)
+        m = etiquette_nouveau(a, en) + etiquette_maj(a, en)
         if not m:
             continue
         for h in ("h3", "h4"):
@@ -207,8 +224,6 @@ def ajouter_maj_titres(src, en=False):
 
 def etiquette_statut(a, en=False):
     st = a.get("statut")
-    if st == "nouveau":
-        return f'<span class="etiquette">{"New" if en else "Nouveau"}</span>'
     if st == "test":
         return f'<span class="etiquette">{"Test version" if en else "Version de test"}</span>'
     if st == "preparation":
@@ -269,6 +284,7 @@ def appliquer_releases():
     for a in APPS.APPS:
         if a.get("source") != "release":
             continue
+        a["depuis"] = (tele.get(a["id"]) or {}).get("depuis", "")
         d = (tele.get(a["id"]) or {}).get("derniere") or {}
         # Release GitHub plus ancienne que l'APK déposé sur le site : l'APK du site reste utilisé
         if d.get("version") and _version_tuple(d["version"]) < _version_tuple(a.get("version", "")):
