@@ -341,8 +341,8 @@ def rendu_captures(app_id, en=False):
         return ""
     T = (lambda f, e: e) if en else (lambda f, e: f)
     vignettes = "".join(
-        f'<figure class="capture"><a href="assets/img/apps/captures/{f}.webp" data-capture>'
-        f'<img src="assets/img/apps/captures/{f}.webp" width="540" height="1180" loading="lazy" alt="{E(le if en else lf)}"></a>'
+        f'<figure class="capture"><a href="assets/img/apps/captures/{f}.webp?v={empreinte_img("captures/" + f + ".webp")}" data-capture>'
+        f'<img src="assets/img/apps/captures/{f}.webp?v={empreinte_img("captures/" + f + ".webp")}" width="540" height="1180" loading="lazy" alt="{E(le if en else lf)}"></a>'
         f'<figcaption>{E(le if en else lf)}</figcaption></figure>'
         for f, lf, le in liste)
     return f"""
