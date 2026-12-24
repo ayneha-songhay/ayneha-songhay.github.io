@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-23",
+  "maj": "2026-12-24",
   "total": 203,
   "applications": {
     "ayneha-school": {
@@ -205,7 +205,7 @@
     "calculatrice": 1,
     "nombres": 0,
     "horloge": 0,
-    "quiz": 1,
+    "quiz": 2,
     "carte": 0
   }
 }
