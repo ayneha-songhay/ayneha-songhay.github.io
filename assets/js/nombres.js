@@ -58,7 +58,7 @@
     var h2 = Math.floor(R / 100), r2 = R % 100;
     if (h2) p.push(cent(h2));
     if (r2) p.push(deux(r2));
-    return p.join(" nda ");
+    return p.join(" ŋda ");
   }
   window.AynehaNombresSonghay = enLettres;
 
