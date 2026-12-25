@@ -92,4 +92,12 @@ CAPTURES = {
         ("ayneha-words-06", "Réglages : thème, pseudo et horodatage", "Settings: theme, nickname and timestamp"),
         ("ayneha-words-07", "Le thème clair", "The light theme"),
     ],
+    "ayneha-margey": [
+        ("ayneha-margey-01", "Apprendre AYNEHA : la lettre et le mot du jour", "Learn AYNEHA: the letter and the word of the day"),
+        ("ayneha-margey-02", "L'alphabet, les chiffres et les formes d'une lettre", "The alphabet, the digits and the forms of a letter"),
+        ("ayneha-margey-03", "1 275 mots songhay rangés en 29 thèmes", "1,275 Songhay words sorted into 29 themes"),
+        ("ayneha-margey-04", "Quiz « Lettres » : reconnaître une lettre", "« Lettres » (Letters) quiz: recognize a letter"),
+        ("ayneha-margey-05", "Quiz « Lire » : trouver le sens d'un mot écrit en AYNEHA", "« Lire » (Read) quiz: find the meaning of a word written in AYNEHA"),
+        ("ayneha-margey-06", "Quiz « Trouver » : retrouver l'écriture AYNEHA d'un mot", "« Trouver » (Find) quiz: find how a word is written in AYNEHA"),
+    ],
 }
