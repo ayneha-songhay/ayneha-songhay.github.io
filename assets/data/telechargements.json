@@ -230,10 +230,10 @@
     "editeur": 0,
     "dico": 1,
     "clavier": 0,
-    "calculatrice": 1,
+    "calculatrice": 2,
     "nombres": 0,
-    "horloge": 0,
+    "horloge": 1,
     "quiz": 2,
-    "carte": 0
+    "carte": 1
   }
 }
