@@ -362,6 +362,23 @@ def rendu_captures(app_id, en=False):
 </section>"""
 
 
+def rendu_retours(a, en=False):
+    """Partie « Vos retours ont fait changer... » d'une fiche (champ facultatif « retours »)."""
+    r = a.get("retours")
+    if not r:
+        return ""
+    debut = "".join(f"<li>{E(t)}</li>" for t in r["debut"])
+    lignes = "".join(f"<tr><td>{E(x)}</td><td>{E(y)}</td></tr>" for x, y in r["suite"])
+    return f"""<h2 id="retours">{E(r["titre"])}</h2>
+      <p>{E(r["intro"])}</p>
+      <h3>{E(r["debut_titre"])}</h3>
+      <ul>{debut}</ul>
+      <h3>{E(r["suite_titre"])}</h3>
+      <div class="tableau-defile"><table><thead><tr><th>{E(r["colonnes"][0])}</th><th>{E(r["colonnes"][1])}</th></tr></thead><tbody>{lignes}</tbody></table></div>
+      <p style="margin-top:18px">{E(r["appel"])}</p>
+      <div class="boutons"><a class="btn btn-petit" href="avis.html?depuis={'en/' if en else ''}{a['id']}.html">{E(r["bouton"])}</a></div>"""
+
+
 def page_app(a, en=False):
     captures = rendu_captures(a["id"], en)
     if en:
@@ -397,6 +414,7 @@ def page_app(a, en=False):
     <div class="texte-long">
       {intro}
       {reserve}
+      {rendu_retours(a, en)}
       <h2>{T("Ce qu'elle fait", "What it does")}</h2>
       <ul>{points}</ul>
       {etapes}
