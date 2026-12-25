@@ -1,9 +1,9 @@
 {
   "maj": "2026-12-25",
-  "total": 225,
+  "total": 229,
   "applications": {
     "ayneha-school": {
-      "total": 37,
+      "total": 40,
       "depuis": "2026-10-19",
       "version": "1.4.2",
       "lien": "https://github.com/maigus223/ayneha-school/releases/download/v1.4.2/AYNEHA-School-1.4.2.apk",
@@ -31,17 +31,17 @@
       }
     },
     "ayneha-home": {
-      "total": 14,
+      "total": 15,
       "depuis": "2026-10-19",
-      "version": "2.0.0",
-      "lien": "https://github.com/maigus223/ayneha-home/releases/download/v2.0.0/AYNEHA-Home-2.0.0.apk",
-      "sha256": "d0647d99f7639042dc61021985dc473fa0dca1d0e14fd044aaa640dc4648c1f6",
+      "version": "2.1.0",
+      "lien": "https://github.com/maigus223/ayneha-home/releases/download/v2.1.0/AYNEHA-Home-2.1.0.apk",
+      "sha256": "0ba7facc7f612b2e126d3bbcf2c5e81b5df6ae60c8ec5ebb435994093d83173a",
       "derniere": {
-        "version": "2.0.0",
-        "lien": "https://github.com/maigus223/ayneha-home/releases/download/v2.0.0/AYNEHA-Home-2.0.0.apk",
-        "sha256": "d0647d99f7639042dc61021985dc473fa0dca1d0e14fd044aaa640dc4648c1f6",
-        "taille": 6138499,
-        "date": "2026-10-19"
+        "version": "2.1.0",
+        "lien": "https://github.com/maigus223/ayneha-home/releases/download/v2.1.0/AYNEHA-Home-2.1.0.apk",
+        "sha256": "0ba7facc7f612b2e126d3bbcf2c5e81b5df6ae60c8ec5ebb435994093d83173a",
+        "taille": 10921245,
+        "date": "2026-12-25"
       }
     },
     "ayneha-keyboard": {

@@ -16,10 +16,10 @@
     },
     {
       "id": "ayneha-home",
-      "version": "2.0.0",
-      "apk": "https://github.com/maigus223/ayneha-home/releases/download/v2.0.0/AYNEHA-Home-2.0.0.apk",
-      "sha256": "d0647d99f7639042dc61021985dc473fa0dca1d0e14fd044aaa640dc4648c1f6",
-      "taille": 6138499
+      "version": "2.1.0",
+      "apk": "https://github.com/maigus223/ayneha-home/releases/download/v2.1.0/AYNEHA-Home-2.1.0.apk",
+      "sha256": "0ba7facc7f612b2e126d3bbcf2c5e81b5df6ae60c8ec5ebb435994093d83173a",
+      "taille": 10921245
     },
     {
       "id": "ayneha-keyboard",
