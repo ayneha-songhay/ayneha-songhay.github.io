@@ -2,10 +2,10 @@
   "applications": [
     {
       "id": "ayneha-school",
-      "version": "1.3.0",
-      "apk": "https://github.com/maigus223/ayneha-school/releases/download/v1.3.0/AYNEHA-School-1.3.0.apk",
-      "sha256": "9f90540a5a3fc2ad072f26c47fe4fad61b3616cf8757b7253e7d1abeed4959e6",
-      "taille": 6090344
+      "version": "1.4.2",
+      "apk": "https://github.com/maigus223/ayneha-school/releases/download/v1.4.2/AYNEHA-School-1.4.2.apk",
+      "sha256": "946d57e23984bfaa80a9d0eea3ad45da60b896842bd4f5d691d32cd7048cc9d2",
+      "taille": 6132304
     },
     {
       "id": "ayneha-words",

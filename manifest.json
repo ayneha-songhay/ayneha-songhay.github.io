@@ -1,5 +1,5 @@
 {
-  "version": "20261225110829",
+  "version": "20261225111021",
   "files": [
     "404.html",
     "alphabet.html",
@@ -319,7 +319,7 @@
   "empreintes": {
     "404.html": "2eff3307c9f23de0715c",
     "alphabet.html": "b04b5db6ba7b1dff650b",
-    "applications.html": "dfc397a7cf8590e6a3f7",
+    "applications.html": "198ae5b00461ca1afc43",
     "apprendre.html": "32db7be8693db15210ae",
     "apropos.html": "445e8f545cdc96d025c1",
     "assets/css/horloge.css": "1b62595caf6ce58071d3",
@@ -501,7 +501,7 @@
     "ayneha-keyboard.html": "c34ed734e8902f1bf20f",
     "ayneha-margey.html": "e8af78922ad366fdcc1a",
     "ayneha-numconvert.html": "a95e65f9f8fe8b40f68c",
-    "ayneha-school.html": "8fcf55c4c6e15f250139",
+    "ayneha-school.html": "be1d0cdfacbc53eed514",
     "ayneha-words.html": "f830800981b8d9159f17",
     "calculatrice.html": "0ec9d97780dcc925f1c3",
     "carte.html": "11026f0763eb95aa9fe3",
@@ -561,7 +561,7 @@
     "editeur/version.txt": "206620a657f1ccc8af72",
     "education.html": "1473b5ab96a303a2e370",
     "en/alphabet.html": "327f89e00703edc92c19",
-    "en/applications.html": "f2f186664d465fa7a705",
+    "en/applications.html": "36135ea265ef9647b9a7",
     "en/apprendre.html": "336f75addfed30d26e67",
     "en/apropos.html": "5c9fe887e7bd0ed55626",
     "en/avis.html": "0448c6d61e282e0d1db0",
@@ -573,7 +573,7 @@
     "en/ayneha-keyboard.html": "f157d67d0d73a1f2fa48",
     "en/ayneha-margey.html": "be75edff2e2218c7916c",
     "en/ayneha-numconvert.html": "d9c83ff6cb28a1035623",
-    "en/ayneha-school.html": "3277918dbf5fd1457f4f",
+    "en/ayneha-school.html": "2893f575f784ad11a014",
     "en/ayneha-words.html": "3a221e8aa798f8040c19",
     "en/calculatrice.html": "2d8cc30077ffdc8824aa",
     "en/carte.html": "ca894d9c4cb6e371b882",
