@@ -93,6 +93,10 @@ CAPTURES = {
         ("ayneha-words-07", "Le thème clair", "The light theme"),
     ],
     "ayneha-margey": [
+        ("ayneha-margey-07", "Les discussions et le nombre de téléphones à portée", "Chats and the number of phones within range"),
+        ("ayneha-margey-08", "Autour de moi : les téléphones proches et le bouton d'alerte", "Around me: nearby phones and the alert button"),
+        ("ayneha-margey-09", "Les salons de proximité", "Nearby rooms"),
+        ("ayneha-margey-10", "Réglages : réseau, langue, thème et taille du texte", "Settings: network, language, theme and text size"),
         ("ayneha-margey-01", "Apprendre AYNEHA : la lettre et le mot du jour", "Learn AYNEHA: the letter and the word of the day"),
         ("ayneha-margey-02", "L'alphabet, les chiffres et les formes d'une lettre", "The alphabet, the digits and the forms of a letter"),
         ("ayneha-margey-03", "1 275 mots songhay rangés en 29 thèmes", "1,275 Songhay words sorted into 29 themes"),
