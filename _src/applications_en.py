@@ -22,8 +22,8 @@ TEXTES = {
             'Six quiz games of 10 questions (recognise, find, which diacritic, read the syllable, digits, put in order), with your best score kept',
             'A transcription workshop: type in Latin letters, the text is written in AYNEHA with an explanation of each letter; copy it or share it as an image',
             'A « Practise » mode: a word is given, you write it with a keyboard of AYNEHA letters and the app corrects you',
-            'Reading real texts: syllables, words, the capital and the 19 regions of Mali, Songhay family names, days, months, short sentences and the national anthem, all checked by the author',
-            'A glossary of nearly 400 words sorted by theme, with search in Songhay or French and a button to practise',
+            'Reading real texts: syllables, words, the capital, the 19 regions, and cercles and communes of Mali, Songhay family names, days, months, short sentences and the national anthem, all checked by the author',
+            'A glossary of more than 1,500 words sorted by theme, with search in Songhay or French and a button to practise',
             "Updates from ayneha.org: pull down (the home screen banner) to check for a new version",
         ],
         "etapes": [
@@ -34,7 +34,7 @@ TEXTES = {
             "Read real words in « Reading », then write your own in the Workshop.",
             "To update: on the home screen, pull the top banner down, then tap the orange button if a new version is offered.",
         ],
-        "compat": "Android 8 or newer. Works offline and asks for no permissions.",
+        "compat": "Android 8 or newer. Works offline; Internet is only used to look for a new version, when you ask for it.",
         "reglages": "Automatic, light or dark theme; size of the AYNEHA text; nickname and timestamp for shared images.",
     },
     "ayneha-words": {
