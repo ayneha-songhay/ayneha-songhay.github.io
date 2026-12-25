@@ -1058,13 +1058,32 @@ def main():
                 continue  # fichiers à télécharger : pas besoin de les embarquer dans l'appli
             fichiers.append(chemin)
     fichiers.sort()
+    # Une empreinte par fichier : AYNEHA Home (2.1.0 et plus) ne télécharge que les fichiers qui ont
+    # changé. Le « ?v=horodatage » des pages est ignoré, car il change à chaque construction du site.
+    empreintes = {}
+    for chemin in fichiers:
+        with open(os.path.join(RACINE, chemin), "rb") as fh:
+            contenu = fh.read()
+        if chemin.endswith(".html"):
+            contenu = re.sub(rb"\?v=\d{14}", b"", contenu)
+        empreintes[chemin] = hashlib.sha256(contenu).hexdigest()[:20]
+    # Rien n'a changé dans les pages (par exemple, seuls les compteurs ont bougé) : la version reste la
+    # même, et l'application ne télécharge rien.
+    version_app = VERSION
+    try:
+        with open(os.path.join(RACINE, "manifest.json"), encoding="utf-8") as fh:
+            ancien = json.load(fh)
+        if ancien.get("empreintes") == empreintes and ancien.get("version"):
+            version_app = ancien["version"]
+    except (OSError, ValueError):
+        pass
     with open(os.path.join(RACINE, "manifest.json"), "w", encoding="utf-8") as fh:
-        json.dump({"version": VERSION, "files": fichiers}, fh, indent=2, ensure_ascii=False)
+        json.dump({"version": version_app, "files": fichiers, "empreintes": empreintes}, fh, indent=2, ensure_ascii=False)
         fh.write("\n")
     with open(os.path.join(RACINE, "version.txt"), "w", encoding="utf-8") as fh:
-        fh.write(VERSION + "\n")
+        fh.write(version_app + "\n")
     print("Pages :", ", ".join(produits))
-    print("Version :", VERSION, "-", len(fichiers), "fichiers dans manifest.json")
+    print("Version :", version_app, "-", len(fichiers), "fichiers dans manifest.json")
 
 
 if __name__ == "__main__":
