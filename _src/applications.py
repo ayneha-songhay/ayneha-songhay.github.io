@@ -125,7 +125,7 @@ APPS = [
             "Les outils en ligne aussi : le transcripteur, le clavier, la calculatrice, le convertisseur de nombres, l'horloge et la carte à partager",
             'En français et en anglais, avec le bouton FR | EN du site',
             "Fonctionne en mode avion dès l'installation : le site est déjà copié dans l'application",
-            "Mise à jour automatique et sûre : dès que le réseau revient, l'application télécharge la nouvelle version du site ; si le téléchargement est coupé, l'ancienne version reste intacte",
+            "Mise à jour automatique et légère : dès que le réseau revient, l'application télécharge seulement les pages qui ont changé ; si la connexion coupe, elle reprend plus tard là où elle s'est arrêtée, et l'avancement s'affiche en bas de l'écran",
             "Les images créées sur le site (carte, texte en AYNEHA) s'enregistrent dans vos images ou se partagent directement",
             "Les liens WhatsApp et e-mail s'ouvrent dans vos applications ; les fichiers à télécharger (PDF, police, applications) s'ouvrent dans votre navigateur",
             'Tirer vers le bas pour actualiser, bouton retour qui suit votre navigation',

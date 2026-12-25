@@ -101,7 +101,7 @@ TEXTES = {
             'The online tools too: the transcriber, the keyboard, the calculator, the number converter, the clock and the card to share',
             "In French and English, with the website's FR | EN button",
             'Works in airplane mode from installation: the website is already copied into the app',
-            'Automatic and safe updates: as soon as the network is back, the app downloads the new version of the website; if the download is cut off, the previous version stays intact',
+            'Automatic and light updates: as soon as the network is back, the app downloads only the pages that have changed; if the connection drops, it resumes later where it stopped, and progress is shown at the bottom of the screen',
             'Images created on the website (card, AYNEHA text) are saved to your pictures or shared directly',
             'WhatsApp and e-mail links open in your apps; files to download (PDF, font, apps) open in your browser',
             'Pull down to refresh, a back button that follows your navigation',
