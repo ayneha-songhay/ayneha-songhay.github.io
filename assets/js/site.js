@@ -201,6 +201,36 @@
     }
   }
 
+  /* Tout le site hors connexion dès la première visite : une fois le site ouvert, toutes les pages,
+     les outils et ce qu'il faut pour les afficher (styles, scripts, polices, données) sont gardés sur
+     l'appareil, en arrière-plan. Les photos et captures d'écran se gardent quand on les voit (ou avec
+     « Tout enregistrer »). Rien n'est fait si le téléphone demande d'économiser les données (mode
+     économie de données, réseau 2G), et c'est refait seulement quand le site change de version. */
+  if ("serviceWorker" in navigator && window.fetch && (location.protocol === "https:" || location.hostname === "localhost")) {
+    var co = navigator.connection || {};
+    if (!co.saveData && !/(^|-)2g$/.test(co.effectiveType || "")) {
+      var srcA = (document.currentScript && document.currentScript.src) || "";
+      var baseA = srcA.indexOf("assets/js/site.js") > -1 ? srcA.split("assets/js/site.js")[0] : "";
+      var lancerCopie = function () {
+        fetch(baseA + "manifest.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (m) {
+          var cle = "ayneha-copie-auto";
+          try { if (localStorage.getItem(cle) === String(m.version)) return; } catch (e) {}
+          var fichiers = m.files.filter(function (f) {
+            return !/^(dico|editeur)\//.test(f) && !/^assets\/telechargements\//.test(f) && !/\.(webp|jpe?g|gif|mp4|apk|pdf|zip)$/i.test(f);
+          }).map(function (f) { return baseA + f; });
+          return navigator.serviceWorker.ready.then(function (reg) {
+            if (!reg.active || !window.MessageChannel) return;
+            var canal = new MessageChannel();
+            canal.port1.onmessage = function (ev) { if (ev.data && ev.data.fini) { try { localStorage.setItem(cle, String(m.version)); } catch (e) {} } };
+            reg.active.postMessage({ type: "tout-enregistrer", fichiers: fichiers }, [canal.port2]);
+          });
+        }).catch(function () { /* hors connexion : on réessaiera à la prochaine visite */ });
+      };
+      /* après l'affichage de la page, pour ne pas la ralentir */
+      window.addEventListener("load", function () { setTimeout(lancerCopie, 4000); });
+    }
+  }
+
   /* Page « hors connexion » : la liste des pages gardées sur l'appareil */
   var listeHL = document.getElementById("hors-ligne-liste");
   if (listeHL && window.caches) {
