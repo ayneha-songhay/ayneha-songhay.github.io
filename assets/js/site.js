@@ -21,6 +21,41 @@
     });
   }
 
+  /* Menu groupé : un seul groupe ouvert à la fois ; un clic ailleurs ou Échap le referme (sur ordinateur). */
+  var groupes = document.querySelectorAll(".nav-groupe");
+  var large = function () { return window.matchMedia("(min-width: 1021px)").matches; };
+  groupes.forEach(function (g) {
+    g.addEventListener("toggle", function () {
+      if (g.open && large()) groupes.forEach(function (x) { if (x !== g) x.open = false; });
+    });
+  });
+  document.addEventListener("click", function (e) {
+    if (!large()) return;
+    groupes.forEach(function (g) { if (g.open && !g.contains(e.target)) g.open = false; });
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") groupes.forEach(function (g) { if (g.open) { g.open = false; g.querySelector("summary").focus(); } });
+  });
+  /* Sur téléphone, le groupe de la page en cours est déjà ouvert dans le menu. */
+  if (!large()) { var actif = document.querySelector(".nav-racine > li.actif > .nav-groupe"); if (actif) actif.open = true; }
+
+  /* « Reprendre où vous en étiez » : le site retient la dernière page lue, sur cet appareil seulement. */
+  try {
+    var chemin = location.pathname.split("/").pop() || "index.html";
+    var cleRep = "ayneha-derniere-" + (document.documentElement.lang || "fr").slice(0, 2);
+    var rep = document.querySelector(".reprendre");
+    if (rep) {
+      var d = JSON.parse(localStorage.getItem(cleRep) || "null");
+      if (d && d.u && d.t && Date.now() - d.j < 60 * 864e5) {
+        var lienRep = rep.querySelector("a"); lienRep.href = d.u; lienRep.textContent = d.t; rep.hidden = false;
+      }
+    } else if (!/^(index|404|confidentialite|mentions-legales|google)/.test(chemin)) {
+      var h1 = document.querySelector("main h1");
+      var titre = (h1 ? h1.textContent : document.title.split(" - ")[0]).trim();
+      if (titre) localStorage.setItem(cleRep, JSON.stringify({ u: chemin + location.hash, t: titre, j: Date.now() }));
+    }
+  } catch (e) { /* stockage indisponible : rien à retenir */ }
+
   var haut = document.querySelector(".haut-page");
   if (haut) {
     var maj = function () { haut.classList.toggle("visible", window.scrollY > 600); };

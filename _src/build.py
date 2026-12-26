@@ -111,6 +111,7 @@ def macros(src, lang="fr"):
     src = ajouter_maj_titres(src, en=(lang == "en"))
     src = src.replace("{{applications}}", rendu_apps_grille())
     src = src.replace("{{apps-accueil}}", rendu_apps_accueil())
+    src = src.replace("{{portes}}", rendu_portes(lang == "en"))
     src = re.sub(r"\{\{apps-nav:([a-z-]+)\}\}", lambda m: apps_nav(m.group(1), lang == "en"), src)
     src = re.sub(r"\{\{version-([a-z]+)\}\}", lambda m: version_outil(m.group(1)), src)
     src = LIVRES.marquer_liens(src)
@@ -552,26 +553,124 @@ MARQUE = ay_span("A Y:m N E H A", label="AYNEHA")
 LOGO = f'<span class="ay logo" aria-hidden="true">{G.text("H")}</span>'
 
 
+# Menu groupé par besoin (refonte 2026-12) : chaque groupe s'ouvre d'un clic.
+# Un élément est (clé, libellé, lien) ou (clé, libellé, [(lien, libellé), ...]).
+MENU = [
+    ("apprendre", "Apprendre", [("apprendre.html", "Commencer ici"), ("alphabet.html", "L'alphabet"),
+                                ("alphabet.html#regles", "Les 22 règles"), ("quiz.html", "Quiz"),
+                                ("lexique.html", "Lexique"), ("dico.html", "Dictionnaire"),
+                                ("ressources.html#livres", "Livres et affiches")]),
+    ("outils", "Outils", [("outils.html", "Tous les outils"), ("convertisseur.html", "Transcripteur latin ⇄ AYNEHA"),
+                          ("editeur.html", "Éditeur de texte"), ("clavier.html", "Clavier"),
+                          ("calculatrice.html", "Calculatrice"), ("nombres.html", "Convertisseur de nombres"),
+                          ("horloge.html", "Horloge et calendrier"), ("carte.html", "Ma carte AYNEHA"),
+                          ("galerie.html", "Galerie des cartes")]),
+    ("applications", "Applications", "applications.html"),
+    ("education", "Enseigner", "education.html"),
+    ("recherche", "Chercheurs et presse", [("ecritures-afrique.html", "Les écritures d'Afrique de l'Ouest"),
+                                           ("presse.html", "Espace presse et publications"),
+                                           ("faq.html", "Questions fréquentes"), ("ressources.html", "Ressources")]),
+    ("apropos", "À propos", [("apropos.html", "Le projet et son créateur"), ("apropos.html#soutenir", "Soutenir le projet AYNEHA"),
+                             ("avis.html", "Donner mon avis")]),
+]
+MENU_EN = [
+    ("apprendre", "Learn", [("apprendre.html", "Start here"), ("alphabet.html", "The alphabet"),
+                            ("alphabet.html#regles", "The 22 rules"), ("quiz.html", "Quiz"),
+                            ("lexique.html", "Glossary"), ("dico.html", "Dictionary"),
+                            ("ressources.html#livres", "Books and posters")]),
+    ("outils", "Tools", [("outils.html", "All tools"), ("convertisseur.html", "Latin ⇄ AYNEHA transcriber"),
+                         ("editeur.html", "Text editor"), ("clavier.html", "Keyboard"),
+                         ("calculatrice.html", "Calculator"), ("nombres.html", "Number converter"),
+                         ("horloge.html", "Clock and calendar"), ("carte.html", "My AYNEHA card"),
+                         ("galerie.html", "Card gallery")]),
+    ("applications", "Apps", "applications.html"),
+    ("education", "Teach", "education.html"),
+    ("recherche", "Research & press", [("ecritures-afrique.html", "West African scripts"),
+                                       ("presse.html", "Press kit and publications"),
+                                       ("faq.html", "FAQ"), ("ressources.html", "Resources")]),
+    ("apropos", "About", [("apropos.html", "The project and its creator"), ("apropos.html#soutenir", "Support the AYNEHA Project"),
+                          ("avis.html", "Give my feedback")]),
+]
+# Clé « nav: » des pages -> groupe du menu à souligner.
+MENU_GROUPE = {"alphabet": "apprendre", "quiz": "apprendre", "lexique": "apprendre", "ressources": "apprendre",
+               "galerie": "outils", "outils": "outils", "applications": "applications", "education": "education",
+               "apropos": "apropos", "recherche": "recherche"}
+# Pages rangées dans « Chercheurs et presse » même si leur clé nav dit autre chose.
+MENU_PAGE_GROUPE = {"ecritures-afrique.html": "recherche", "presse.html": "recherche", "faq.html": "recherche"}
+
+
+# Les quatre portes de l'accueil (refonte 2026-12) : un chemin court pour chaque public.
+ICONES = {
+    "apprendre": '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>',
+    "enseigner": '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M7 20l3-4M17 20l-3-4M7 8h7M7 11h4"/>',
+    "recherche": '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M8 10.5h5M10.5 8v5"/>',
+    "outils": '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5z"/>',
+}
+PORTES = [
+    ("apprendre", "J'apprends", "Lire et écrire AYNEHA, pas à pas.",
+     [("apprendre.html", "Commencer ici"), ("alphabet.html", "L'alphabet"), ("quiz.html", "Quiz"), ("ayneha-school.html", "AYNEHA School")]),
+    ("enseigner", "J'enseigne", "Classe, association, alphabétisation.",
+     [("education.html", "Espace éducation"), ("ressources.html#livres", "Livres et affiches"), ("alphabet.html#regles", "Les 22 règles")]),
+    ("recherche", "Je fais de la recherche", "Linguistes, étudiants, journalistes.",
+     [("ecritures-afrique.html", "Écritures d'Afrique de l'Ouest"), ("presse.html", "Publications et presse"), ("faq.html", "Questions fréquentes")]),
+    ("outils", "Je veux les outils", "Écrire, transcrire, compter, tout de suite.",
+     [("convertisseur.html", "Transcripteur"), ("clavier.html", "Clavier"), ("editeur.html", "Éditeur de texte"), ("dico.html", "Dictionnaire")]),
+]
+PORTES_EN = [
+    ("apprendre", "I'm learning", "Read and write AYNEHA, step by step.",
+     [("apprendre.html", "Start here"), ("alphabet.html", "The alphabet"), ("quiz.html", "Quiz"), ("ayneha-school.html", "AYNEHA School")]),
+    ("enseigner", "I teach", "Classes, associations, literacy.",
+     [("education.html", "Teaching space"), ("ressources.html#livres", "Books and posters"), ("alphabet.html#regles", "The 22 rules")]),
+    ("recherche", "I do research", "Linguists, students, journalists.",
+     [("ecritures-afrique.html", "West African scripts"), ("presse.html", "Publications and press"), ("faq.html", "FAQ")]),
+    ("outils", "I want the tools", "Write, transcribe, count, right now.",
+     [("convertisseur.html", "Transcriber"), ("clavier.html", "Keyboard"), ("editeur.html", "Text editor"), ("dico.html", "Dictionary")]),
+]
+
+
+def rendu_portes(en=False):
+    cartes = []
+    for cle, titre, sous, liens in (PORTES_EN if en else PORTES):
+        lis = "".join(f'<li><a href="{h}">{l}</a></li>' for h, l in liens)
+        cartes.append(f'''<div class="porte porte-{cle}"><a class="porte-tete" href="{liens[0][0]}"><svg viewBox="0 0 24 24" aria-hidden="true">{ICONES[cle]}</svg><span><strong>{titre}</strong><small>{sous}</small></span></a><ul>{lis}</ul></div>''')
+    titre = "Where do you want to start?" if en else "Par où voulez-vous commencer ?"
+    reprendre = "Pick up where you left off:" if en else "Reprendre où vous en étiez :"
+    return f'''<section class="portes-zone" aria-labelledby="portes-titre">
+  <div class="wrap">
+    <h2 id="portes-titre" class="portes-titre">{titre}</h2>
+    <p class="reprendre" hidden><span>{reprendre}</span> <a href="#"></a></p>
+    <div class="portes">{"".join(cartes)}</div>
+  </div>
+</section>'''
+
+
 def entete(actif, nom="index.html", lang="fr"):
-    liens = []
     en = lang == "en"
-    for key, href, label in (NAV_EN if en else NAV):
-        cur = ' aria-current="page"' if key == actif else ""
-        liens.append(f'<li><a href="{href}"{cur}>{label}</a></li>')
+    groupe_actif = MENU_PAGE_GROUPE.get(nom) or MENU_GROUPE.get(actif, "")
+    items = []
+    for key, label, cible in (MENU_EN if en else MENU):
+        cur = ' class="actif"' if key == groupe_actif else ""
+        if isinstance(cible, str):
+            ac = ' aria-current="page"' if cible == nom else ""
+            items.append(f'<li{cur}><a href="{cible}"{ac}>{label}</a></li>')
+            continue
+        liens = "".join(
+            f'<li><a href="{h}"{" aria-current=\"page\"" if h == nom else ""}>{l}</a></li>' for h, l in cible)
+        items.append(f'<li{cur}><details class="nav-groupe"><summary>{label}</summary><ul>{liens}</ul></details></li>')
     return f"""<a class="skip" href="#contenu">{"Skip to content" if en else "Aller au contenu"}</a>
 <header class="entete">
   <div class="wrap">
     <a class="marque" href="index.html" aria-label="{"AYNEHA, home" if en else "AYNEHA, accueil"}">{LOGO}<span class="marque-texte">AYNEHA</span></a>
+    <nav class="nav" id="nav" aria-label="{"Main navigation" if en else "Navigation principale"}">
+      <ul class="nav-racine">
+        {chr(10).join('        ' + x for x in items).strip()}
+      </ul>
+    </nav>
     <div class="entete-droite">
     <button class="rech-bouton" type="button" data-rechercher aria-label="{"Search the site" if en else "Rechercher dans le site"}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>{"Search" if en else "Rechercher"}</span></button>
     {bascule_langue(nom, lang)}
     <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     </div>
-    <nav class="nav" id="nav" aria-label="{"Main navigation" if en else "Navigation principale"}">
-      <ul>
-        {chr(10).join('        ' + x for x in liens).strip()}
-      </ul>
-    </nav>
   </div>
 </header>"""
 
