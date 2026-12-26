@@ -116,3 +116,40 @@ def ecrire_index(racine, pages, lexique):
         os.makedirs(dossier, exist_ok=True)
         with open(os.path.join(dossier, f"recherche-{lang}.json"), "w", encoding="utf-8") as fh:
             json.dump({"pages": entrees, "mots": mots}, fh, ensure_ascii=False, separators=(",", ":"))
+
+
+def sommaire(page_html, en=False, force=False):
+    """Barre « Sur cette page » : un lien par titre h2 du contenu, placée sous l'en-tête de page.
+    Ajoutée seule aux pages qui ont au moins 4 sections (ou si force=True)."""
+    if "pages-ancres" in page_html:
+        # barre écrite à la main dans l'en-tête de page : on la sort pour qu'elle reste visible au défilement
+        nav = re.search(r'\s*<nav class="pages-ancres"[^>]*>.*?</nav>', page_html, re.S)
+        tete = re.search(r'<section class="page-tete">.*?</section>', page_html, re.S)
+        if nav and tete and tete.start() < nav.start() < tete.end():
+            bloc = nav.group(0).strip()
+            sans = page_html[:nav.start()] + page_html[nav.end():]
+            tete = re.search(r'<section class="page-tete">.*?</section>', sans, re.S)
+            return sans[:tete.end()] + '\n<div class="sommaire-zone"><div class="wrap">' + bloc + "</div></div>" + sans[tete.end():]
+        return page_html
+    m = re.search(r"<main\b[^>]*>(.*)</main>", page_html, re.S)
+    if not m:
+        return page_html
+    main = m.group(1)
+    titres = []
+    for t in re.finditer(r'<h2\b([^>]*)>(.*?)</h2>', main, re.S):
+        ident = re.search(r'\bid="([^"]+)"', t.group(1))
+        texte = _texte(t.group(2))
+        if ident and texte and "visually-hidden" not in t.group(1):
+            titres.append((ident.group(1), texte))
+    if len(titres) < (2 if force else 4):
+        return page_html
+    etiquette = "On this page" if en else "Sur cette page"
+    liens = "".join(f'<a href="#{i}">{html.escape(x if len(x) <= 42 else x[:40].rsplit(" ", 1)[0] + "…")}</a>' for i, x in titres)
+    barre = f'<nav class="pages-ancres sommaire-auto" aria-label="{etiquette}"><span class="sommaire-etiquette">{etiquette}</span>{liens}</nav>'
+    # après l'en-tête de page s'il y en a un, sinon au début du contenu
+    fin_tete = re.search(r'<section class="page-tete">.*?</section>', page_html, re.S)
+    if fin_tete:
+        pos = fin_tete.end()
+        return page_html[:pos] + '\n<div class="sommaire-zone"><div class="wrap">' + barre + "</div></div>" + page_html[pos:]
+    pos = page_html.find(">", page_html.find("<main")) + 1
+    return page_html[:pos] + '\n<div class="sommaire-zone"><div class="wrap">' + barre + "</div></div>" + page_html[pos:]

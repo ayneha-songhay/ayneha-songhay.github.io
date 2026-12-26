@@ -953,7 +953,12 @@ def liens_externes(html):
 
 
 def page(meta, corps, lang="fr"):
-    return RECHERCHE.ancrer(liens_externes(_page_brut(meta, corps, lang)))
+    sortie = RECHERCHE.ancrer(liens_externes(_page_brut(meta, corps, lang)))
+    # Barre « Sur cette page » : pages de contenu longues (pas l'accueil ni les outils en ligne).
+    choix = meta.get("sommaire", "")
+    if choix != "non" and (choix == "oui" or (meta.get("_file") != "index.html" and meta.get("nav") != "outils")):
+        sortie = RECHERCHE.sommaire(sortie, lang == "en", force=(choix == "oui"))
+    return sortie
 
 
 

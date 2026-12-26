@@ -56,6 +56,32 @@
     }
   } catch (e) { /* stockage indisponible : rien à retenir */ }
 
+  /* Barre « Sur cette page » : la section en cours de lecture est mise en avant. */
+  var barreS = document.querySelector(".sommaire-zone .pages-ancres");
+  if (barreS) {
+    var liensS = [];
+    barreS.querySelectorAll("a[href^='#']").forEach(function (a) {
+      var el = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1)));
+      if (el) liensS.push([a, el]);
+    });
+    var enCours = null, prevu = false;
+    var majS = function () {
+      prevu = false;
+      var choisi = null;
+      liensS.forEach(function (x) { if (x[1].getBoundingClientRect().top < window.innerHeight * 0.4) choisi = x[0]; });
+      if (choisi === enCours) return;
+      if (enCours) enCours.classList.remove("actif");
+      enCours = choisi;
+      if (choisi) {
+        choisi.classList.add("actif");
+        if (choisi.offsetLeft < barreS.scrollLeft || choisi.offsetLeft + choisi.offsetWidth > barreS.scrollLeft + barreS.clientWidth)
+          barreS.scrollTo({ left: choisi.offsetLeft - 40, behavior: "smooth" });
+      }
+    };
+    window.addEventListener("scroll", function () { if (!prevu) { prevu = true; requestAnimationFrame(majS); } }, { passive: true });
+    majS();
+  }
+
   var haut = document.querySelector(".haut-page");
   if (haut) {
     var maj = function () { haut.classList.toggle("visible", window.scrollY > 600); };
