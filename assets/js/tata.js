@@ -4,6 +4,7 @@
    donc elle suit le site toute seule, sans liste à tenir. Rien n'est envoyé à un serveur,
    et elle marche hors connexion. Elle n'invente rien : si la réponse n'est pas sur le site,
    elle le dit.
+   Mots français et anglais (assets/data/mots-fr-en.json) : voir _src/donnees/LISEZMOI-mots.md (sources et licences).
    Concepteur et créateur : Mahamadou Issiaka MAIGA (MAIGUS)
    SPDX-License-Identifier: GPL-3.0-or-later */
 (function () {
@@ -75,6 +76,7 @@
     news: "new|news|already done|update", soon: "soon|coming", photo: "photo|image|press kit", picture: "photo|image",
     variety: "variety|dialect", dialect: "variety|dialect", privacy: "privacy", data: "data|personal|collect", feedback: "feedback|opinion"
   } : {
+    appli: "application", applis: "application", app: "application", apps: "application", aplication: "application", aplli: "application",
     cb: "combien", cbn: "combien", kan: "quand", kand: "quand", ya: "y", tjr: "toujours", pr: "pour", ds: "dans", tt: "tout",
     dictionnaire: "dico|dictionnaire", dictionaire: "dico|dictionnaire",
     don: "soutenir", dons: "soutenir", donation: "soutenir", financer: "soutenir|financ", aider: "soutenir|aide", aide: "soutenir|aide",
@@ -196,7 +198,22 @@
     return best && bd <= max ? racine(best) : t;
   }
   var PRIVE = /(confidentialite|vie privee|donnees|donnee perso|cookie|privacy|personal data|traceur|collect|gard\w* (mes|vos|les) donn|keep my data)/;
+  /* Fautes de frappe sur les mots entiers, avant de les ramener à leur racine (« ordinatuer » -> « ordinateur ») */
+  function corrigerPhrase(q, d) {
+    corriger("xxxxx", d); /* prépare le vocabulaire du site */
+    return norm(q).replace(/[a-z]{5,}/g, function (w) {
+      if (SANS[w] || AUTRE[w] || AUTRE[racine(w)] || d._vocab.indexOf(w) > -1) return w;
+      if (d._vocab.some(function (v) { return v.indexOf(w) === 0; })) return w;
+      var best = null, bd = 9, max = w.length >= 7 ? 2 : 1;
+      d._vocab.forEach(function (v) {
+        if (v.charAt(0) !== w.charAt(0) || Math.abs(v.length - w.length) > max) return;
+        var dd = distance(w, v); if (dd < bd) { bd = dd; best = v; }
+      });
+      return best && bd <= max ? best : w;
+    });
+  }
   function repondre(q, d) {
+    q = corrigerPhrase(q, d);
     var nq = norm(q);
     var ts = termes(q).map(function (t) { return corriger(t, d); });
     /* « c'est quoi AYNEHA ? » : le seul mot utile est AYNEHA lui-même */
@@ -504,18 +521,17 @@
 
   /* Distance d'édition (fautes de frappe : une lettre en trop, en moins ou changée). */
   function distance(a, b) {
+    /* deux lettres inversées (« ordinatuer ») comptent pour une seule faute */
     if (a === b) return 0;
-    var m = a.length, n = b.length, v = [], i, j;
-    for (j = 0; j <= n; j++) v[j] = j;
-    for (i = 1; i <= m; i++) {
-      var prec = v[0]; v[0] = i;
-      for (j = 1; j <= n; j++) {
-        var t = v[j];
-        v[j] = Math.min(v[j] + 1, v[j - 1] + 1, prec + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1));
-        prec = t;
-      }
+    var m = a.length, n = b.length, d = [], i, j;
+    for (i = 0; i <= m; i++) { d[i] = [i]; }
+    for (j = 0; j <= n; j++) d[0][j] = j;
+    for (i = 1; i <= m; i++) for (j = 1; j <= n; j++) {
+      var c = a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1;
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + c);
+      if (i > 1 && j > 1 && a.charAt(i - 1) === b.charAt(j - 2) && a.charAt(i - 2) === b.charAt(j - 1)) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
     }
-    return v[n];
+    return d[m][n];
   }
 
   /* ---------- Traduire : « enfant en songhay », « enfant en ayneha », « comment dit-on père ? »,
@@ -605,6 +621,43 @@
     }
     h += '<a class="tata-lien" href="' + esc(BASE + "lexique.html?q=" + encodeURIComponent(t.sens === "songhay" ? t.mot : t.mot)) + '">→ ' + esc(EN ? "See in the glossary" : "Voir dans le lexique") + "</a>";
     return { html: h, type: "traduction" };
+  }
+
+  /* ---------- Mots français et anglais (assets/data/mots-fr-en.json, chargé seulement si besoin) ----------
+     Pour faire la différence entre un mot français ou anglais et un mot songhay écrit en lettres latines. */
+  var MOTS = null;
+  function chargerMots() {
+    if (MOTS) return Promise.resolve(MOTS);
+    return fetch(BASE + "assets/data/mots-fr-en.json").then(function (r) { return r.json(); }).then(function (x) {
+      MOTS = { fr: {}, en: {}, parTaille: {} };
+      ["fr", "en"].forEach(function (l) {
+        (x[l] || "").split(" ").forEach(function (w) {
+          if (!w) return;
+          MOTS[l][w] = 1;
+          var k = w.length + w.charAt(0);
+          (MOTS.parTaille[k] = MOTS.parTaille[k] || []).push([w, l]);
+        });
+      });
+      return MOTS;
+    }).catch(function () { MOTS = { fr: {}, en: {}, parTaille: {} }; return MOTS; });
+  }
+  /* « fr », « en », « songhay » ou "" (inconnu). Les lettres ɛ ɔ ŋ ɲ š et les voyelles nasales sont du songhay ;
+     un mot du lexique songhay passe avant les listes ; une faute d'une lettre est reconnue (mots de 5 lettres et plus). */
+  function langueMot(w, d) {
+    var m = norm(w).replace(/[^a-z'\u0254\u025b\u014b\u0272\u0161-]/g, "");
+    if (!m) return "";
+    if (/[\u0254\u025b\u014b\u0272\u0161]/.test(m) || /[ãẽĩõũ]/.test(w)) return "songhay";
+    if (d && d.mots.some(function (x) { return x._m === m; })) return "songhay";
+    if (!MOTS) return "";
+    if (MOTS.fr[m]) return "fr";
+    if (MOTS.en[m]) return "en";
+    if (m.length >= 5) {
+      for (var dl = -1; dl <= 1; dl++) {
+        var liste = MOTS.parTaille[(m.length + dl) + m.charAt(0)] || [];
+        for (var i = 0; i < liste.length; i++) if (distance(liste[i][0], m) <= 1) return liste[i][1];
+      }
+    }
+    return "";
   }
 
   /* ---------- Les outils du site, directement dans la conversation ----------
@@ -966,9 +1019,17 @@
         var proches = chercherSonghay(tr.mot, d);
         if (proches.length) return repondreTraduction({ mot: proches[0].m, sens: "songhay", explicite: true }, d);
         if (!/\b(en|in) ayneha\b/.test(norm(q))) {
-          return repondreTranscrire({ texte: tr.mot, sens: "latin" }).then(function (rt2) {
+          return chargerMots().then(function () {
+            var lienP = '<a class="tata-lien" href="' + esc(BASE + "lexique.html#proposer-un-mot") + '">→ ' + esc(EN ? "Suggest a word for the glossary" : "Proposer un mot au lexique") + "</a>";
+            var mots = norm(tr.mot).split(/\s+/), langs = mots.map(function (w) { return langueMot(w, d); });
+            if (langs.every(function (l) { return l === "fr" || l === "en"; })) {
+              var lg = langs.indexOf("en") > -1 && langs.indexOf("fr") < 0 ? (EN ? "English" : "anglais") : (EN ? "French" : "français");
+              return { html: "<p>" + esc(EN ? "“" + tr.mot + "” is an " + lg + " word that is not yet in the site's Songhay glossary." : "« " + tr.mot + " » est un mot " + lg + " qui n'est pas encore dans le lexique songhay du site.") + "</p>" + lienP, type: "traduction" };
+            }
+            return repondreTranscrire({ texte: tr.mot, sens: "latin" }).then(function (rt2) {
             var lienProp = '<a class="tata-lien" href="' + esc(BASE + "lexique.html#proposer-un-mot") + '">→ ' + esc(EN ? "Suggest a word for the glossary" : "Proposer un mot au lexique") + "</a>";
             return { html: "<p>" + esc(EN ? "“" + tr.mot + "” is not yet in the site's Songhay glossary. If it is a Songhay word, here is how it is written in AYNEHA:" : "« " + tr.mot + " » n'est pas encore dans le lexique songhay du site. Si c'est un mot songhay, voici comment il s'écrit en AYNEHA :") + "</p>" + (rt2 ? rt2.html : "") + lienProp, type: "traduction" };
+          });
           });
         }
         /* « hantum en ayneha » : ni dans le lexique, ni sur le site, alors on l'écrit en AYNEHA */
@@ -997,9 +1058,13 @@
           if (pr.length) return chargerAlphabet().then(function () { return repondreTraduction({ mot: pr[0].m, sens: "songhay", explicite: true }, d); });
         }
         if (ms.length <= 3 && ms.every(function (w) { return /^[a-z'-]{2,}$/.test(w) && !SANS[w]; }) && !/\d/.test(q)) {
-          return repondreTranscrire({ texte: q.trim(), sens: "latin" }).then(function (rt) {
+          return chargerMots().then(function () {
+            /* des mots français ou anglais : ce n'est pas du songhay à transcrire */
+            if (ms.every(function (w) { var l = langueMot(w, d); return l === "fr" || l === "en"; })) return { html: pasTrouve(), type: "rien" };
+            return repondreTranscrire({ texte: q.trim(), sens: "latin" }).then(function (rt) {
             if (!rt) return { html: pasTrouve(), type: "rien" };
             return { html: "<p>" + esc(EN ? "I did not find this word on the site. If it is Songhay, here is how it is written in AYNEHA:" : "Je n'ai pas trouvé ce mot sur le site. Si c'est du songhay, voici comment il s'écrit en AYNEHA :") + "</p>" + rt.html, type: "rien" };
+          });
           });
         }
         return { html: pasTrouve(), type: "rien" };

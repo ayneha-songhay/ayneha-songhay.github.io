@@ -850,5 +850,37 @@
 [
 "qui est TATA",
 "TATA"
+],
+[
+"hantumey",
+"RIEN+AYNEHA"
+],
+[
+"meteo",
+"RIEN"
+],
+[
+"ordinateur",
+"RIEN|faq.html"
+],
+[
+"traduit ordinateur",
+"TRADUCTION"
+],
+[
+"traduit computer",
+"TRADUCTION"
+],
+[
+"traduit djiney",
+"TRADUCTION"
+],
+[
+"jinay",
+"RIEN+AYNEHA|TRADUCTION"
+],
+[
+"ordinatuer",
+"RIEN|faq.html"
 ]
 ]

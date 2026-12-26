@@ -1702,5 +1702,69 @@
   "ok": true,
   "s": "",
   "x": "Je m'appelle TATA. C'est le surnom de la mère du créateur de AYNEHA, Mahamadou Issiaka MAIGA (MAIGUS) : ce nom"
+ },
+ {
+  "q": "hantumey",
+  "att": "RIEN+AYNEHA",
+  "got": "RIEN+AYNEHA",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "meteo",
+  "att": "RIEN",
+  "got": "RIEN",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "ordinateur",
+  "att": "RIEN|faq.html",
+  "got": "faq.html",
+  "ok": true,
+  "s": "Écrire",
+  "x": "Comment installer la police sur mon ordinateur ? Téléchargez la police Ayneha Pro depuis la page Ressources (f"
+ },
+ {
+  "q": "traduit ordinateur",
+  "att": "TRADUCTION",
+  "got": "TRADUCTION",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "traduit computer",
+  "att": "TRADUCTION",
+  "got": "TRADUCTION",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "traduit djiney",
+  "att": "TRADUCTION",
+  "got": "TRADUCTION",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "jinay",
+  "att": "RIEN+AYNEHA|TRADUCTION",
+  "got": "RIEN+AYNEHA",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "ordinatuer",
+  "att": "RIEN|faq.html",
+  "got": "faq.html",
+  "ok": true,
+  "s": "Écrire",
+  "x": "Comment installer la police sur mon ordinateur ? Téléchargez la police Ayneha Pro depuis la page Ressources (f"
  }
 ]

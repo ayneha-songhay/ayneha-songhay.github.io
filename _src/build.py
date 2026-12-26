@@ -1078,6 +1078,19 @@ def alias_hors_du_site():
 
 
 # ---------------------------------------------------------------- lettre et mot du jour (accueil)
+def ecrire_mots_fr_en():
+    """assets/data/mots-fr-en.json : les mots français et anglais de TATA (voir _src/donnees/LISEZMOI-mots.md)."""
+    sortie = {"_sources": "most-common-words-by-language (MIT, (c) Zeke Sikelianos), subtlex-word-frequencies (ISC), "
+                          "an-array-of-french-words / an-array-of-english-words (MIT, (c) Titus Wormer) - voir _src/donnees/LISEZMOI-mots.md"}
+    for lang in ("fr", "en"):
+        chemin = os.path.join(RACINE, "_src", "donnees", f"mots-{lang}.txt")
+        if os.path.isfile(chemin):
+            mots = sorted({l.strip().lower() for l in open(chemin, encoding="utf-8") if l.strip()})
+            sortie[lang] = " ".join(mots)
+    with open(os.path.join(RACINE, "assets", "data", "mots-fr-en.json"), "w", encoding="utf-8") as fh:
+        json.dump(sortie, fh, ensure_ascii=False, separators=(",", ":"))
+
+
 def ecrire_tata():
     """assets/data/tata.json : les noms des documents et des outils dont le site compte les
     téléchargements et les ouvertures, pour que Tata réponde aux questions sur les chiffres."""
@@ -1255,6 +1268,7 @@ def main():
     RECHERCHE.ecrire_index(RACINE, pages_index, LEXIQUE)
     ecrire_du_jour()
     ecrire_tata()
+    ecrire_mots_fr_en()
 
     # robots.txt et sitemap.xml : aident les moteurs de recherche à trouver toutes les pages.
     pages_site = sorted(
