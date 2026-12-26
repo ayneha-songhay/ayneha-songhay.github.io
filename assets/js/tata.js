@@ -573,7 +573,7 @@
     if (!principaux.length && !autres.length) return null;
     if (!principaux.length && !t.explicite) return null; /* « comment écrire les tons ? » n'est pas une demande de traduction */
     var ligne = function (x, grand) {
-      return '<li><span class="ay' + (grand ? " tata-ay-grand" : "") + '">' + esc(enAyneha(x.m)) + "</span><b>" + esc(x.m) + "</b><small>" + esc(x.s) + "</small></li>";
+      return "<li><b>" + esc(x.m) + "</b><small>" + esc(x.s) + '</small><span class="ay' + (grand ? " tata-ay-grand" : "") + '">' + esc(enAyneha(x.m)) + "</span></li>";
     };
     var h = '<small class="tata-source">' + esc(EN ? "From the Songhay glossary:" : "D'après le lexique songhay :") + "</small>";
     if (principaux.length) h += '<ul class="tata-mots">' + principaux.slice(0, 4).map(function (x) { return ligne(x, true); }).join("") + "</ul>";

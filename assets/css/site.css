@@ -1112,3 +1112,9 @@ body.avec-tata .haut-page { bottom: 84px; }
 @media (max-width: 600px) { .tata-touches { gap: 4px; padding: 8px 6px 0; flex-wrap: nowrap; } .tata-touches button { min-width: 0; flex: 1 1 0; padding: 0; height: 34px; } }
 .tata-touches { flex-wrap: nowrap; gap: 4px; padding: 8px 8px 0; }
 .tata-touches button { min-width: 0; flex: 1 1 0; padding: 0; }
+/* AYNEHA s'écrit de droite à gauche : dans Tata, ses mots sont toujours alignés à droite */
+.tata-mots li { grid-template-columns: 1fr auto; }
+.tata-mots li b { grid-column: 1; grid-row: 1; }
+.tata-mots li small { grid-column: 1; grid-row: 2; }
+.tata-mots li .ay { grid-column: 2; grid-row: 1 / span 2; direction: rtl; text-align: right; }
+.tata-grand .ay { display: block; margin: 2px 0 0; direction: rtl; text-align: right; }
