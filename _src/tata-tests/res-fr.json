@@ -1093,7 +1093,7 @@
   "got": "TATA",
   "ok": true,
   "s": "",
-  "x": "Je m'appelle Tata. C'est le surnom de la mère du créateur de AYNEHA, Mahamadou Issiaka MAIGA (MAIGUS) : ce nom"
+  "x": "Je m'appelle TATA. C'est le surnom de la mère du créateur de AYNEHA, Mahamadou Issiaka MAIGA (MAIGUS) : ce nom"
  },
  {
   "q": "pourquoi tu t'appelles tata",
@@ -1101,7 +1101,7 @@
   "got": "TATA",
   "ok": true,
   "s": "",
-  "x": "Je m'appelle Tata. C'est le surnom de la mère du créateur de AYNEHA, Mahamadou Issiaka MAIGA (MAIGUS) : ce nom"
+  "x": "Je m'appelle TATA. C'est le surnom de la mère du créateur de AYNEHA, Mahamadou Issiaka MAIGA (MAIGUS) : ce nom"
  },
  {
   "q": "qui est maigus",
@@ -1654,5 +1654,53 @@
   "ok": true,
   "s": "27 lettres, lues de droite à gauche",
   "x": "La première lettre, A, est tout à droite : on lit la rangée de droite à gauche. Touchez une lettre pour voir s"
+ },
+ {
+  "q": "traduit djiney",
+  "att": "TRADUCTION",
+  "got": "TRADUCTION",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "traduit dog",
+  "att": "TRADUCTION",
+  "got": "TRADUCTION",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "traduis chien",
+  "att": "TRADUCTION",
+  "got": "TRADUCTION",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "haari",
+  "att": "TRADUCTION",
+  "got": "TRADUCTION",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "traduit djii",
+  "att": "TRADUCTION",
+  "got": "TRADUCTION",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "qui est TATA",
+  "att": "TATA",
+  "got": "TATA",
+  "ok": true,
+  "s": "",
+  "x": "Je m'appelle TATA. C'est le surnom de la mère du créateur de AYNEHA, Mahamadou Issiaka MAIGA (MAIGUS) : ce nom"
  }
 ]

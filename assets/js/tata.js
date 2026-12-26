@@ -12,9 +12,9 @@
   var EN = (document.documentElement.lang || "fr").indexOf("en") === 0;
   var T = EN ? {
     sous: "AYNEHA assistant - answers with the site",
-    ouvrir: "Ask Tata, the AYNEHA assistant", fermer: "Close", effacer: "Clear the conversation",
+    ouvrir: "Ask TATA, the AYNEHA assistant", fermer: "Close", effacer: "Clear the conversation",
     ph: "Ask your question…", envoyer: "Send",
-    bonjour: "Hello, I am Tata. Ask me a question about AYNEHA: I answer with what is written on the site.",
+    bonjour: "Hello, I am TATA. Ask me a question about AYNEHA: I answer with what is written on the site.",
     idees: ["How many letters does AYNEHA have?", "How are tones written?", "Where can I download the keyboard?"],
     dapres: "From the page", lire: "Read on the page", aussi: "See also:",
     rien: "I did not find the answer on the site. Tell us your question on the “Your feedback” page, or write to contact@ayneha.org.", avis: "Give my feedback",
@@ -23,13 +23,13 @@
     vabien: "I am fine, thank you! Ask me your question about AYNEHA.",
     revoir: "Goodbye, and see you soon on AYNEHA!",
     court: "Ask me a question with at least one word, for example: “How are tones written?”",
-    lexique: "In the glossary:", charge: "Tata could not read the site index. Please try again.",
-    moi: "My name is Tata. It is the nickname of the mother of the creator of AYNEHA, Mahamadou Issiaka MAIGA (MAIGUS): this name pays tribute to her. I answer your questions with what is written on the site."
+    lexique: "In the glossary:", charge: "TATA could not read the site index. Please try again.",
+    moi: "My name is TATA. It is the nickname of the mother of the creator of AYNEHA, Mahamadou Issiaka MAIGA (MAIGUS): this name pays tribute to her. I answer your questions with what is written on the site."
   } : {
     sous: "l'assistante AYNEHA - répond avec le site",
-    ouvrir: "Poser une question à Tata, l'assistante AYNEHA", fermer: "Fermer", effacer: "Effacer la conversation",
+    ouvrir: "Poser une question à TATA, l'assistante AYNEHA", fermer: "Fermer", effacer: "Effacer la conversation",
     ph: "Posez votre question…", envoyer: "Envoyer",
-    bonjour: "Bonjour, je suis Tata. Posez-moi une question sur AYNEHA : je vous réponds avec ce qui est écrit sur le site.",
+    bonjour: "Bonjour, je suis TATA. Posez-moi une question sur AYNEHA : je vous réponds avec ce qui est écrit sur le site.",
     idees: ["Combien de lettres a AYNEHA ?", "Comment écrire les tons ?", "Où télécharger le clavier ?"],
     dapres: "D'après la page", lire: "Lire sur la page", aussi: "Voir aussi :",
     rien: "Je n'ai pas trouvé la réponse sur le site. Dites-nous votre question sur la page « Votre avis », ou écrivez à contact@ayneha.org.", avis: "Donner mon avis",
@@ -38,8 +38,8 @@
     vabien: "Je vais bien, merci ! Posez-moi votre question sur AYNEHA.",
     revoir: "Au revoir, et à bientôt sur AYNEHA !",
     court: "Posez-moi une question avec au moins un mot, par exemple : « Comment écrire les tons ? »",
-    lexique: "Dans le lexique :", charge: "Tata n'a pas pu lire l'index du site. Réessayez.",
-    moi: "Je m'appelle Tata. C'est le surnom de la mère du créateur de AYNEHA, Mahamadou Issiaka MAIGA (MAIGUS) : ce nom lui rend hommage. Je réponds à vos questions avec ce qui est écrit sur le site."
+    lexique: "Dans le lexique :", charge: "TATA n'a pas pu lire l'index du site. Réessayez.",
+    moi: "Je m'appelle TATA. C'est le surnom de la mère du créateur de AYNEHA, Mahamadou Issiaka MAIGA (MAIGUS) : ce nom lui rend hommage. Je réponds à vos questions avec ce qui est écrit sur le site."
   };
   var src = (document.currentScript && document.currentScript.src) || "";
   var BASE = src.indexOf("assets/js/tata.js") > -1 ? src.split("assets/js/tata.js")[0] : "";
@@ -549,6 +549,26 @@
     var explicite = sens === "songhay" || /\b(en|in) (songhay|ayneha|songhai|sonrai)\b|\b(dit|dire|se dit|traduire|traduction|traduis|traduit|say|translate)\b|^(mot|word) /.test(n);
     return { mot: mot, sens: sens, explicite: explicite };
   }
+  /* Les sens du lexique dans l'autre langue (« traduit dog » sur une page en français, et l'inverse) */
+  var AUTRE_LEXIQUE = null;
+  function chargerAutreLexique() {
+    if (AUTRE_LEXIQUE) return Promise.resolve(AUTRE_LEXIQUE);
+    return fetch(BASE + "assets/data/recherche-" + (EN ? "fr" : "en") + ".json").then(function (r) { return r.json(); })
+      .then(function (x) { AUTRE_LEXIQUE = x.mots.map(function (m) { return { m: m.m, s: m.s, _m: norm(m.m) }; }); return AUTRE_LEXIQUE; })
+      .catch(function () { return []; });
+  }
+  /* Mot songhay écrit à la française ou sans signes : « djiney », « tchiri », « haari »... */
+  function sansSignes(w) {
+    return norm(w).replace(/ŋ/g, "ng").replace(/ɲ/g, "ny").replace(/[ɛ]/g, "e").replace(/[ɔ]/g, "o").replace(/š/g, "sh")
+      .replace(/tch/g, "c").replace(/dj/g, "j").replace(/ch/g, "sh").replace(/ou/g, "u").replace(/gn/g, "ny").replace(/(.)\1+/g, "$1").replace(/[^a-z ]/g, "");
+  }
+  function chercherSonghay(mot, d) {
+    var c = sansSignes(mot);
+    if (c.length < 3) return [];
+    var exacts = d.mots.filter(function (x) { return sansSignes(x.m) === c; });
+    if (exacts.length) return exacts;
+    return d.mots.filter(function (x) { var y = sansSignes(x.m); return c.length >= 4 && Math.abs(y.length - c.length) <= 1 && y.charAt(0) === c.charAt(0) && distance(y, c) <= 1; }).slice(0, 4);
+  }
   function repondreTraduction(t, d) {
     var cible = norm(t.mot), cibleR = racine(cible);
     var mots = function (txt) { return norm(txt).split(/[^a-z0-9']+/).filter(Boolean); };
@@ -760,12 +780,12 @@
   var bouton = document.createElement("button");
   bouton.type = "button"; bouton.className = "tata-bouton";
   bouton.setAttribute("aria-label", T.ouvrir); bouton.setAttribute("aria-expanded", "false");
-  bouton.innerHTML = ICONE + '<span class="tata-nom">Tata</span>';
+  bouton.innerHTML = ICONE + '<span class="tata-nom">TATA</span>';
   var fen = document.createElement("section");
-  fen.className = "tata-fenetre"; fen.hidden = true; fen.setAttribute("aria-label", "Tata");
+  fen.className = "tata-fenetre"; fen.hidden = true; fen.setAttribute("aria-label", "TATA");
   fen.innerHTML =
     '<header class="tata-tete"><span class="tata-pastille" aria-hidden="true">' + ICONE + '</span>' +
-    '<div><strong>Tata</strong><small>' + esc(T.sous) + '</small></div>' +
+    '<div><strong>TATA</strong><small>' + esc(T.sous) + '</small></div>' +
     '<button type="button" class="tata-effacer" aria-label="' + esc(T.effacer) + '" title="' + esc(T.effacer) + '">↺</button>' +
     '<button type="button" class="tata-fermer" aria-label="' + esc(T.fermer) + '">✕</button></header>' +
     '<div class="tata-fil" aria-live="polite"></div>' +
@@ -929,9 +949,28 @@
         var w0 = norm(tr.mot).replace(/^(les|des|the) /, ""), cr = AUTRE[w0] || AUTRE[racine(w0)] || racine(w0);
         if (d.pages.some(function (e) { return (e.p === "alphabet.html" || e.p === "apprendre.html") && e._s && compte(cr, e._s); })) tr = null;
       }
-      if (tr) return chargerAlphabet().then(function () {
+      if (tr) return Promise.all([chargerAlphabet(), chargerAutreLexique()]).then(function (v) {
         var rt = repondreTraduction(tr, d);
         if (rt) return rt;
+        /* demande de traduction claire (« traduit », « comment dit-on », « translate »...) : on cherche plus loin */
+        var fort = /\b(traduire|traduction|traduis|traduit|traduisez|dit|se dit|dire|say|translate|translation)\b|^(mot|word) (pour|for|de)\b/.test(norm(q));
+        if (!fort) {
+          var rs0 = suite(d);
+          /* « hantum en ayneha » : ni dans le lexique, ni sur le site, alors on l'écrit en AYNEHA */
+          if (tr.sens === "fr" && /\b(en|in) ayneha\b/.test(norm(q)) && rs0.type === "rien") return repondreTranscrire({ texte: tr.mot, sens: "latin" });
+          return rs0;
+        }
+        /* l'autre langue (anglais sur une page française, ou l'inverse) */
+        if (tr.sens === "fr" && v[1].length) { rt = repondreTraduction(tr, { mots: v[1] }); if (rt) return rt; }
+        /* un mot songhay mal orthographié ou écrit à la française */
+        var proches = chercherSonghay(tr.mot, d);
+        if (proches.length) return repondreTraduction({ mot: proches[0].m, sens: "songhay", explicite: true }, d);
+        if (!/\b(en|in) ayneha\b/.test(norm(q))) {
+          return repondreTranscrire({ texte: tr.mot, sens: "latin" }).then(function (rt2) {
+            var lienProp = '<a class="tata-lien" href="' + esc(BASE + "lexique.html#proposer-un-mot") + '">→ ' + esc(EN ? "Suggest a word for the glossary" : "Proposer un mot au lexique") + "</a>";
+            return { html: "<p>" + esc(EN ? "“" + tr.mot + "” is not yet in the site's Songhay glossary. If it is a Songhay word, here is how it is written in AYNEHA:" : "« " + tr.mot + " » n'est pas encore dans le lexique songhay du site. Si c'est un mot songhay, voici comment il s'écrit en AYNEHA :") + "</p>" + (rt2 ? rt2.html : "") + lienProp, type: "traduction" };
+          });
+        }
         /* « hantum en ayneha » : ni dans le lexique, ni sur le site, alors on l'écrit en AYNEHA */
         var rs = suite(d);
         if (tr.sens === "fr" && /\b(en|in) ayneha\b/.test(norm(q)) && rs.type === "rien") return repondreTranscrire({ texte: tr.mot, sens: "latin" });
@@ -952,6 +991,11 @@
       if (r.rien) {
         /* un ou deux mots que le site ne connaît pas (« hantumey ») : peut-être du songhay -> on montre son écriture AYNEHA */
         var ms = norm(q).split(/\s+/).filter(Boolean);
+        /* un mot songhay écrit autrement que dans le lexique (« haari » pour « hari ») */
+        if (ms.length <= 2) {
+          var pr = chercherSonghay(q, d);
+          if (pr.length) return chargerAlphabet().then(function () { return repondreTraduction({ mot: pr[0].m, sens: "songhay", explicite: true }, d); });
+        }
         if (ms.length <= 3 && ms.every(function (w) { return /^[a-z'-]{2,}$/.test(w) && !SANS[w]; }) && !/\d/.test(q)) {
           return repondreTranscrire({ texte: q.trim(), sens: "latin" }).then(function (rt) {
             if (!rt) return { html: pasTrouve(), type: "rien" };
