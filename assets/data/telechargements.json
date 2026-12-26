@@ -1,6 +1,6 @@
 {
-  "maj": "2026-12-25",
-  "total": 237,
+  "maj": "2026-12-26",
+  "total": 239,
   "applications": {
     "ayneha-school": {
       "total": 40,
@@ -101,7 +101,7 @@
       }
     },
     "ayneha-numconvert": {
-      "total": 40,
+      "total": 42,
       "depuis": "2026-10-19",
       "version": "1.4.0",
       "lien": "https://github.com/maigus223/ayneha-numconvert/releases/download/v1.4.0/AYNEHA-NumConvert-1.4.0.apk",
