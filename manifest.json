@@ -1,5 +1,5 @@
 {
-  "version": "20261226110515",
+  "version": "20261226110615",
   "files": [
     "404.html",
     "alphabet.html",
@@ -521,7 +521,7 @@
     "assets/js/quiz.js": "d4d211128d07db235d0c",
     "assets/js/recherche.js": "a3b6a645ed7ccb21c12a",
     "assets/js/site.js": "e70a2447aba309de3a2d",
-    "assets/js/tata.js": "f876d58b13b2728c919b",
+    "assets/js/tata.js": "9352b20547048be621e3",
     "assets/js/transcripteur.js": "f1a3d94969c71a7c4a54",
     "assets/petition-partage.png": "473c04efd1435fade436",
     "assets/petition-qr.png": "fb804b0af049e6d44806",

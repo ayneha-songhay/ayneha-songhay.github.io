@@ -210,10 +210,12 @@
   }
   function questionChiffres(q) {
     var n = norm(q);
-    if (!/(telecharg|download)/.test(n)) return null;
-    var sens = /(moins|least|fewest|derniere|dernier|faible)/.test(n) ? "moins" : /(plus|most|premiere|meilleur|populaire|popular|best)/.test(n) ? "plus" : "";
+    var recent = /\b(appli|application|app|apps)/.test(n) && /(recente|recent|nouvelle|derniere|dernier|latest|newest)/.test(n);
+    if (!/(telecharg|download)/.test(n) && !recent) return null;
+    var sens = recent ? "recent" : /(moins|least|fewest|faible)/.test(n) ? "moins" : /(plus|most|premiere|meilleur|populaire|popular|best)/.test(n) ? "plus" : "";
     var total = /(total|en tout|au total|altogether|overall|toutes|all)/.test(n);
     var app = null;
+    if (!STATS && recent) return { sens: "recent" };
     if (STATS) Object.keys(STATS.applications).forEach(function (k) {
       var court = k.replace(/^ayneha-/, "");
       if (new RegExp("\\b" + court + "\\b").test(n)) app = k;
@@ -235,12 +237,16 @@
   function repondreChiffres(c, st, d) {
     var fois = function (x) { return x.toLocaleString(EN ? "en" : "fr-FR") + (EN ? (x > 1 ? " times" : " time") : " fois"); };
     var apps = Object.keys(st.applications).map(function (k) { var a = st.applications[k]; return { k: k, nom: nomApp(k, d), n: a.total || 0, depuis: a.depuis }; });
-    apps.sort(function (a, b) { return c.sens === "moins" ? a.n - b.n : b.n - a.n; });
+    apps.sort(function (a, b) { return c.sens === "recent" ? (b.depuis || "").localeCompare(a.depuis || "") : c.sens === "moins" ? a.n - b.n : b.n - a.n; });
     var h = '<small class="tata-source">' + esc(EN ? "Downloads from this site, figures of " + dateTexte(st.maj) + ":" : "Téléchargements depuis ce site, chiffres du " + dateTexte(st.maj) + " :") + "</small>";
     if (c.app) {
       var a = apps.filter(function (x) { return x.k === c.app; })[0];
       h += "<p>" + esc(EN ? a.nom + " has been downloaded " + fois(a.n) + " since " + dateTexte(a.depuis) + "."
         : a.nom + " a été téléchargée " + fois(a.n) + " depuis le " + dateTexte(a.depuis) + ".") + "</p>";
+    } else if (c.sens === "recent") {
+      h = '<small class="tata-source">' + esc(EN ? "The apps on this site, newest first:" : "Les applications du site, de la plus récente à la plus ancienne :") + "</small>" +
+        "<p>" + esc(EN ? "The newest: " + apps[0].nom + ", on the site since " + dateTexte(apps[0].depuis) + "."
+          : "La plus récente : " + apps[0].nom + ", sur le site depuis le " + dateTexte(apps[0].depuis) + ".") + "</p>";
     } else if (c.sens) {
       var v = apps[0].n, egaux = apps.filter(function (x) { return x.n === v; });
       var noms = egaux.map(function (x) { return x.nom; }).join(EN ? " and " : " et ");
