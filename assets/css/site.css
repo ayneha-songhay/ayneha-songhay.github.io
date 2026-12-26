@@ -1088,3 +1088,9 @@ body.avec-tata .haut-page { bottom: 84px; }
 .tata-liste li small { grid-column: 1 / -1; color: var(--texte-doux); font-size: .76rem; }
 .tata-liste li b { color: var(--sable); font-weight: 600; }
 .tata-liste li.tata-ici span, .tata-liste li.tata-ici b { color: var(--orange-clair); }
+.tata-mots { list-style: none; margin: 4px 0 8px; padding: 0; }
+.tata-mots li { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: center; padding: 5px 0; border-top: 1px solid var(--trait); }
+.tata-mots li .ay { grid-row: span 2; font-size: 1.35rem; color: var(--sable); text-align: right; min-width: 3.2rem; }
+.tata-mots li .ay.tata-ay-grand { font-size: 1.9rem; color: var(--orange-clair); }
+.tata-mots li b { color: var(--sable); font-weight: 600; }
+.tata-mots li small { color: var(--texte-doux); font-size: .8rem; }

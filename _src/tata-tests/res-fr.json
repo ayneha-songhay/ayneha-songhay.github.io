@@ -425,8 +425,8 @@
  },
  {
   "q": "comment dit on pere en songhay",
-  "att": "lexique.html",
-  "got": "lexique.html",
+  "att": "TRADUCTION",
+  "got": "TRADUCTION",
   "ok": true,
   "s": "",
   "x": ""
@@ -1198,5 +1198,117 @@
   "ok": true,
   "s": "",
   "x": "Avec plaisir."
+ },
+ {
+  "q": "enfant en ayneha",
+  "att": "TRADUCTION",
+  "got": "TRADUCTION",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "enfant en songhay",
+  "att": "TRADUCTION",
+  "got": "TRADUCTION",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "bonjour en songhay",
+  "att": "TRADUCTION",
+  "got": "TRADUCTION",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "comment dit on maison",
+  "att": "TRADUCTION",
+  "got": "TRADUCTION",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "eau en songhay",
+  "att": "TRADUCTION",
+  "got": "TRADUCTION",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "baaba",
+  "att": "TRADUCTION",
+  "got": "TRADUCTION",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "traduire pere",
+  "att": "TRADUCTION",
+  "got": "TRADUCTION",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "petition a combien d esignature",
+  "att": "PETITION",
+  "got": "PETITION",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "combien de signatures",
+  "att": "PETITION",
+  "got": "PETITION",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "ou en est la petition",
+  "att": "PETITION",
+  "got": "PETITION",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "nombre de signataires",
+  "att": "PETITION",
+  "got": "PETITION",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "comment signer la petition",
+  "att": "petition.html",
+  "got": "petition.html",
+  "ok": true,
+  "s": "",
+  "x": "⏱ Lecture : 2 minutes Pétition ouverte pendant 30 jours 0 signatures Objectif : 1 500 signatures 0,00 % Je sig"
+ },
+ {
+  "q": "comment ecrire les tons",
+  "att": "faq.html",
+  "got": "faq.html",
+  "ok": true,
+  "s": "Découvrir",
+  "x": "AYNEHA note-t-il les tons ? Pas à ce stade du projet. Les parlers songhay du Mali en font peu usage, mais d'au"
+ },
+ {
+  "q": "comment écrire les chiffres",
+  "att": "alphabet.html",
+  "got": "alphabet.html",
+  "ok": true,
+  "s": "Les 10 chiffres",
+  "x": "AYNEHA a ses propres chiffres. Comme les lettres, un nombre se lit de droite à gauche : le premier chiffre est"
  }
 ]

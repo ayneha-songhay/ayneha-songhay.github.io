@@ -503,6 +503,99 @@
     return v[n];
   }
 
+  /* ---------- Traduire : « enfant en songhay », « enfant en ayneha », « comment dit-on père ? »,
+     « baaba » (mot songhay) - le mot, son écriture AYNEHA et les autres mots du lexique où il apparaît ---------- */
+  var ALPHA = null;
+  function chargerAlphabet() {
+    if (window.Ayneha && window.Ayneha.transcribe) return Promise.resolve();
+    if (ALPHA) return ALPHA;
+    ALPHA = new Promise(function (ok) {
+      var sc = document.createElement("script"); sc.src = BASE + "assets/js/ayneha.js";
+      sc.onload = sc.onerror = function () { ok(); }; document.head.appendChild(sc);
+    });
+    return ALPHA;
+  }
+  function enAyneha(m) {
+    try { return window.Ayneha && Ayneha.transcribe ? Ayneha.transcribe(m).text : ""; } catch (e) { return ""; }
+  }
+  function questionTraduction(q, d) {
+    var n = norm(q).replace(/[?!.,;:«»"]/g, " ").replace(/\s+/g, " ").trim(), mot = null, sens = "fr";
+    var m;
+    if ((m = n.match(/^(?:comment (?:on )?(?:dit|dire|ecrit|ecrire)(?: on)?|comment se dit|comment s ecrit|traduire|traduction de|traduis|traduit|how (?:do you|to) (?:say|write)|translate|what is)\s+(?:le mot |the word |l |le |la |les |un |une |a |an |the )?(.+?)(?:\s+(?:en|in)\s+(?:songhay|ayneha|songhai|sonrai))?$/))) mot = m[1];
+    else if ((m = n.match(/^(?:le mot |the word |l |le |la |les |un |une |a |an |the )?(.+?)\s+(?:en|in|on)\s+(?:songhay|ayneha|songhai|sonrai)(?:\s+(?:c est quoi|svp|stp|please))?$/))) mot = m[1];
+    else if ((m = n.match(/^(?:mot|word)\s+(?:pour|for|de)\s+(.+)$/))) mot = m[1];
+    if (mot) mot = mot.replace(/^(le mot|the word|l|le|la|les|un|une|a|an|the)\s+/, "").trim();
+    /* un mot songhay tapé seul (ex. « baaba ») */
+    if (!mot) {
+      var seul = d.mots.filter(function (x) { return x._m === n; });
+      if (seul.length) { mot = n; sens = "songhay"; }
+    }
+    if (!mot || mot.split(" ").length > 4 || mot.length < 2) return null;
+    var explicite = sens === "songhay" || /\b(en|in) (songhay|ayneha|songhai|sonrai)\b|\b(dit|dire|se dit|traduire|traduction|traduis|traduit|say|translate)\b|^(mot|word) /.test(n);
+    return { mot: mot, sens: sens, explicite: explicite };
+  }
+  function repondreTraduction(t, d) {
+    var cible = norm(t.mot), cibleR = racine(cible);
+    var mots = function (txt) { return norm(txt).split(/[^a-z0-9']+/).filter(Boolean); };
+    var parties = function (s) { return norm(s).split(/\s*[\/,;()]\s*/).map(function (x) { return x.trim(); }).filter(Boolean); };
+    var principaux = [], autres = [];
+    if (t.sens === "songhay") {
+      d.mots.forEach(function (x) { if (x._m === cible) principaux.push(x); });
+      d.mots.forEach(function (x) { if (principaux.indexOf(x) < 0 && mots(x.m).indexOf(cible) > -1) autres.push(x); });
+    } else {
+      /* le sens est exactement ce mot (« enfant », ou « enfant / fils / fille ») */
+      d.mots.forEach(function (x) { if (parties(x.s).some(function (p) { return p === cible || racine(p) === cibleR; })) principaux.push(x); });
+      /* le mot apparaît dans d'autres sens (mot entier : « eau » ne prend pas « peau ») */
+      d.mots.forEach(function (x) {
+        if (principaux.indexOf(x) > -1) return;
+        if (mots(x.s).some(function (w) { return w === cible || racine(w) === cibleR; })) autres.push(x);
+      });
+      /* et les expressions songhay qui contiennent le mot trouvé (ex. « zãka no ») */
+      principaux.forEach(function (p) {
+        d.mots.forEach(function (x) { if (x !== p && principaux.indexOf(x) < 0 && autres.indexOf(x) < 0 && mots(x.m).indexOf(p._m) > -1 && x._m !== p._m) autres.push(x); });
+      });
+    }
+    if (!principaux.length && !autres.length) return null;
+    if (!principaux.length && !t.explicite) return null; /* « comment écrire les tons ? » n'est pas une demande de traduction */
+    var ligne = function (x, grand) {
+      return '<li><span class="ay' + (grand ? " tata-ay-grand" : "") + '">' + esc(enAyneha(x.m)) + "</span><b>" + esc(x.m) + "</b><small>" + esc(x.s) + "</small></li>";
+    };
+    var h = '<small class="tata-source">' + esc(EN ? "From the Songhay glossary:" : "D'après le lexique songhay :") + "</small>";
+    if (principaux.length) h += '<ul class="tata-mots">' + principaux.slice(0, 4).map(function (x) { return ligne(x, true); }).join("") + "</ul>";
+    else h += "<p>" + esc(EN ? "The glossary has no entry for exactly this word, but it appears in:" : "Le lexique n'a pas ce mot tout seul, mais on le trouve dans :") + "</p>";
+    if (autres.length) {
+      if (principaux.length) h += '<small class="tata-source">' + esc(EN ? "Also in other words and expressions:" : "On le retrouve aussi dans d'autres mots et expressions :") + "</small>";
+      h += '<ul class="tata-mots">' + autres.slice(0, 8).map(function (x) { return ligne(x, false); }).join("") + "</ul>";
+      if (autres.length > 8) h += '<small class="tata-aussi">' + esc((EN ? "and " : "et ") + (autres.length - 8) + (EN ? " more in the glossary" : " autres dans le lexique")) + "</small>";
+    }
+    h += '<a class="tata-lien" href="' + esc(BASE + "lexique.html?q=" + encodeURIComponent(t.sens === "songhay" ? t.mot : t.mot)) + '">→ ' + esc(EN ? "See in the glossary" : "Voir dans le lexique") + "</a>";
+    return { html: h, type: "traduction" };
+  }
+
+  /* ---------- Pétition : le nombre de signatures, lu en direct comme sur la page Pétition ---------- */
+  function questionPetition(q) {
+    var n = norm(q);
+    if (!ressemble(n, ["petition", "signat", "signataire"])) return false;
+    return /(combien|cb|nombre|nbre|nb|total|objectif|ou en est|how many|how much|count|signatures?|signataires?|signe|signed)/.test(n) && !/(comment signer|how to sign|ou signer|signer la)/.test(n);
+  }
+  function repondrePetition(d) {
+    var lien = '<a class="tata-lien" href="' + esc(BASE + "petition.html") + '">→ ' + esc(T.lire + " " + (titreDe("petition.html", d) || (EN ? "Petition" : "Pétition"))) + "</a>";
+    return fetch(BASE + "assets/data/tata.json").then(function (r) { return r.json(); }).then(function (cfg) {
+      var p = cfg.petition;
+      if (!p || !p.url) throw new Error("sans adresse");
+      return fetch(p.url, { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (x) {
+        if (!x || !x.ok) throw new Error("illisible");
+        var nb = x.total || 0, fr = function (v) { return v.toLocaleString(EN ? "en" : "fr-FR"); };
+        var pct = p.objectif ? (nb / p.objectif * 100).toLocaleString(EN ? "en" : "fr-FR", { maximumFractionDigits: 1 }) : "";
+        var txt = EN ? "The petition has " + fr(nb) + (nb > 1 ? " signatures" : " signature") + (p.objectif ? ", for a goal of " + fr(p.objectif) + " (" + pct + " %)." : ".")
+          : "La pétition compte " + fr(nb) + (nb > 1 ? " signatures" : " signature") + (p.objectif ? ", pour un objectif de " + fr(p.objectif) + " (" + pct + " %)." : ".");
+        return { html: '<small class="tata-source">' + esc(EN ? "Live figure from the petition:" : "Chiffre en direct de la pétition :") + "</small><p>" + esc(txt) + "</p>" + lien, type: "petition" };
+      });
+    }).catch(function () {
+      return { html: "<p>" + esc(EN ? "I could not read the number of signatures right now (no connection?). It is shown at the top of the Petition page." : "Je n'ai pas pu lire le nombre de signatures pour le moment (pas de connexion ?). Il s'affiche en haut de la page Pétition.") + "</p>" + lien, type: "petition" };
+    });
+  }
+
   /* ---------- Questions sur Tata elle-même et sur le créateur ---------- */
   function intention(q) {
     var n = norm(q).replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim(), mots = n.split(" ");
@@ -601,6 +694,8 @@
       return liste.some(function (x) { return w === x || (x.length >= 3 && w.length >= 3 && w.charAt(0) === x.charAt(0) && distance(w, x) <= (x.length >= 6 ? 2 : 1)); });
     };
     var mots = n.split(/\s+/).filter(Boolean), salut = false, merci = false, k = 0;
+    /* « bonjour en songhay » : c'est une demande de traduction, pas une salutation */
+    if (/\b(en|in) (songhay|ayneha|songhai|sonrai)\b/.test(n)) k = mots.length + 1;
     while (k < mots.length) {
       if (reconnait(mots[k], SALUT)) salut = true;
       else if (reconnait(mots[k], MERCI)) merci = true;
@@ -614,12 +709,22 @@
       return Promise.resolve({ texte: T.revoir, type: "salut" });
     if (/^(ok|okay|d accord|dacord|super|genial|top|cool|parfait|bravo|tres bien|bien|nice|great|perfect|thank you very much)( tata)?$/.test(nn))
       return Promise.resolve({ texte: T.merci, type: "merci" });
+    if (k > mots.length) k = 0;
     if (k === mots.length && (salut || merci)) return Promise.resolve({ texte: merci ? T.merci : T.salut, type: merci ? "merci" : "salut" });
     if (k > 0 && k < mots.length) q = q.split(/\s+/).slice(k).join(" ");
     var qui = intention(q);
     if (qui === "tata") return Promise.resolve({ texte: T.moi, type: "tata" });
     return charger().then(function (d) {
       if (qui === "createur") { var rc = repondreCreateur(d); if (rc) return rc; }
+      if (questionPetition(q)) return repondrePetition(d);
+      var tr = questionTraduction(q, d);
+      /* « les chiffres en AYNEHA », « comment écrire les accents » : une question sur l'écriture elle-même
+         (titres des pages L'alphabet et Commencer ici), pas une traduction */
+      if (tr && tr.sens === "fr" && !/\b(dit|dire|se dit|traduire|traduction|traduis|traduit|say|translate)\b/.test(norm(q))) {
+        var w0 = norm(tr.mot).replace(/^(les|des|the) /, ""), cr = AUTRE[w0] || AUTRE[racine(w0)] || racine(w0);
+        if (d.pages.some(function (e) { return (e.p === "alphabet.html" || e.p === "apprendre.html") && e._s && compte(cr, e._s); })) tr = null;
+      }
+      if (tr) return chargerAlphabet().then(function () { return repondreTraduction(tr, d) || suite(d); });
       var c = questionChiffres(q);
       if (c || /(telecharg|download)/.test(norm(q))) {
         return chargerStats().then(function (st) {

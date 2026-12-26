@@ -1085,6 +1085,14 @@ def ecrire_tata():
         "livres": [{"id": l["id"], "fr": l["titre"], "en": l["titre_en"]} for l in LIVRES.LIVRES],
         "outils": [{"id": o, "page": page.replace("/index.html", ".html")} for o, (_, page) in OUVERTURES.OUTILS.items()],
     }
+    # Pétition : adresse du compteur de signatures et objectif, lus dans petition.html (rien à tenir à la main)
+    chemin = os.path.join(RACINE, "petition.html")
+    if os.path.isfile(chemin):
+        src = open(chemin, encoding="utf-8").read()
+        url = re.search(r"SIGNER_URL\s*=\s*['\"]([^'\"]+)['\"]", src)
+        obj = re.search(r"OBJECTIF\s*=\s*(\d+)", src)
+        if url:
+            donnees["petition"] = {"url": url.group(1), "objectif": int(obj.group(1)) if obj else 0}
     with open(os.path.join(RACINE, "assets", "data", "tata.json"), "w", encoding="utf-8") as fh:
         json.dump(donnees, fh, ensure_ascii=False, separators=(",", ":"))
 

@@ -161,7 +161,7 @@
  },
  {
   "q": "traduire en songhay",
-  "att": "lexique.html|dico.html|RIEN",
+  "att": "TRADUCTION|lexique.html|dico.html|RIEN",
   "got": "lexique.html",
   "ok": true,
   "s": "",
@@ -169,16 +169,16 @@
  },
  {
   "q": "comment on dit eau en songhay",
-  "att": "lexique.html",
-  "got": "lexique.html",
+  "att": "TRADUCTION|lexique.html",
+  "got": "TRADUCTION",
   "ok": true,
   "s": "",
   "x": ""
  },
  {
   "q": "mot pour maison",
-  "att": "lexique.html|RIEN",
-  "got": "lexique.html",
+  "att": "TRADUCTION|lexique.html|RIEN",
+  "got": "TRADUCTION",
   "ok": true,
   "s": "",
   "x": ""
@@ -257,11 +257,11 @@
  },
  {
   "q": "combien de signatures",
-  "att": "petition.html",
-  "got": "petition.html",
+  "att": "PETITION|petition.html",
+  "got": "PETITION",
   "ok": true,
-  "s": "Ils ont signé",
-  "x": "Les premières signatures apparaîtront ici."
+  "s": "",
+  "x": ""
  },
  {
   "q": "les autres ecritures du mali",

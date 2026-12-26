@@ -177,8 +177,8 @@
  },
  {
   "q": "how do you say father in songhay",
-  "att": "lexique.html",
-  "got": "lexique.html",
+  "att": "TRADUCTION",
+  "got": "TRADUCTION",
   "ok": true,
   "s": "",
   "x": ""
@@ -395,6 +395,22 @@
   "q": "most downloaded app",
   "att": "CHIFFRES",
   "got": "CHIFFRES",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "child in songhay",
+  "att": "TRADUCTION",
+  "got": "TRADUCTION",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "how many signatures",
+  "att": "PETITION",
+  "got": "PETITION",
   "ok": true,
   "s": "",
   "x": ""
