@@ -1,0 +1,402 @@
+[
+ {
+  "q": "how many letters",
+  "att": "alphabet.html|index.html",
+  "got": "index.html",
+  "ok": true,
+  "s": "27 letters, read from right to left",
+  "x": "The first letter, A, is on the far right: read the row from right to left. Tap a letter to see its card."
+ },
+ {
+  "q": "how many vowels does ayneha have",
+  "att": "alphabet.html",
+  "got": "alphabet.html",
+  "ok": true,
+  "s": "Vowels",
+  "x": "5 letters"
+ },
+ {
+  "q": "what are the accents",
+  "att": "alphabet.html|apprendre.html",
+  "got": "alphabet.html",
+  "ok": true,
+  "s": "The 4 diacritics",
+  "x": "Diacritics are placed above or below a letter and change its sound. A character never carries more than one di"
+ },
+ {
+  "q": "numbers in ayneha",
+  "att": "alphabet.html|nombres.html",
+  "got": "nombres.html",
+  "ok": true,
+  "s": "",
+  "x": "Version 1.0.1 Type a number in the system of your choice: it appears at once in AYNEHA, N'Ko, Adlam, Dogon NÈN"
+ },
+ {
+  "q": "which direction is it written",
+  "att": "alphabet.html|index.html|faq.html|apropos.html",
+  "got": "index.html",
+  "ok": true,
+  "s": "27 letters, read from right to left",
+  "x": "The first letter, A, is on the far right: read the row from right to left. Tap a letter to see its card."
+ },
+ {
+  "q": "does it have capital letters",
+  "att": "alphabet.html|ecritures-afrique.html|faq.html",
+  "got": "ayneha-school.html",
+  "ok": false,
+  "s": "What it does",
+  "x": "The alphabet letter by letter: the 5 vowels and 22 consonants, each with its pronunciation, spelling, every fo"
+ },
+ {
+  "q": "how do i learn ayneha",
+  "att": "apprendre.html|index.html|faq.html|education.html",
+  "got": "apprendre.html",
+  "ok": true,
+  "s": "",
+  "x": "Start here New to AYNEHA? Follow these five steps in order. Each one takes a few minutes, everything works in "
+ },
+ {
+  "q": "where to start",
+  "att": "apprendre.html|index.html",
+  "got": "apprendre.html",
+  "ok": true,
+  "s": "",
+  "x": "Start here New to AYNEHA? Follow these five steps in order. Each one takes a few minutes, everything works in "
+ },
+ {
+  "q": "what is ayneha",
+  "att": "faq.html|index.html|apropos.html",
+  "got": "faq.html",
+  "ok": true,
+  "s": "Discover",
+  "x": "What is AYNEHA? An original writing system designed for Songhay by Mahamadou Issiaka MAIGA (MAIGUS), created o"
+ },
+ {
+  "q": "who created ayneha",
+  "att": "apropos.html",
+  "got": "apropos.html",
+  "ok": true,
+  "s": "The creator",
+  "x": "AYNEHA was designed and created by Mahamadou Issiaka MAIGA , known as MAIGUS , creator of the AYNEHA script, f"
+ },
+ {
+  "q": "who is maigus",
+  "att": "apropos.html",
+  "got": "apropos.html",
+  "ok": true,
+  "s": "The creator",
+  "x": "AYNEHA was designed and created by Mahamadou Issiaka MAIGA , known as MAIGUS , creator of the AYNEHA script, f"
+ },
+ {
+  "q": "which songhay variety",
+  "att": "apropos.html",
+  "got": "apropos.html",
+  "ok": true,
+  "s": "Which variety of Songhay does AYNEHA use?",
+  "x": "Which variety of Songhay does AYNEHA use? The name of the language : in Songhay, it is pronounced and written "
+ },
+ {
+  "q": "does ayneha write tones",
+  "att": "faq.html",
+  "got": "faq.html",
+  "ok": true,
+  "s": "Discover",
+  "x": "Does AYNEHA mark tones? Not at this stage of the project. The Songhay varieties of Mali make little use of ton"
+ },
+ {
+  "q": "contact email",
+  "att": "apropos.html|presse.html|mentions-legales.html",
+  "got": "apropos.html",
+  "ok": true,
+  "s": "Contact the creator",
+  "x": "Email: contact@ayneha.org"
+ },
+ {
+  "q": "how can i support the project",
+  "att": "apropos.html",
+  "got": "apropos.html",
+  "ok": true,
+  "s": "Support the project",
+  "x": "Support the AYNEHA Project : not available yet."
+ },
+ {
+  "q": "download the font",
+  "att": "ressources.html|faq.html",
+  "got": "ressources.html",
+  "ok": true,
+  "s": "The Ayneha Pro font",
+  "x": "regular bold Download the font 4.0 (.zip, 101 KB) Regular only (.ttf, 35 KB) Bold only (.ttf, 34 KB) Read the "
+ },
+ {
+  "q": "font license",
+  "att": "ressources.html|apropos.html|faq.html|mentions-legales.html",
+  "got": "ressources.html",
+  "ok": true,
+  "s": "The Ayneha Pro font",
+  "x": "It is free: you may use it, embed it in software or a document, and share it, under the SIL Open Font License "
+ },
+ {
+  "q": "keyboard for android",
+  "att": "ayneha-keyboard.html|clavier.html",
+  "got": "ayneha-keyboard.html",
+  "ok": true,
+  "s": "",
+  "x": "Download the app (2.6 MB) Version 2.6.0 - APK file for Android Available on Palm Store AYNEHA Keyboard install"
+ },
+ {
+  "q": "online keyboard",
+  "att": "clavier.html|outils.html",
+  "got": "outils.html",
+  "ok": true,
+  "s": "Keyboard",
+  "x": "The AYNEHA Keyboard app in your browser: same keys, same long presses for the forms of each letter."
+ },
+ {
+  "q": "transcriber",
+  "att": "convertisseur.html|outils.html",
+  "got": "convertisseur.html",
+  "ok": true,
+  "s": "",
+  "x": "Version 4.0.1 Write Songhay in Latin letters, the way you pronounce it: the text is written in AYNEHA as you t"
+ },
+ {
+  "q": "dictionary",
+  "att": "dico.html|lexique.html",
+  "got": "dico.html",
+  "ok": true,
+  "s": "",
+  "x": "Version 1.1.0 The AYNEHA dictionary: type a word in AYNEHA, French or English, and the Dico shows you the word"
+ },
+ {
+  "q": "glossary",
+  "att": "lexique.html",
+  "got": "lexique.html",
+  "ok": true,
+  "s": "",
+  "x": "About 1,500 Songhay words written in AYNEHA and in Latin letters, with their meaning, sorted by theme: family,"
+ },
+ {
+  "q": "how do you say father in songhay",
+  "att": "lexique.html",
+  "got": "lexique.html",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "calculator",
+  "att": "calculatrice.html|ayneha-calc.html",
+  "got": "calculatrice.html",
+  "ok": true,
+  "s": "",
+  "x": "Version 2.0.1 Count in AYNEHA digits. The result is read from right to left."
+ },
+ {
+  "q": "clock",
+  "att": "horloge.html|ayneha-horloge.html",
+  "got": "horloge.html",
+  "ok": true,
+  "s": "",
+  "x": "Version 2.2.3 Your device's time, the day, the moon and the Songhay lunar calendar date, together with the Gre"
+ },
+ {
+  "q": "quiz",
+  "att": "quiz.html|outils.html",
+  "got": "quiz.html",
+  "ok": true,
+  "s": "",
+  "x": "Six games of ten questions, the same as in the AYNEHA School app. Choose a game: your best score is kept on yo"
+ },
+ {
+  "q": "the apps",
+  "att": "applications.html",
+  "got": "applications.html",
+  "ok": true,
+  "s": "",
+  "x": "Free Android apps, with no ads, no account and no data collection. They are downloaded directly from this webs"
+ },
+ {
+  "q": "are the apps free",
+  "att": "applications.html|faq.html|index.html",
+  "got": "applications.html",
+  "ok": true,
+  "s": "",
+  "x": "Free Android apps, with no ads, no account and no data collection. They are downloaded directly from this webs"
+ },
+ {
+  "q": "how to install an apk",
+  "att": "installer-apk.html|applications.html",
+  "got": "installer-apk.html",
+  "ok": true,
+  "s": "",
+  "x": "AYNEHA apps are downloaded from this website as an APK file. The first time, Android asks for permission."
+ },
+ {
+  "q": "is it on iphone",
+  "att": "faq.html|applications.html|outils.html|ayneha-school.html",
+  "got": "applications.html",
+  "ok": true,
+  "s": "",
+  "x": "There is no iPhone (iOS) version yet: on iPhone, use the online tools , which work in the browser."
+ },
+ {
+  "q": "margey",
+  "att": "ayneha-margey.html",
+  "got": "ayneha-margey.html",
+  "ok": true,
+  "s": "",
+  "x": "Messaging without Internet for everyone, in AYNEHA, French or English: phones talk over Bluetooth and relay me"
+ },
+ {
+  "q": "messaging without internet",
+  "att": "ayneha-margey.html",
+  "got": "ayneha-margey.html",
+  "ok": true,
+  "s": "",
+  "x": "Messaging without Internet for everyone, in AYNEHA, French or English: phones talk over Bluetooth and relay me"
+ },
+ {
+  "q": "teach ayneha",
+  "att": "education.html",
+  "got": "education.html",
+  "ok": true,
+  "s": "",
+  "x": "For teachers, literacy facilitators, schools, associations and cultural clubs, in Gao and everywhere else."
+ },
+ {
+  "q": "i am a teacher",
+  "att": "education.html",
+  "got": "education.html",
+  "ok": true,
+  "s": "",
+  "x": "For teachers, literacy facilitators, schools, associations and cultural clubs, in Gao and everywhere else."
+ },
+ {
+  "q": "children's book",
+  "att": "education.html|ressources.html|presse.html",
+  "got": "education.html",
+  "ok": true,
+  "s": "Learn AYNEHA - Children's book",
+  "x": "Volumes 1, 2 and 3 - 172 pages DOI: 10.5281/zenodo.25499632 Download the PDF Preview"
+ },
+ {
+  "q": "press kit",
+  "att": "presse.html",
+  "got": "presse.html",
+  "ok": true,
+  "s": "",
+  "x": "Everything you need to present or cite AYNEHA: a short presentation, the key figures, the published books, a k"
+ },
+ {
+  "q": "i am a journalist",
+  "att": "presse.html",
+  "got": "presse.html",
+  "ok": true,
+  "s": "",
+  "x": "Everything you need to present or cite AYNEHA: a short presentation, the key figures, the published books, a k"
+ },
+ {
+  "q": "the petition",
+  "att": "petition.html",
+  "got": "petition.html",
+  "ok": true,
+  "s": "",
+  "x": "Nos langues nationales sont devenues langues officielles. Les écritures africaines qui les écrivent ont déjà l"
+ },
+ {
+  "q": "dogon nene",
+  "att": "ecritures-afrique.html|petition.html",
+  "got": "ecritures-afrique.html",
+  "ok": true,
+  "s": "A neighbouring script: Dogon NÈNÈ",
+  "x": "Dogon NÈNÈ is a script created by Yahya Sékou Salah GUINDO for the Dogon language and its various varieties: i"
+ },
+ {
+  "q": "west african scripts",
+  "att": "ecritures-afrique.html",
+  "got": "ecritures-afrique.html",
+  "ok": true,
+  "s": "",
+  "x": "Creating a script of one's own for one's language: West Africa has done it several times over the past two cen"
+ },
+ {
+  "q": "privacy",
+  "att": "confidentialite.html|confidentialite-site.html",
+  "got": "confidentialite-site.html",
+  "ok": true,
+  "s": "",
+  "x": "Privacy / Website Privacy: The AYNEHA website This website presents the AYNEHA writing system and its tools."
+ },
+ {
+  "q": "legal notice",
+  "att": "mentions-legales.html",
+  "got": "mentions-legales.html",
+  "ok": true,
+  "s": "",
+  "x": "Last updated: 23 October 2026."
+ },
+ {
+  "q": "give feedback",
+  "att": "avis.html|faq.html|index.html",
+  "got": "index.html",
+  "ok": true,
+  "s": "Your feedback matters",
+  "x": "Give my feedback"
+ },
+ {
+  "q": "source code",
+  "att": "developpeurs.html|apropos.html|dico.html",
+  "got": "developpeurs.html",
+  "ok": true,
+  "s": "The source code",
+  "x": "Free software: code under the GNU LGPL v3, font under the SIL OFL 1.1. Open the GitHub repository"
+ },
+ {
+  "q": "for developers",
+  "att": "developpeurs.html",
+  "got": "developpeurs.html",
+  "ok": true,
+  "s": "",
+  "x": "Add the AYNEHA writing system to your own Android app with the AYNEHA Keyboard SDK, a free library written in "
+ },
+ {
+  "q": "capital of japan",
+  "att": "RIEN",
+  "got": "RIEN",
+  "ok": true,
+  "s": "",
+  "x": "I did not find the answer on the site. You can write to contact@ayneha.org."
+ },
+ {
+  "q": "hello",
+  "att": "SALUT",
+  "got": "SALUT",
+  "ok": true,
+  "s": "",
+  "x": "Hello! Ask me your question about AYNEHA."
+ },
+ {
+  "q": "thanks tata",
+  "att": "MERCI",
+  "got": "MERCI",
+  "ok": true,
+  "s": "",
+  "x": "You are welcome."
+ },
+ {
+  "q": "who are you",
+  "att": "TATA",
+  "got": "TATA",
+  "ok": true,
+  "s": "",
+  "x": "My name is Tata. It is the nickname of the mother of the creator of AYNEHA, Mahamadou Issiaka MAIGA (MAIGUS): "
+ },
+ {
+  "q": "most downloaded app",
+  "att": "CHIFFRES",
+  "got": "CHIFFRES",
+  "ok": true,
+  "s": "",
+  "x": ""
+ }
+]

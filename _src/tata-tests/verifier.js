@@ -1,0 +1,22 @@
+const { chromium } = require('playwright'); const fs=require('fs');
+(async () => {
+  const lang = process.argv[2] || 'fr';
+  const tests = JSON.parse(fs.readFileSync(__dirname + '/' + lang + '.json'));
+  const b = await chromium.launch(); const p = await b.newPage();
+  await p.goto('http://localhost:8765/' + (lang === 'en' ? 'en/' : '') + 'index.html'); await p.waitForTimeout(1500); await p.reload(); await p.waitForTimeout(500);
+  const res = await p.evaluate(async (tests) => {
+    const out = [];
+    for (const [q, att] of tests) {
+      const r = await window.AYNEHA_TATA.analyser(q);
+      let got = r.type === 'rien' || r.type === 'court' ? 'RIEN' : r.type === 'salut' ? 'SALUT' : r.type === 'merci' ? 'MERCI' : r.type === 'tata' ? 'TATA' : r.type === 'chiffres' ? 'CHIFFRES' : (r.e ? r.e.p : (r.mot ? 'lexique.html' : '?'));
+      const ok = att.split('|').includes(got) || (got === 'lexique.html' && att.includes('lexique'));
+      out.push({ q, att, got, ok, s: r.e ? r.e.s : '', x: (r.extrait || r.texte || '').slice(0, 110) });
+    }
+    return out;
+  }, tests);
+  const ko = res.filter(r => !r.ok);
+  ko.forEach(r => console.log('KO', JSON.stringify(r.q), '→', r.got, '[' + r.s + ']', '| attendu', r.att, '|', r.x));
+  console.log(`${lang}: ${res.length - ko.length}/${res.length} bonnes réponses`);
+  fs.writeFileSync(__dirname + '/res-' + lang + '.json', JSON.stringify(res, null, 1));
+  await b.close();
+})();

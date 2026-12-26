@@ -1,0 +1,402 @@
+[
+ {
+  "q": "c'est combien de voyelles en ayneha svp",
+  "att": "alphabet.html",
+  "got": "alphabet.html",
+  "ok": true,
+  "s": "Les voyelles",
+  "x": "5 lettres"
+ },
+ {
+  "q": "comment on note les accents",
+  "att": "alphabet.html|apprendre.html",
+  "got": "alphabet.html",
+  "ok": true,
+  "s": "Les 4 accents",
+  "x": "Les accents se placent au-dessus ou au-dessous d'une lettre et en changent le son. Un caractère ne porte jamai"
+ },
+ {
+  "q": "ayneha s'ecrit dans quel sens",
+  "att": "alphabet.html|index.html|faq.html|apropos.html",
+  "got": "index.html",
+  "ok": true,
+  "s": "27 lettres, lues de droite à gauche",
+  "x": "La première lettre, A, est tout à droite : on lit la rangée de droite à gauche. Touchez une lettre pour voir s"
+ },
+ {
+  "q": "il y a des chiffres ?",
+  "att": "alphabet.html",
+  "got": "alphabet.html",
+  "ok": true,
+  "s": "Les 10 chiffres",
+  "x": "AYNEHA a ses propres chiffres. Comme les lettres, un nombre se lit de droite à gauche : le premier chiffre est"
+ },
+ {
+  "q": "le chiffre zero",
+  "att": "alphabet.html|nombres.html|calculatrice.html",
+  "got": "alphabet.html",
+  "ok": true,
+  "s": "Les 10 chiffres",
+  "x": "AYNEHA a ses propres chiffres. Comme les lettres, un nombre se lit de droite à gauche : le premier chiffre est"
+ },
+ {
+  "q": "je debute, je fais comment",
+  "att": "apprendre.html|index.html|faq.html",
+  "got": "apprendre.html",
+  "ok": true,
+  "s": "",
+  "x": "Vous découvrez AYNEHA ? Suivez ces cinq étapes dans l'ordre. Chacune prend quelques minutes, tout se fait dans"
+ },
+ {
+  "q": "ou est le livre pour apprendre",
+  "att": "education.html|ressources.html|presse.html",
+  "got": "education.html",
+  "ok": true,
+  "s": "Apprendre AYNEHA - Livre des adultes",
+  "x": "Tomes 1 et Tome 2 - 148 pages DOI : 10.5281/zenodo.25498838 Télécharger le PDF Feuilleter"
+ },
+ {
+  "q": "le pdf du livre enfant",
+  "att": "education.html|ressources.html|presse.html",
+  "got": "education.html",
+  "ok": true,
+  "s": "Apprendre AYNEHA - Livre des enfants",
+  "x": "DOI : 10.5281/zenodo.25499632 Télécharger le PDF Feuilleter"
+ },
+ {
+  "q": "comment imprimer l'affiche",
+  "att": "education.html|ressources.html",
+  "got": "ressources.html",
+  "ok": true,
+  "s": "Affiche de l'alphabet (A4, à imprimer)",
+  "x": "Les 27 lettres, les 4 accents, les chiffres et la ponctuation sur une page. Télécharger le PDF Feuilleter"
+ },
+ {
+  "q": "l'appli pour les enfants",
+  "att": "ayneha-school.html|applications.html|education.html|ayneha-words.html",
+  "got": "education.html",
+  "ok": true,
+  "s": "Apprendre AYNEHA - Livre des enfants",
+  "x": "Tomes 1, Tome 2 et Tome 3 - 172 pages DOI : 10.5281/zenodo.25499632 Télécharger le PDF Feuilleter"
+ },
+ {
+  "q": "appli clavier",
+  "att": "ayneha-keyboard.html|clavier.html",
+  "got": "clavier.html",
+  "ok": true,
+  "s": "",
+  "x": "Version 1.2.2 Le même clavier que l'application AYNEHA Keyboard, directement dans votre navigateur."
+ },
+ {
+  "q": "comment changer de clavier sur android",
+  "att": "ayneha-keyboard.html|clavier.html|faq.html",
+  "got": "developpeurs.html",
+  "ok": false,
+  "s": "Trois façons de l'intégrer",
+  "x": "Le clavier dans votre écran : le clavier AYNEHA posé directement dans votre application, sans que l'utilisateu"
+ },
+ {
+  "q": "je n'arrive pas a installer l'application",
+  "att": "installer-apk.html|applications.html|faq.html",
+  "got": "faq.html",
+  "ok": true,
+  "s": "Les applications",
+  "x": "Comment installer une application téléchargée sur ce site ? Les applications se téléchargent sur ce site, sous"
+ },
+ {
+  "q": "sources inconnues android",
+  "att": "installer-apk.html|faq.html|applications.html",
+  "got": "installer-apk.html",
+  "ok": true,
+  "s": "",
+  "x": "La première fois, Android vous demande une autorisation. Sur la page de l'application, touchez « Télécharger l"
+ },
+ {
+  "q": "est ce que margey a besoin de reseau",
+  "att": "ayneha-margey.html",
+  "got": "ayneha-margey.html",
+  "ok": true,
+  "s": "",
+  "x": "Une messagerie sans Internet pour tout le monde, en AYNEHA, en français ou en anglais : les téléphones se parl"
+ },
+ {
+  "q": "margey c'est securise ?",
+  "att": "ayneha-margey.html|confidentialite-ayneha-margey.html",
+  "got": "ayneha-margey.html",
+  "ok": true,
+  "s": "Comment l'utiliser",
+  "x": "Sur certains téléphones, Android demande aussi la localisation pour la recherche Bluetooth : Margey n'enregist"
+ },
+ {
+  "q": "l'appli horloge",
+  "att": "ayneha-horloge.html|horloge.html",
+  "got": "ayneha-horloge.html",
+  "ok": true,
+  "s": "",
+  "x": "Télécharger l'application (3,3 Mo) Version 2.2.3 - fichier APK pour Android Disponible sur Palm Store AYNEHA H"
+ },
+ {
+  "q": "calcul en ayneha",
+  "att": "calculatrice.html|ayneha-calc.html|alphabet.html",
+  "got": "calculatrice.html",
+  "ok": true,
+  "s": "",
+  "x": "Version 2.0.1 Comptez en chiffres AYNEHA. Le résultat se lit de droite à gauche."
+ },
+ {
+  "q": "ecrire un texte en ayneha",
+  "att": "editeur.html|ayneha-editor.html|convertisseur.html|faq.html|index.html",
+  "got": "ayneha-keyboard.html",
+  "ok": false,
+  "s": "",
+  "x": "Le clavier pour écrire en AYNEHA sur votre téléphone et partager vos textes en image. Télécharger l'applicatio"
+ },
+ {
+  "q": "taper en latin et obtenir ayneha",
+  "att": "convertisseur.html|faq.html|outils.html",
+  "got": "faq.html",
+  "ok": true,
+  "s": "Écrire",
+  "x": "Comment écrire en AYNEHA depuis l'alphabet latin ? Avec le transcripteur : vous tapez en lettres latines, comm"
+ },
+ {
+  "q": "traduire en songhay",
+  "att": "lexique.html|dico.html|RIEN",
+  "got": "lexique.html",
+  "ok": true,
+  "s": "",
+  "x": "Environ 1 500 mots songhay écrits en AYNEHA et en lettres latines, avec leur sens, rangés par thème : la famil"
+ },
+ {
+  "q": "comment on dit eau en songhay",
+  "att": "lexique.html",
+  "got": "lexique.html",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "mot pour maison",
+  "att": "lexique.html|RIEN",
+  "got": "lexique.html",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "ou trouver le lexique",
+  "att": "lexique.html",
+  "got": "lexique.html",
+  "ok": true,
+  "s": "",
+  "x": "Environ 1 500 mots songhay écrits en AYNEHA et en lettres latines, avec leur sens, rangés par thème : la famil"
+ },
+ {
+  "q": "le createur est de quel pays",
+  "att": "apropos.html",
+  "got": "apropos.html",
+  "ok": true,
+  "s": "Le créateur",
+  "x": "AYNEHA a été conçu et créé par Mahamadou Issiaka MAIGA , dit MAIGUS , créateur de l'écriture AYNEHA, originair"
+ },
+ {
+  "q": "il est d'ou maigus",
+  "att": "apropos.html",
+  "got": "apropos.html",
+  "ok": true,
+  "s": "Le créateur",
+  "x": "AYNEHA a été conçu et créé par Mahamadou Issiaka MAIGA , dit MAIGUS , créateur de l'écriture AYNEHA, originair"
+ },
+ {
+  "q": "qui a fait ce site",
+  "att": "apropos.html|mentions-legales.html",
+  "got": "apropos.html",
+  "ok": true,
+  "s": "Le créateur",
+  "x": "AYNEHA a été conçu et créé par Mahamadou Issiaka MAIGA , dit MAIGUS , créateur de l'écriture AYNEHA, originair"
+ },
+ {
+  "q": "comment aider ayneha",
+  "att": "apropos.html|faq.html",
+  "got": "apropos.html",
+  "ok": true,
+  "s": "Soutenir le projet",
+  "x": "Votre soutien aide à financer les applications, les noms de domaine et les supports d'apprentissage."
+ },
+ {
+  "q": "participer au projet",
+  "att": "faq.html|apropos.html|avis.html",
+  "got": "faq.html",
+  "ok": true,
+  "s": "Participer",
+  "x": "Comment participer au projet ? Écrivez une carte en songhay et proposez-la pour la galerie , faites connaître "
+ },
+ {
+  "q": "la police est elle gratuite",
+  "att": "ressources.html|faq.html|apropos.html",
+  "got": "ecritures-afrique.html",
+  "ok": false,
+  "s": "Ce qui distingue AYNEHA",
+  "x": "Ouvert à tous : chacun peut l'apprendre, gratuitement, sans condition. Libre : la police est sous licence SIL "
+ },
+ {
+  "q": "telecharger ayneha pro",
+  "att": "ressources.html",
+  "got": "ressources.html",
+  "ok": true,
+  "s": "La police Ayneha Pro",
+  "x": "normal gras Télécharger la police 4.0 (.zip, 101 Ko) Normal seul (.ttf, 35 Ko) Gras seul (.ttf, 34 Ko) Lire la"
+ },
+ {
+  "q": "la petition c pour quoi",
+  "att": "petition.html",
+  "got": "petition.html",
+  "ok": true,
+  "s": "",
+  "x": "Nos langues nationales sont devenues langues officielles. Les écritures africaines qui les écrivent ont déjà l"
+ },
+ {
+  "q": "combien de signatures",
+  "att": "petition.html",
+  "got": "petition.html",
+  "ok": true,
+  "s": "Ils ont signé",
+  "x": "Les premières signatures apparaîtront ici."
+ },
+ {
+  "q": "les autres ecritures du mali",
+  "att": "ecritures-afrique.html|petition.html",
+  "got": "petition.html",
+  "ok": true,
+  "s": "La pétition",
+  "x": "Nous, signataires, demandons : Un recensement officiel des écritures africaines qui servent à écrire les langu"
+ },
+ {
+  "q": "adlam",
+  "att": "petition.html|ecritures-afrique.html",
+  "got": "petition.html",
+  "ok": true,
+  "s": "Adlam - Peul (fulfulde)",
+  "x": "Bloc Unicode Adlam Gboard (Google) Clavier ADLaM de Windows Police Ebrima (Microsoft) Polices Noto (Google) Ta"
+ },
+ {
+  "q": "vai",
+  "att": "ecritures-afrique.html|faq.html",
+  "got": "faq.html",
+  "ok": true,
+  "s": "Découvrir",
+  "x": "Oui, plusieurs : le vaï, le bamoun, le mendé, le N'ko, le bété ou l'adlam, par exemple. AYNEHA s'inscrit dans "
+ },
+ {
+  "q": "vous gardez mes donnees ?",
+  "att": "confidentialite-site.html|confidentialite.html|faq.html|mentions-legales.html|petition.html",
+  "got": "confidentialite-site.html",
+  "ok": true,
+  "s": "Aucune donnée personnelle collectée",
+  "x": "Le site compte seulement le nombre d'ouvertures de chaque outil en ligne : aucun cookie, aucune information su"
+ },
+ {
+  "q": "qui heberge le site",
+  "att": "mentions-legales.html|confidentialite-site.html",
+  "got": "mentions-legales.html",
+  "ok": true,
+  "s": "Hébergement et nom de domaine",
+  "x": "Le site est hébergé par GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr."
+ },
+ {
+  "q": "le site marche sans connexion ?",
+  "att": "outils.html|faq.html|apprendre.html|index.html|ayneha-home.html",
+  "got": "apprendre.html",
+  "ok": true,
+  "s": "Apprendre sans connexion",
+  "x": "L'application AYNEHA School reprend tout ce parcours sur Android, avec en plus le tracé des lettres au doigt e"
+ },
+ {
+  "q": "installer le site sur mon telephone",
+  "att": "ayneha-home.html|index.html|outils.html|faq.html",
+  "got": "ayneha-home.html",
+  "ok": true,
+  "s": "",
+  "x": "Tout le site AYNEHA dans votre téléphone, même hors connexion. Télécharger l'application (10,9 Mo) Version 2.1"
+ },
+ {
+  "q": "je suis chercheur",
+  "att": "presse.html|index.html|ressources.html",
+  "got": "presse.html",
+  "ok": true,
+  "s": "",
+  "x": "Tout ce qu'il faut pour présenter ou citer AYNEHA : une présentation courte, les chiffres clés, les livres pub"
+ },
+ {
+  "q": "citer ayneha dans un article",
+  "att": "presse.html",
+  "got": "presse.html",
+  "ok": true,
+  "s": "",
+  "x": "Tout ce qu'il faut pour présenter ou citer AYNEHA : une présentation courte, les chiffres clés, les livres pub"
+ },
+ {
+  "q": "photo du createur",
+  "att": "presse.html|apropos.html",
+  "got": "apropos.html",
+  "ok": true,
+  "s": "Le créateur",
+  "x": "AYNEHA a été conçu et créé par Mahamadou Issiaka MAIGA , dit MAIGUS , créateur de l'écriture AYNEHA, originair"
+ },
+ {
+  "q": "video tiktok",
+  "att": "apropos.html|presse.html|ressources.html",
+  "got": "ressources.html",
+  "ok": true,
+  "s": "TikTok @ayneha.songhay",
+  "x": "De courtes vidéos : une lettre, une règle, un outil à la fois. Voir les vidéos"
+ },
+ {
+  "q": "les nouveautes du site",
+  "att": "avis.html|index.html",
+  "got": "avis.html",
+  "ok": true,
+  "s": "Déjà fait grâce à vos retours",
+  "x": "Une version anglaise de tout le site Le parcours Commencer ici , pour faire le premier pas Une page de quiz et"
+ },
+ {
+  "q": "ce qui arrive bientot",
+  "att": "avis.html",
+  "got": "avis.html",
+  "ok": true,
+  "s": "Bientôt",
+  "x": "La prononciation de chaque lettre à écouter"
+ },
+ {
+  "q": "la meilleure equipe de foot",
+  "att": "RIEN",
+  "got": "RIEN",
+  "ok": true,
+  "s": "",
+  "x": "Je n'ai pas trouvé la réponse sur le site. Vous pouvez écrire à contact@ayneha.org."
+ },
+ {
+  "q": "comment devenir riche",
+  "att": "RIEN",
+  "got": "RIEN",
+  "ok": true,
+  "s": "",
+  "x": "Je n'ai pas trouvé la réponse sur le site. Vous pouvez écrire à contact@ayneha.org."
+ },
+ {
+  "q": "tu connais le bambara ?",
+  "att": "RIEN|ecritures-afrique.html|faq.html|petition.html",
+  "got": "RIEN",
+  "ok": true,
+  "s": "",
+  "x": "Je n'ai pas trouvé la réponse sur le site. Vous pouvez écrire à contact@ayneha.org."
+ },
+ {
+  "q": "mrc tata a+",
+  "att": "MERCI|SALUT",
+  "got": "MERCI",
+  "ok": true,
+  "s": "",
+  "x": "Avec plaisir."
+ }
+]

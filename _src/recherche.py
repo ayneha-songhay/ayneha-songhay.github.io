@@ -120,6 +120,19 @@ def ecrire_index(racine, pages, lexique):
                     tp = _texte(mt.group(1)).split(" | ")[0].strip() or tp
             for titre, ancre, txt in _sections(src):
                 entrees.append({"p": nom, "t": tp, "s": titre, "a": ancre, "x": txt})
+        if lang == "en":
+            # pages écrites seulement en français (ex. petition.html) : Tata et la recherche anglaises les trouvent aussi
+            deja = {e["p"] for e in entrees}
+            for chemin in sorted(pages):
+                if chemin.startswith("en/") or chemin in deja or _IGNORER.match(chemin) or ("en/" + chemin) in pages:
+                    continue
+                src = open(os.path.join(racine, chemin), encoding="utf-8").read()
+                if "<main" in src or 'name="robots" content="noindex"' in src:
+                    continue
+                mt = re.search(r"<title>(.*?)</title>", src, re.S)
+                tp = _texte(mt.group(1)).split(" | ")[0].strip() if mt else chemin
+                for titre, ancre, txt in _sections(src):
+                    entrees.append({"p": chemin, "t": tp, "s": titre, "a": ancre, "x": txt})
         mots = [{"m": m[0], "s": (m[2] if lang == "en" else m[1]), "c": m[3]} for m in lexique.MOTS]
         dossier = os.path.join(racine, "assets", "data")
         os.makedirs(dossier, exist_ok=True)

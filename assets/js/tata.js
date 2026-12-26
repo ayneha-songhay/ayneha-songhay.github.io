@@ -20,6 +20,8 @@
     rien: "I did not find the answer on the site. You can write to contact@ayneha.org.",
     salut: "Hello! Ask me your question about AYNEHA.",
     merci: "You are welcome.",
+    vabien: "I am fine, thank you! Ask me your question about AYNEHA.",
+    revoir: "Goodbye, and see you soon on AYNEHA!",
     court: "Ask me a question with at least one word, for example: “How are tones written?”",
     lexique: "In the glossary:", charge: "Tata could not read the site index. Please try again.",
     moi: "My name is Tata. It is the nickname of the mother of the creator of AYNEHA, Mahamadou Issiaka MAIGA (MAIGUS): this name pays tribute to her. I answer your questions with what is written on the site."
@@ -33,6 +35,8 @@
     rien: "Je n'ai pas trouvé la réponse sur le site. Vous pouvez écrire à contact@ayneha.org.",
     salut: "Bonjour ! Posez-moi votre question sur AYNEHA.",
     merci: "Avec plaisir.",
+    vabien: "Je vais bien, merci ! Posez-moi votre question sur AYNEHA.",
+    revoir: "Au revoir, et à bientôt sur AYNEHA !",
     court: "Posez-moi une question avec au moins un mot, par exemple : « Comment écrire les tons ? »",
     lexique: "Dans le lexique :", charge: "Tata n'a pas pu lire l'index du site. Réessayez.",
     moi: "Je m'appelle Tata. C'est le surnom de la mère du créateur de AYNEHA, Mahamadou Issiaka MAIGA (MAIGUS) : ce nom lui rend hommage. Je réponds à vos questions avec ce qui est écrit sur le site."
@@ -43,8 +47,8 @@
 
   /* Mots trop courants pour aider à trouver une réponse. */
   var VIDES = (EN
-    ? "a an the of to in on at for from by with and or is are was were be been it its this that these those what which who whom whose how why when where can could do does did i you we they he she my your our their me us them there here as about into than then so if not no yes will would should may might have has had get got any some all much many more most please tell know want need but so also really very just write written use used ayneha"
-    : "a au aux le la les l un une des de du d et ou est sont ce cet cette ces c ca que qu qui quoi quel quelle quels quelles comment pourquoi combien ou quand est il elle on je j tu vous nous ils elles mon ma mes ta tes son sa ses notre nos votre vos leur leurs sur pour par avec dans en pas ne n plus y se s me m te t lui faire fait peut peux puis dois doit faut avoir etre ai as avez a-t-il t-il t-elle svp sil plait mais donc alors aussi encore bien tres vraiment juste stp kel kelle koi ki ke pk pq cmt dire dites savoir veux voudrais aimerais trouver trouve ecrire ecrit utiliser utilise besoin est-ce qu-est-ce n-est-ce quoi ayneha y-a-t-il ya"
+    ? "a an the of to in on at for from by with and or is are was were be been it its this that these those what which who whom whose how why when where can could do does did i you we they he she my your our their me us them there here as about into than then so if not no yes will would should may might have has had get got any some all much many more most please am im i'm let lets go doing does work works working can cannot cant manage able tell know want need but so also really very just write written use used ayneha"
+    : "a au aux le la les l un une des de du d et ou est sont ce cet cette ces c ca que qu qui quoi quel quelle quels quelles comment pourquoi combien ou quand est il elle on je j tu vous nous ils elles mon ma mes ta tes son sa ses notre nos votre vos leur leurs sur pour par avec dans en pas ne n plus y se s me m te t lui faire fait peut peux puis dois doit faut avoir etre ai as avez a-t-il t-il t-elle svp sil plait note noter notent noté marque marquer placer obtenir arrive arriver arrivons reussir reussis peux pouvez pouvoir peut faut fais fait faites suis es til liste listes tout toute toutes tous site signaler envoyer prendre mettre donner voir aller venir marcher marche fonctionne fonctionner possible mais donc alors aussi encore bien tres vraiment juste stp kel kelle koi ki ke pk pq cmt dire dites savoir veux voudrais aimerais trouver trouve ecrire ecrit utiliser utilise besoin est-ce qu-est-ce n-est-ce quoi ayneha y-a-t-il ya"
   ).split(" ");
   var SANS = {}; VIDES.forEach(function (m) { SANS[m] = 1; });
 
@@ -55,32 +59,85 @@
     return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
   }
   /* Quelques mots de la question dits autrement sur le site. */
-  var AUTRE = EN
-    ? { u: "you", ur: "your", r: "are", pls: "please", plz: "please", app: "application", apps: "application",
-        cost: "free", costs: "free", price: "free", pay: "free", paid: "free", charge: "free" }
-    : { kel: "quel", kelle: "quelle", koi: "quoi", ki: "qui", ke: "que", pk: "pourquoi", pq: "pourquoi", cmt: "comment", cmnt: "comment",
-        stp: "svp", appli: "application", applis: "application", app: "application", apps: "application",
-        coute: "gratuit", coutent: "gratuit", cout: "gratuit", prix: "gratuit", payant: "gratuit", payante: "gratuit", payer: "gratuit", gratuite: "gratuit" };
+  /* Mots des visiteurs -> mots du site. « a|b » : l'un ou l'autre suffit. La liste sert de dictionnaire
+     des façons de dire : elle ne nomme aucune page, donc elle suit le site quand il change. */
+  var AUTRE = EN ? {
+    u: "you", ur: "your", r: "are", pls: "please", plz: "please", app: "application", apps: "application",
+    dictionary: "dico|dictionary", glossary: "glossary|lexique", donate: "support", donation: "support", fund: "support", help: "support|help",
+    ads: "advert|ads", advertising: "advert", teacher: "teach", teachers: "teach", school: "school|teach",
+    journalist: "press", journalists: "press", media: "press", researcher: "research|press", research: "research|press", cite: "cite|citation|doi",
+    bug: "feedback", problem: "feedback|problem", suggestion: "feedback", learn: "learn|start", beginner: "start|learn", start: "start|learn",
+    cost: "free", costs: "free", price: "free", pay: "free", paid: "free", charge: "free",
+    capital: "capital|uppercase|lowercase|upper or lower case|upper case", uppercase: "uppercase|capital|upper case|upper or lower", lowercase: "lowercase|lower case",
+    accent: "accent|diacritic", accents: "accent|diacritic", diacritic: "diacritic|accent", diacritics: "diacritic|accent", diacritical: "diacritic|accent", direction: "right|left|direction", way: "right|left|way",
+    number: "digit|number", numbers: "digit|number", zero: "zero|digit", kid: "child", kids: "child", children: "child",
+    network: "internet|connection|network|bluetooth", wifi: "internet|connection", secure: "secur|encrypt|trust|data", safe: "trust|secur|safe",
+    news: "new|news|already done|update", soon: "soon|coming", photo: "photo|image|press kit", picture: "photo|image",
+    privacy: "privacy", data: "data|personal|collect", feedback: "feedback|opinion"
+  } : {
+    cb: "combien", cbn: "combien", kan: "quand", kand: "quand", ya: "y", tjr: "toujours", pr: "pour", ds: "dans", tt: "tout",
+    dictionnaire: "dico|dictionnaire", dictionaire: "dico|dictionnaire",
+    don: "soutenir", dons: "soutenir", donation: "soutenir", financer: "soutenir|financ", aider: "soutenir|aide", aide: "soutenir|aide",
+    pub: "publicite", pubs: "publicite", mail: "contact|e-mail", email: "contact|e-mail", courriel: "contact|e-mail", adresse: "contact|e-mail", joindre: "contact",
+    enseignant: "enseign", enseignante: "enseign", professeur: "enseign", prof: "enseign", maitre: "enseign", instituteur: "enseign", ecole: "enseign|ecole", classe: "enseign|classe",
+    journaliste: "presse", journalistes: "presse", media: "presse", medias: "presse",
+    chercheur: "chercheur|recherche|presse", chercheurs: "chercheur|recherche|presse", linguiste: "linguiste|recherche|presse", etudiant: "etudiant|recherche|presse",
+    citer: "citer|citation|doi", citation: "citer|citation|doi", article: "citer|citation|doi|article", reference: "citer|citation|doi",
+    facebook: "suivre|facebook", whatsapp: "suivre|whatsapp",
+    bug: "avis", bugs: "avis", probleme: "avis|probleme", erreur: "avis|erreur", suggestion: "avis", idee: "avis|idee",
+    integrer: "developpeur|integr", integration: "developpeur|integr", api: "developpeur|api",
+    difference: "distingu", differences: "distingu", differe: "distingu", distinguer: "distingu",
+    reconnu: "reconnaissance", reconnue: "reconnaissance", officiel: "reconnaissance|officiel", officielle: "reconnaissance|officiel",
+    dangereux: "confiance|danger", danger: "confiance|danger", virus: "confiance|virus", securite: "confiance|securi|chiffr", securise: "securi|chiffr|confiance", piratage: "confiance|securi",
+    iphone: "iphone|ios", ios: "iphone|ios", traduire: "lexique|dico|tradui", traduction: "lexique|dico|tradui",
+    debut: "commenc|debut|apprendre", debuter: "commenc|debut|apprendre", debutant: "commenc|debut|apprendre", commencer: "commenc|debut", demarrer: "commenc|debut",
+    sens: "droite|gauche|sens", direction: "droite|gauche|direction",
+    diacritique: "accent|diacritique", diacritiques: "accent|diacritique",
+    majuscule: "majuscul|minuscul", majuscules: "majuscul|minuscul", chiffre: "chiffre|nombre", nombre: "nombre|chiffre", numero: "chiffre|nombre", zero: "zero|chiffre",
+    gamin: "enfant", gamins: "enfant", eleve: "enfant|eleve|apprenant", eleves: "enfant|eleve|apprenant",
+    reseau: "internet|connexion|reseau|bluetooth", wifi: "internet|connexion", data: "internet|connexion|donnee",
+    donnee: "donnee|personnel|collect", donnees: "donnee|personnel|collect",
+    nouveaute: "nouveau|nouveaute|deja fait|mise a jour", nouveautes: "nouveau|nouveaute|deja fait|mise a jour", nouveau: "nouveau|nouveaute",
+    bientot: "bientot|prochain", prochainement: "bientot|prochain", futur: "bientot|prochain",
+    photo: "photo|image|kit", photos: "photo|image|kit", image: "image|photo",
+    rediger: "editeur|ecrire|rediger", document: "document|editeur", texte: "texte|editeur",
+    autorisation: "autorisation|inconnu|permission", inconnues: "autorisation|inconnu|permission", permission: "autorisation|permission",
+    signature: "sign", signatures: "sign", signer: "sign",
+    coute: "gratuit", coutent: "gratuit", cout: "gratuit", prix: "gratuit", payant: "gratuit", payante: "gratuit", payer: "gratuit", gratuite: "gratuit",
+    kel: "quel"
+  };
   /* Racine d'un mot : « téléchargée », « téléchargés », « télécharger » donnent « telecharg ». */
   function racine(m) {
     if (/^\d+$/.test(m)) return m;
-    var fins = EN ? ["ings", "ing", "ies", "ed", "es", "s"] : ["ements", "ement", "ations", "ation", "ees", "ee", "es", "er", "ez", "ent", "e", "s", "x"];
+    var fins = EN ? ["ings", "ing", "ies", "ed", "es", "s"] : ["ements", "ement", "ations", "ation", "ees", "ee", "es", "er", "ez", "ent", "ir", "e", "s", "x"];
     for (var i = 0; i < fins.length; i++) {
       var f = fins[i];
-      if (m.length - f.length >= 4 && m.slice(-f.length) === f) return m.slice(0, -f.length);
+      if (m.length - f.length >= (f === "ir" ? 5 : 4) && m.slice(-f.length) === f) return m.slice(0, -f.length);
     }
     if (m.length === 4 && /s$/.test(m)) return m.slice(0, 3);
     return m;
   }
   var SANS_R = null;
+  var PHRASES = EN
+    ? [[/\b(take|taking|write) notes?\b/g, " notebook "], [/\bwithout (internet|connection)\b|\boff ?line\b/g, " connection|internet|offline "], [/\b(in|on|with) (word|libre ?office|writer)\b/g, " libreoffice "],
+       [/\b(my|your|a|the) (name|first name|nickname)\b/g, " name|nickname "]]
+    : [[/\b(prendre|ecrire) des notes?\b/g, " carnet "], [/\b(sans|pas d) ?(internet|connexion|reseau)\b|\bhors (ligne|connexion)\b/g, " connexion|internet "],
+       [/\bn ?'? ?ko\b/g, " n'ko "], [/\b(dans|sur|avec|sous) (word|libre ?office|writer|open ?office)\b/g, " libreoffice "],
+       [/\b(mon|ton|son|votre|leur|un|le) (nom|prenom|pseudo)\b/g, " nom|prenom|pseudo "],
+       [/\breseaux? sociaux\b|\b(sur|les) reseaux\b/g, " suivre|tiktok|facebook "], [/\b(installer|mettre|ajouter) (le|ce) site\b/g, " ecran|installer|home "],
+       [/\bsources? inconnues?\b/g, " autorisation|inconnu|permission|install "], [/\bquoi de neuf\b/g, " nouveau|nouveaute|deja fait "]];
   function termes(q) {
+    PHRASES.forEach(function (ph) { q = norm(q).replace(ph[0], ph[1]); });
     if (!SANS_R) { SANS_R = {}; VIDES.forEach(function (m) { if (m.length > 4) SANS_R[racine(m)] = 1; }); }
     var vus = {}, out = [];
-    norm(q).split(/[^a-z0-9\u00e0-\u024f-]+/).forEach(function (m) {
+    norm(q).split(/[^a-z0-9\u00e0-\u024f|-]+/).forEach(function (m) {
+      if (m.indexOf("|") > -1) { if (!vus[m]) { vus[m] = 1; out.push(m); } return; }
       m = m.replace(/^-+|-+$/g, "");
       if (m.length < 2 || SANS[m]) return;
       if (AUTRE[m]) m = AUTRE[m];
+      else if (AUTRE[racine(m)]) m = AUTRE[racine(m)];
       if (SANS[m]) return;
+      if (m.indexOf("|") > -1) { if (!vus[m]) { vus[m] = 1; out.push(m); } return; }
       m = racine(m);
       if (SANS_R[m]) return; /* pluriels : « lettres » trouve « lettre » */
       if (!vus[m]) { vus[m] = 1; out.push(m); }
@@ -89,9 +146,11 @@
   }
   /* Nombre de mots du texte qui commencent par le terme. */
   function compte(t, n) {
-    var c = 0, i = n.indexOf(t);
+    if (t.indexOf("|") > -1) return Math.max.apply(null, t.split("|").map(function (x) { return compte(x, n); }));
+    var c = 0, i = n.indexOf(t), court = t.length <= 3;
     while (i > -1 && c < 4) {
-      if (i === 0 || !/[a-z0-9]/.test(n.charAt(i - 1))) c++;
+      var apres = n.charAt(i + t.length), fin = !/[a-z0-9]/.test(apres) || (apres === "s" && !/[a-z0-9]/.test(n.charAt(i + t.length + 1)));
+      if ((i === 0 || !/[a-z0-9]/.test(n.charAt(i - 1))) && (!court || fin)) c++;
       i = n.indexOf(t, i + t.length);
     }
     return c;
@@ -118,54 +177,114 @@
     if (!d._vocab) {
       var v = {};
       d.pages.forEach(function (e) { (e._t + " " + e._s + " " + e._x).split(/[^a-z0-9]+/).forEach(function (w) { if (w.length > 3) v[w] = 1; }); });
+      d.mots.forEach(function (m) { norm(m.s).split(/[^a-z0-9]+/).forEach(function (w) { if (w.length > 3) v[w] = 1; }); });
       d._vocab = Object.keys(v);
     }
-    if (t.length < 4 || /^\d+$/.test(t) || d._vocab.some(function (w) { return w.indexOf(t) === 0; })) return t;
+    if (t.length < 5 || t.indexOf("|") > -1 || /^\d+$/.test(t) || d._vocab.some(function (w) { return w.indexOf(t) === 0; })) return t;
     var max = t.length >= 7 ? 2 : 1, best = null, bd = 9;
     d._vocab.forEach(function (w) {
       if (Math.abs(w.length - t.length) > 3) return;
-      var dd = Math.min(distance(t, w), distance(t, w.slice(0, t.length)));
+      if (w.charAt(0) !== t.charAt(0)) return;
+      var dd = distance(t, w);
       if (dd < bd) { bd = dd; best = w; }
     });
     return best && bd <= max ? racine(best) : t;
   }
+  var PRIVE = /(confidentialite|vie privee|donnees|donnee perso|cookie|privacy|personal data|traceur|collect|gard\w* (mes|vos|les) donn|keep my data)/;
   function repondre(q, d) {
+    var nq = norm(q);
     var ts = termes(q).map(function (t) { return corriger(t, d); });
+    /* « c'est quoi AYNEHA ? » : le seul mot utile est AYNEHA lui-même */
+    if (!ts.length && /ayneha/.test(nq)) ts = ["ayneha"];
     if (!ts.length) return null;
     var N = d.pages.length, idf = {};
     ts.forEach(function (t) {
       var df = 0;
       d.pages.forEach(function (e) { if (compte(t, e._t + " " + e._s + " " + e._x)) df++; });
-      idf[t] = df ? Math.log(1 + N / df) : 0;
+      /* un mot que le site ne dit jamais pèse lourd : la question parle sans doute d'autre chose */
+      idf[t] = df ? Math.log(1 + N / df) : Math.log(1 + N) * 1.5;
     });
     var total = 0; ts.forEach(function (t) { total += idf[t]; });
-    var NOMBRE = /^(combien|how many|how much)/.test(norm(q)) || /\b(combien|how many)\b/.test(norm(q));
+    var NOMBRE = /\b(combien|cb|how many|how much)\b/.test(nq);
+    var egal = function (w, t) { return w === t || (w.indexOf(t) === 0 && w.length - t.length <= 2); };
+    var prive = PRIVE.test(nq) || ts.some(function (t) { return PRIVE.test(t); });
     var trouves = [];
     d.pages.forEach(function (e) {
       var sc = 0, vus = 0, poids = 0;
+      var fichier = norm(e.p.replace(/\.html$/, "")).split("-");
       ts.forEach(function (t) {
         var x = compte(t, e._x), s = compte(t, e._s), ti = compte(t, e._t);
-        if (x || s || ti) { vus++; poids += idf[t]; }
-        sc += (Math.min(x, 2) + 4 * Math.min(s, 1) + 2 * Math.min(ti, 1)) * idf[t];
+        var f = fichier.some(function (w) { return w.indexOf(t) === 0 || (t.length > 4 && t.indexOf(w) === 0 && w.length > 3); });
+        if (x || s || ti || f) { vus++; poids += idf[t]; }
+        sc += (Math.min(x, 2) + 4 * Math.min(s, 1) + 2 * Math.min(ti, 1) + 3 * (f ? 1 : 0)) * idf[t];
       });
       if (!vus) return;
       sc *= Math.pow(total ? poids / total : 0, 2);
       if (NOMBRE && /\d/.test(e.s + " " + e.x.slice(0, 200))) sc *= /\d/.test(e.s) ? 1.8 : 1.3;
-      if (!e.s && ts.some(function (t) { return compte(t, e._t); })) sc *= ts.length === 1 ? 3 : 1.5; /* « c'est quoi X ? » : l'introduction de la page X */
+      if (!e.s && ts.some(function (t) { return compte(t, e._t) || e.p.indexOf(t) === 0; })) sc *= ts.length === 1 ? 3 : 1.5; /* « c'est quoi X ? » : l'introduction de la page X */
+      if (ts.some(function (t) { return fichier.some(function (w, i) { return (i > 0 || fichier.length === 1) && egal(w, t); }); })) sc *= 1.5; /* le nom exact de la page */
+      if (fichier[0] === "ayneha" && /\bayneha\b/.test(nq) && ts.some(function (t) { return fichier.some(function (w, i) { return i > 0 && egal(w, t); }); })) sc *= 1.6; /* « AYNEHA Calc » */
+      if (fichier[0] === "ayneha" && /\b(android|apk|application|appli|app|telephone|portable|smartphone|play store|palm store)\b/.test(nq)) sc *= 1.5;
+      if (fichier.length === 1 && ts.some(function (t) { return fichier[0].indexOf(t) === 0; })) sc *= 1.6; /* « confidentialité » : la page générale */
       if ((e.x.match(/ · /g) || []).length > 6) sc *= 0.5; /* tableau : moins clair qu'une phrase */
-      if (/^(confidentialite|mentions)/.test(e.p) && !ts.some(function (t) { return compte(t, e._t); })) sc *= 0.3;
+      /* pages de confidentialité et mentions légales : seulement quand on parle de données, de vie privée... */
+      if (/^confidentialite/.test(e.p) && !prive) sc *= 0.05;
+      if (/^confidentialite/.test(e.p) && prive) {
+        var app = fichier.slice(1).filter(function (w) { return w !== "ayneha"; });
+        var nommee = app.length && ts.some(function (t) { return app.some(function (w) { return egal(w, t); }); });
+        if (/^confidentialite(-site)?\.html$/.test(e.p)) sc *= 2; else if (!nommee) sc *= 0.4;
+      }
+      if (/^(captures d'ecran|screenshots)$/.test(e._s)) sc *= 0.35;
+      if (e.x.length > 2000) sc *= 0.75; /* très longue liste : la réponse y est noyée */
+      if (e.p === "developpeurs.html" && !/(develop|code|api|integr|programm|npm|javascript|librair|script|site web|website)/.test(nq)) sc *= 0.5;
+      if (!e.s && ts.every(function (t) { return compte(t, e._x); })) sc *= 1.15; /* l'introduction d'une page qui reprend toute la question */ /* légendes d'images : rarement une réponse */
+      if (/^mentions/.test(e.p) && !prive && !/(mention|legal|hebergement|heberge|editeur du site|propriete|droit)/.test(nq)) sc *= 0.3;
+      /* les publications de la page presse répètent les titres des livres : moins utiles qu'une vraie page */
+      if (e.p === "presse.html" && /^(apprendre ayneha|mon imagier|learn ayneha|my ayneha)/.test(e._s)) sc *= 0.4;
       trouves.push({ e: e, sc: sc, vus: vus });
+    });
+    /* Questions déjà posées sur le site (FAQ, « Une question ? ») : si l'une reprend tous les mots
+       de la question, c'est sa réponse qui est donnée. */
+    var faq = null;
+    d.pages.forEach(function (e) {
+      if (/^confidentialite/.test(e.p) && !prive) return;
+      var ph = e.x.split(/(?<=[.!?…])\s+/);
+      if (/\?$/.test(e.s)) ph = [e.s].concat(ph);
+      ph.forEach(function (p, i) {
+        if (!/\?$/.test(p) || p.length > 140 || !ph[i + 1]) return;
+        var n = norm(p), ok = 0, w = 0;
+        ts.forEach(function (t) { if (compte(t, n)) { ok++; w += idf[t]; } });
+        if (ok < ts.length) return;
+        var longueur = n.split(/\s+/).length;
+        var note = w * 10 - longueur * 0.3;
+        if (!faq || note > faq.note) faq = { note: note, e: e, i: i, ph: ph };
+      });
     });
     trouves.sort(function (a, b) { return b.sc - a.sc; });
     /* Les mots de la question doivent être proches les uns des autres dans le passage,
        sinon ce n'est pas une vraie réponse (mots éparpillés dans une longue liste). */
-    var besoin = Math.ceil(ts.length * 0.6);
-    trouves = trouves.slice(0, 25).filter(function (o) { return proches(o.e, ts) >= besoin; });
+    /* (au moins 60 % du poids de la question : un mot très courant peut manquer, pas un mot rare) */
+    trouves = trouves.slice(0, 30).filter(function (o) { o.pr = proches(o.e, ts, idf); return o.pr >= total * 0.6 - 1e-9; });
     var mot = null;
     ts.forEach(function (t) { d.mots.forEach(function (m) { if (!mot && m._m === t) mot = m; }); });
+    /* « comment dit-on père en songhay ? » : on cherche le sens dans le lexique */
+    if (!mot && (/\b(dit|dire|dis|appelle|appelle t on|say|said|called|translate|traduire|traduction)\b/.test(nq) || /\b(mot|word) (pour|for|de)\b/.test(nq))) {
+      ts.forEach(function (t) {
+        if (mot || t === "songhay" || t === "dit") return;
+        d.mots.forEach(function (m) { if (!mot && norm(m.s).split(/[^a-z0-9]+/).indexOf(t) > -1) mot = m; });
+        if (!mot) d.mots.forEach(function (m) { if (!mot && norm(m.s).split(/[^a-z0-9]+/).some(function (w) { return w.indexOf(t) === 0 && w.length - t.length <= 2; })) mot = m; });
+      });
+      if (mot) return { mot: mot, aussi: [] };
+    }
     var best = trouves[0];
+    if (faq && (!best || faq.e === best.e || best.vus < ts.length || ts.length >= 2 || ts[0] === "ayneha")) {
+      var txt = faq.ph[faq.i] + " " + faq.ph[faq.i + 1];
+      if (txt.length < 150 && faq.ph[faq.i + 2] && !/\?$/.test(faq.ph[faq.i + 2])) txt += " " + faq.ph[faq.i + 2];
+      var autres = trouves.filter(function (o) { return o.e.p !== faq.e.p; }).slice(0, 2).map(function (o) { return o.e; });
+      return { e: faq.e, extrait: nettoyer(txt), terme: ts.slice().sort(function (a, b) { return idf[b] - idf[a]; })[0], aussi: autres, mot: mot };
+    }
     /* Il faut que le passage contienne l'essentiel de la question (au moins 2 mots sur 3). */
-    var assez = best && best.vus >= Math.ceil(ts.length * 0.6);
+    var assez = !!best;
     if (!assez && !mot) return { rien: true };
     var r = { mot: mot, aussi: [] };
     if (assez) {
@@ -181,22 +300,29 @@
     }
     return r;
   }
+  function nettoyer(txt) {
+    return txt.replace(/^(En savoir plus|Learn more|Read more|Voir les étapes|See the steps)\s+/i, "").replace(/\s+(En savoir plus|Learn more|Read more)$/i, "").trim();
+  }
 
-  function proches(e, ts) {
-    var fixes = 0, pos = [];
+  /* Poids des mots de la question trouvés ensemble (titre, section ou un même morceau de texte). */
+  function proches(e, ts, idf) {
+    var fixes = 0, pos = [], fichier = norm(e.p.replace(/\.html$/, "")).split("-");
+    var poids = function (k) { return idf ? idf[ts[k]] : 1; };
     ts.forEach(function (t, k) {
-      if (compte(t, e._t) || compte(t, e._s)) { fixes++; return; }
-      var i = e._x.indexOf(t);
-      while (i > -1) {
-        if (i === 0 || !/[a-z0-9]/.test(e._x.charAt(i - 1))) pos.push([i, k]);
-        i = e._x.indexOf(t, i + t.length);
-      }
+      if (compte(t, e._t) || compte(t, e._s) || fichier.some(function (w) { return w.indexOf(t) === 0; })) { fixes += poids(k); return; }
+      t.split("|").forEach(function (a) {
+        var i = e._x.indexOf(a);
+        while (i > -1) {
+          if (i === 0 || !/[a-z0-9]/.test(e._x.charAt(i - 1))) pos.push([i, k]);
+          i = e._x.indexOf(a, i + a.length);
+        }
+      });
     });
     pos.sort(function (a, b) { return a[0] - b[0]; });
     var max = 0;
     for (var a = 0; a < pos.length; a++) {
       var vus = {}, n = 0;
-      for (var b = a; b < pos.length && pos[b][0] - pos[a][0] <= 220; b++) if (!vus[pos[b][1]]) { vus[pos[b][1]] = 1; n++; }
+      for (var b = a; b < pos.length && pos[b][0] - pos[a][0] <= 220; b++) if (!vus[pos[b][1]]) { vus[pos[b][1]] = 1; n += poids(pos[b][1]); }
       if (n > max) max = n;
     }
     return fixes + max;
@@ -463,17 +589,14 @@
       if (m.r) bulle("elle", rendu(m.r));
     });
   }
-  function demander(q) {
-    q = (q || "").trim();
-    if (!q) return;
-    bulle("vous", esc(q));
-    var att = bulle("elle", '<span class="tata-attente" aria-label="…"><i></i><i></i><i></i></span>');
+  /* Comprendre la question et préparer la réponse (sans toucher à la fenêtre). */
+  function analyser(q) {
     var n = norm(q).replace(/[^a-z ]/g, " ").trim();
     /* Salutations et remerciements, même abrégés ou mal tapés (bjr, bjt, slt, mrc...). Une salutation
        suivie d'une question (« bonjour, combien de lettres ? ») : Tata répond à la question. */
     var SALUT = ["bonjour", "bonsoir", "salut", "coucou", "bjr", "bsr", "slt", "cc", "hello", "hi", "hey", "salam", "salamalekoum", "good", "morning", "evening", "afternoon", "yo"];
     var MERCI = ["merci", "mrc", "mci", "thanks", "thank", "thx", "ty"];
-    var RESTE = ["tata", "beaucoup", "bcp", "you", "a", "toi", "vous", "madame", "maman", "much", "lot", "so", "very", "et", "and"];
+    var RESTE = ["ok", "okay", "oki", "dac", "daccord", "tata", "beaucoup", "bcp", "you", "a", "toi", "vous", "madame", "maman", "much", "lot", "so", "very", "et", "and"];
     var reconnait = function (w, liste) {
       return liste.some(function (x) { return w === x || (x.length >= 3 && w.length >= 3 && w.charAt(0) === x.charAt(0) && distance(w, x) <= (x.length >= 6 ? 2 : 1)); });
     };
@@ -484,42 +607,48 @@
       else if (RESTE.indexOf(mots[k]) < 0 && !(mots[k].length === 4 && distance(mots[k], "tata") <= 1 && /^t/.test(mots[k]))) break;
       k++;
     }
-    var simple = null;
-    if (k === mots.length && (salut || merci)) simple = { texte: merci ? T.merci : T.salut };
-    else if (k > 0 && k < mots.length) q = q.split(/\s+/).slice(k).join(" ");
-    var fini = function (r) {
-      att.innerHTML = rendu(r);
-      HIST.push({ q: q, r: r }); garder();
-      fil.scrollTop = fil.scrollHeight;
-    };
-    if (simple) { setTimeout(function () { fini(simple); }, 250); return; }
+    var nn = mots.slice(k).join(" ");
+    if (/^(ca va|cv|comment (ca )?va|comment vas tu|comment allez vous|tu vas bien|vous allez bien|la forme|bien ou bien|how are you|how r u|how are u|are you ok|you ok)( tata)?$/.test(nn))
+      return Promise.resolve({ texte: T.vabien, type: "salut" });
+    if (/^(au revoir|aurevoir|a plus|a\+|a bientot|bye|goodbye|see you|bonne nuit|bonne journee|bonne soiree)( tata)?$/.test(nn))
+      return Promise.resolve({ texte: T.revoir, type: "salut" });
+    if (/^(ok|okay|d accord|dacord|super|genial|top|cool|parfait|bravo|tres bien|bien|nice|great|perfect|thank you very much)( tata)?$/.test(nn))
+      return Promise.resolve({ texte: T.merci, type: "merci" });
+    if (k === mots.length && (salut || merci)) return Promise.resolve({ texte: merci ? T.merci : T.salut, type: merci ? "merci" : "salut" });
+    if (k > 0 && k < mots.length) q = q.split(/\s+/).slice(k).join(" ");
     var qui = intention(q);
-    if (qui === "tata") { setTimeout(function () { fini({ texte: T.moi }); }, 250); return; }
-    if (qui === "createur") {
-      charger().then(function (d) {
-        var r = repondreCreateur(d);
-        if (r) setTimeout(function () { fini(r); }, 300); else suite(d);
-      }).catch(function () { att.innerHTML = esc(T.charge); });
-      return;
-    }
-    var c0 = questionChiffres(q);
-    if (c0 || /(telecharg|download)/.test(norm(q))) {
-      Promise.all([charger(), chargerStats()]).then(function (v) {
-        var c = questionChiffres(q);
-        if (c) { setTimeout(function () { fini({ html: repondreChiffres(c, v[1], v[0]) }); }, 300); return; }
-        suite(v[0]);
-      }).catch(function () { charger().then(suite).catch(function () { att.innerHTML = esc(T.charge); }); });
-      return;
-    }
-    charger().then(suite).catch(function () { att.innerHTML = esc(T.charge); });
+    if (qui === "tata") return Promise.resolve({ texte: T.moi, type: "tata" });
+    return charger().then(function (d) {
+      if (qui === "createur") { var rc = repondreCreateur(d); if (rc) return rc; }
+      var c = questionChiffres(q);
+      if (c || /(telecharg|download)/.test(norm(q))) {
+        return chargerStats().then(function (st) {
+          c = questionChiffres(q);
+          return c ? { html: repondreChiffres(c, st, d), type: "chiffres", genre: c.genre } : suite(d);
+        }, function () { return suite(d); });
+      }
+      return suite(d);
+    });
     function suite(d) {
       var r = repondre(q, d);
-      if (!r) r = { texte: T.court };
-      else if (r.rien) r = { texte: T.rien };
-      else r = { e: r.e ? { p: r.e.p, t: r.e.t, s: r.e.s, a: r.e.a } : null, extrait: r.extrait, terme: r.terme,
+      if (!r) return { texte: T.court, type: "court" };
+      if (r.rien) return { texte: T.rien, type: "rien" };
+      return { e: r.e ? { p: r.e.p, t: r.e.t, s: r.e.s, a: r.e.a } : null, extrait: r.extrait, terme: r.terme,
         aussi: r.aussi.map(function (e) { return { p: e.p, t: e.t, s: e.s, a: e.a }; }), mot: r.mot ? { m: r.mot.m, s: r.mot.s } : null };
-      setTimeout(function () { fini(r); }, 300);
     }
+  }
+  function demander(q) {
+    q = (q || "").trim();
+    if (!q) return;
+    bulle("vous", esc(q));
+    var att = bulle("elle", '<span class="tata-attente" aria-label="…"><i></i><i></i><i></i></span>');
+    analyser(q).then(function (r) {
+      setTimeout(function () {
+        att.innerHTML = rendu(r);
+        HIST.push({ q: q, r: r }); garder();
+        fil.scrollTop = fil.scrollHeight;
+      }, 280);
+    }).catch(function () { att.innerHTML = esc(T.charge); });
   }
 
   function ouvrir() {
@@ -546,5 +675,5 @@
   });
   fen.addEventListener("keydown", function (ev) { if (ev.key === "Escape") fermer(); });
   try { if (sessionStorage.getItem(CLE + "-ouvert") && window.innerWidth > 700) ouvrir(); } catch (e) {}
-  window.AYNEHA_TATA = { ouvrir: ouvrir, demander: function (q) { ouvrir(); demander(q); } };
+  window.AYNEHA_TATA = { ouvrir: ouvrir, demander: function (q) { ouvrir(); demander(q); }, analyser: analyser, _termes: termes };
 })();
