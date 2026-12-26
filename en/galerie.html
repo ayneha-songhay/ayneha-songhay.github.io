@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/ayneha-pro.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=20261225133354">
+<link rel="stylesheet" href="../assets/css/site.css?v=20261226083136">
 
 </head>
 <body>
@@ -35,6 +35,7 @@
   <div class="wrap">
     <a class="marque" href="index.html" aria-label="AYNEHA, home"><span class="ay logo" aria-hidden="true">􏾚</span><span class="marque-texte">AYNEHA</span></a>
     <div class="entete-droite">
+    <button class="rech-bouton" type="button" data-rechercher aria-label="Search the site"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Search</span></button>
     <div class="langues" role="group" aria-label="Language / Langue"><a href="../galerie.html" hreflang="fr" lang="fr">FR</a><span aria-current="true">EN</span></div>
     <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     </div>
@@ -68,7 +69,7 @@
     <div class="carte-filtres" id="carte-filtres" role="group" aria-label="Filter by template" hidden></div>
     <div class="carte-galerie" id="carte-galerie"></div>
     <div class="encadre carte-galerie-vide" id="carte-galerie-vide" hidden>
-      <h3>The gallery is waiting for you</h3>
+      <h3 id="the-gallery-is-waiting-for-you">The gallery is waiting for you</h3>
       <p class="doux">No card has been published yet. Create yours and submit it: it could be the very first one.</p>
       <a class="btn btn-petit" href="carte.html">Create my card</a>
     </div>
@@ -78,7 +79,7 @@
 <section class="section section-claire">
   <div class="wrap duo duo-haut">
     <div>
-      <h2>Gallery rules</h2>
+      <h2 id="gallery-rules">Gallery rules</h2>
       <ul class="liste-regles">
         <li>Every card submitted is reviewed, and corrected if necessary, before being published.</li>
         <li>The nickname appears on the card exactly as the person typed it.</li>
@@ -88,7 +89,7 @@
       </ul>
     </div>
     <div class="encadre">
-      <h3>Removing a card</h3>
+      <h3 id="removing-a-card">Removing a card</h3>
       <p class="doux">You submitted a card and would like it removed? Write to <a href="mailto:contact@ayneha.org?subject=Remove%20my%20card">contact@ayneha.org</a>.</p>
     </div>
   </div>
@@ -161,7 +162,8 @@
   </div>
 </footer>
 <button class="haut-page" type="button" aria-label="Back to top">&#8593;</button>
-<script src="../assets/js/site.js?v=20261225133354"></script>
+<script src="../assets/js/site.js?v=20261226083136"></script>
+<script src="../assets/js/recherche.js?v=20261226083136"></script>
 <script src="../assets/js/ayneha.js"></script>
 <script src="../assets/js/cartes-data.js"></script>
 <script src="../assets/js/carte.js"></script>

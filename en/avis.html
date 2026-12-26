@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/ayneha-pro.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=20261225133354">
+<link rel="stylesheet" href="../assets/css/site.css?v=20261226083136">
 
 </head>
 <body>
@@ -35,6 +35,7 @@
   <div class="wrap">
     <a class="marque" href="index.html" aria-label="AYNEHA, home"><span class="ay logo" aria-hidden="true">􏾚</span><span class="marque-texte">AYNEHA</span></a>
     <div class="entete-droite">
+    <button class="rech-bouton" type="button" data-rechercher aria-label="Search the site"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Search</span></button>
     <div class="langues" role="group" aria-label="Language / Langue"><a href="../avis.html" hreflang="fr" lang="fr">FR</a><span aria-current="true">EN</span></div>
     <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     </div>
@@ -86,7 +87,7 @@
       <p class="doux petit">The form prepares a message that you send yourself. The website records nothing and never publishes feedback without agreement.</p>
     </form>
     <div>
-      <h2>Already done thanks to your feedback</h2>
+      <h2 id="already-done-thanks-to-your-feedback">Already done thanks to your feedback</h2>
       <ul class="liste-faite">
         <li>An English version of the whole website</li>
         <li>The <a href="apprendre.html">Start here</a> path, to take the first step</li>
@@ -102,7 +103,7 @@
         <li>The number of downloads of the <a href="education.html">books, the poster and the tracing workbook</a>, and the number of openings of the <a href="outils.html">online tools</a></li>
         <li>Two new Android apps: <a href="ayneha-editor.html">AYNEHA Editor</a>, to write documents, and <a href="ayneha-words.html">AYNEHA Words</a>, two Songhay word games</li>
       </ul>
-      <h2 style="margin-top:32px">Coming soon</h2>
+      <h2 style="margin-top:32px" id="coming-soon">Coming soon</h2>
       <ul>
         <li>The pronunciation of each letter, to listen to</li>
       </ul>
@@ -177,7 +178,8 @@
   </div>
 </footer>
 <button class="haut-page" type="button" aria-label="Back to top">&#8593;</button>
-<script src="../assets/js/site.js?v=20261225133354"></script>
+<script src="../assets/js/site.js?v=20261226083136"></script>
+<script src="../assets/js/recherche.js?v=20261226083136"></script>
 <script src="../assets/js/message.js"></script>
 </body>
 </html>

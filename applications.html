@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/ayneha-pro.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=20261225133354">
+<link rel="stylesheet" href="assets/css/site.css?v=20261226083136">
 
 </head>
 <body>
@@ -35,6 +35,7 @@
   <div class="wrap">
     <a class="marque" href="index.html" aria-label="AYNEHA, accueil"><span class="ay logo" aria-hidden="true">􏾚</span><span class="marque-texte">AYNEHA</span></a>
     <div class="entete-droite">
+    <button class="rech-bouton" type="button" data-rechercher aria-label="Rechercher dans le site"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Rechercher</span></button>
     <div class="langues" role="group" aria-label="Langue / Language"><span aria-current="true">FR</span><a href="en/applications.html" hreflang="en" lang="en">EN</a></div>
     <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     </div>
@@ -143,12 +144,12 @@
 <section class="section">
   <div class="wrap duo duo-haut">
     <a class="outil" href="installer-apk.html">
-      <h3>Installer un APK</h3>
+      <h3 id="installer-un-apk">Installer un APK</h3>
       <p>Comment installer une application téléchargée directement sur ce site, en quatre étapes.</p>
       <span class="lien">Voir les étapes</span>
     </a>
     <a class="outil" href="developpeurs.html">
-      <h3>Développeurs</h3>
+      <h3 id="developpeurs">Développeurs</h3>
       <p>Le SDK libre pour ajouter le clavier et la translittération AYNEHA à votre propre application Android.</p>
       <span class="lien">Découvrir le SDK</span>
     </a>
@@ -222,6 +223,7 @@
   </div>
 </footer>
 <button class="haut-page" type="button" aria-label="Revenir en haut de la page">&#8593;</button>
-<script src="assets/js/site.js?v=20261225133354"></script>
+<script src="assets/js/site.js?v=20261226083136"></script>
+<script src="assets/js/recherche.js?v=20261226083136"></script>
 </body>
 </html>

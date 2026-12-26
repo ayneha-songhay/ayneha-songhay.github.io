@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/ayneha-pro.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=20261225133354">
+<link rel="stylesheet" href="assets/css/site.css?v=20261226083136">
 
 </head>
 <body>
@@ -35,6 +35,7 @@
   <div class="wrap">
     <a class="marque" href="index.html" aria-label="AYNEHA, accueil"><span class="ay logo" aria-hidden="true">􏾚</span><span class="marque-texte">AYNEHA</span></a>
     <div class="entete-droite">
+    <button class="rech-bouton" type="button" data-rechercher aria-label="Rechercher dans le site"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Rechercher</span></button>
     <div class="langues" role="group" aria-label="Langue / Language"><span aria-current="true">FR</span><a href="en/apprendre.html" hreflang="en" lang="en">EN</a></div>
     <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     </div>
@@ -69,7 +70,7 @@
       <li>
         <span class="parcours-num">1</span>
         <div>
-          <h2>Reconnaître les lettres</h2>
+          <h2 id="reconnaitre-les-lettres">Reconnaître les lettres</h2>
           <p>Cinq voyelles, puis vingt-deux consonnes. Regardez chaque lettre, écoutez son nom dans votre tête, et repérez celles qui se ressemblent.</p>
           <div class="boutons"><a class="btn btn-petit" href="alphabet.html#lettres">Voir les 27 lettres</a><a class="btn btn-ligne btn-petit" href="quiz.html#reconnaitre">S'exercer : Reconnaître</a></div>
         </div>
@@ -77,7 +78,7 @@
       <li>
         <span class="parcours-num">2</span>
         <div>
-          <h2>Comprendre les accents</h2>
+          <h2 id="comprendre-les-accents">Comprendre les accents</h2>
           <p>Un accent change la lettre : voyelle nasalisée ou ouverte, lettre double, consonne muette. Un seul accent par caractère.</p>
           <div class="boutons"><a class="btn btn-petit" href="alphabet.html#accents">Voir les accents</a><a class="btn btn-ligne btn-petit" href="quiz.html#accent">S'exercer : Quel accent ?</a></div>
         </div>
@@ -85,7 +86,7 @@
       <li>
         <span class="parcours-num">3</span>
         <div>
-          <h2>Lire les syllabes</h2>
+          <h2 id="lire-les-syllabes">Lire les syllabes</h2>
           <p>Une consonne suivie d'une voyelle forme une syllabe : la consonne est à droite, la voyelle à sa gauche.</p>
           <div class="boutons"><a class="btn btn-petit" href="quiz.html#syllabe">S'exercer : Lire la syllabe</a><a class="btn btn-ligne btn-petit" href="ayneha-school.html">Le syllabaire complet dans AYNEHA School</a></div>
         </div>
@@ -93,7 +94,7 @@
       <li>
         <span class="parcours-num">4</span>
         <div>
-          <h2>Lire des mots</h2>
+          <h2 id="lire-des-mots">Lire des mots</h2>
           <p>Tapez des mots que vous connaissez dans le transcripteur, en lettres latines, et regardez comment ils s'écrivent en AYNEHA, lettre par lettre.</p>
           <div class="boutons"><a class="btn btn-petit" href="convertisseur.html">Ouvrir le transcripteur</a><a class="btn btn-ligne btn-petit" href="quiz.html#chiffres">S'exercer : Les chiffres</a></div>
         </div>
@@ -101,7 +102,7 @@
       <li>
         <span class="parcours-num">5</span>
         <div>
-          <h2>Écrire une phrase</h2>
+          <h2 id="ecrire-une-phrase">Écrire une phrase</h2>
           <p>Écrivez une salutation ou un vœu, et faites-en une carte à envoyer à vos proches. Sur téléphone, installez le clavier pour écrire partout.</p>
           <div class="boutons"><a class="btn btn-petit" href="carte.html">Créer ma carte</a><a class="btn btn-ligne btn-petit" href="clavier.html">Essayer le clavier</a></div>
         </div>
@@ -113,12 +114,12 @@
 <section class="section section-claire">
   <div class="wrap duo duo-haut">
     <div>
-      <h2>Apprendre sans connexion</h2>
+      <h2 id="apprendre-sans-connexion">Apprendre sans connexion</h2>
       <p class="doux">L'application AYNEHA School reprend tout ce parcours sur Android, avec en plus le tracé des lettres au doigt et la lecture de textes.</p>
       <div class="boutons"><a class="btn" href="ayneha-school.html">Découvrir AYNEHA School</a></div>
     </div>
     <div class="encadre">
-      <h3>Une question ?</h3>
+      <h3 id="une-question">Une question ?</h3>
       <p class="doux">Les réponses aux questions les plus courantes sont réunies sur une page.</p>
       <a class="btn btn-ligne btn-petit" href="faq.html">Questions fréquentes</a>
     </div>
@@ -192,6 +193,7 @@
   </div>
 </footer>
 <button class="haut-page" type="button" aria-label="Revenir en haut de la page">&#8593;</button>
-<script src="assets/js/site.js?v=20261225133354"></script>
+<script src="assets/js/site.js?v=20261226083136"></script>
+<script src="assets/js/recherche.js?v=20261226083136"></script>
 </body>
 </html>

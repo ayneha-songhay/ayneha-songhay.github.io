@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/ayneha-pro.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=20261225133354">
+<link rel="stylesheet" href="../assets/css/site.css?v=20261226083136">
 
 </head>
 <body>
@@ -35,6 +35,7 @@
   <div class="wrap">
     <a class="marque" href="index.html" aria-label="AYNEHA, home"><span class="ay logo" aria-hidden="true">􏾚</span><span class="marque-texte">AYNEHA</span></a>
     <div class="entete-droite">
+    <button class="rech-bouton" type="button" data-rechercher aria-label="Search the site"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Search</span></button>
     <div class="langues" role="group" aria-label="Language / Langue"><a href="../carte.html" hreflang="fr" lang="fr">FR</a><span aria-current="true">EN</span></div>
     <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     </div>
@@ -129,7 +130,7 @@
 <section class="section section-claire" id="proposer">
   <div class="wrap duo duo-haut">
     <div>
-      <h2>Submit my card to AYNEHA</h2>
+      <h2 id="submit-my-card-to-ayneha">Submit my card to AYNEHA</h2>
       <p>Your card can join the gallery. It is your way of keeping the writing of your language alive: every card shared is one more word written in AYNEHA, and one more person discovering it.</p>
       <div class="boutons">
         <a class="btn" id="carte-proposer-mail" href="mailto:contact@ayneha.org">Submit by email</a>
@@ -137,7 +138,7 @@
       <p class="doux petit">The message is already filled in with your text, template and nickname. It is only sent if you send it yourself. You can attach the image, but it is not necessary.</p>
     </div>
     <div class="encadre">
-      <h3>Gallery rules</h3>
+      <h3 id="gallery-rules">Gallery rules</h3>
       <ul class="liste-regles">
         <li>Every card submitted is reviewed, and corrected if necessary, before being published.</li>
         <li>The nickname appears on the card exactly as you typed it.</li>
@@ -152,7 +153,7 @@
 <section class="section" id="galerie">
   <div class="wrap duo">
     <div>
-      <h2>The card gallery</h2>
+      <h2 id="the-card-gallery">The card gallery</h2>
       <p class="doux">Discover the cards already published by the community, and get inspired for yours.</p>
     </div>
     <div class="boutons"><a class="btn btn-ligne" href="galerie.html">See the gallery</a></div>
@@ -227,7 +228,8 @@
   </div>
 </footer>
 <button class="haut-page" type="button" aria-label="Back to top">&#8593;</button>
-<script src="../assets/js/site.js?v=20261225133354"></script>
+<script src="../assets/js/site.js?v=20261226083136"></script>
+<script src="../assets/js/recherche.js?v=20261226083136"></script>
 <script src="../assets/js/ayneha.js"></script>
 <script src="../assets/js/cartes-data.js"></script>
 <script src="../assets/js/carte.js"></script>

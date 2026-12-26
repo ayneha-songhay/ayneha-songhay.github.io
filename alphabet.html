@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/ayneha-pro.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=20261225133354">
+<link rel="stylesheet" href="assets/css/site.css?v=20261226083136">
 
 </head>
 <body>
@@ -35,6 +35,7 @@
   <div class="wrap">
     <a class="marque" href="index.html" aria-label="AYNEHA, accueil"><span class="ay logo" aria-hidden="true">􏾚</span><span class="marque-texte">AYNEHA</span></a>
     <div class="entete-droite">
+    <button class="rech-bouton" type="button" data-rechercher aria-label="Rechercher dans le site"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Rechercher</span></button>
     <div class="langues" role="group" aria-label="Langue / Language"><span aria-current="true">FR</span><a href="en/alphabet.html" hreflang="en" lang="en">EN</a></div>
     <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     </div>
@@ -71,7 +72,7 @@
 
 <section class="section-serree" id="systeme">
   <div class="wrap">
-    <h2>Le système en un coup d'œil</h2>
+    <h2 id="le-systeme-en-un-coup-d-il">Le système en un coup d'œil</h2>
     <p class="doux serre">Les 98 caractères de la police Ayneha Pro se rangent en cinq familles. Seules les 27 lettres de base forment l'alphabet ; les autres sont des formes de ces lettres ou des signes.</p>
     <div class="tableau-defile">
       <table class="tableau-systeme">
@@ -91,20 +92,20 @@
 
 <section class="section-serree" id="lettres">
   <div class="wrap">
-    <h2>Les 27 lettres</h2>
+    <h2 id="les-27-lettres">Les 27 lettres</h2>
     <p class="doux serre">Voici l'ordre alphabétique de AYNEHA, de droite à gauche : les voyelles d'abord, puis les consonnes. Touchez une lettre pour voir sa prononciation, son épellation et toutes ses variantes.</p>
 
-    <div class="groupe-titre"><h3>Les voyelles</h3><span class="doux">5 lettres</span></div>
+    <div class="groupe-titre"><h3 id="les-voyelles">Les voyelles</h3><span class="doux">5 lettres</span></div>
     <div class="grille-lettres" data-groupe="voyelle"></div>
 
-    <div class="groupe-titre"><h3>Les consonnes</h3><span class="doux">22 lettres</span></div>
+    <div class="groupe-titre"><h3 id="les-consonnes">Les consonnes</h3><span class="doux">22 lettres</span></div>
     <div class="grille-lettres" data-groupe="consonne"></div>
 
     <div class="tablette fiche" id="fiche" hidden tabindex="-1" aria-live="polite">
       <div class="fiche-grille">
         <p class="ay fiche-glyphe" data-f="glyphe"></p>
         <div>
-          <h3 data-f="titre"></h3>
+          <h3 data-f="titre" id="section"></h3>
           <dl>
             <dt>Se prononce</dt><dd data-f="son"></dd>
             <dt>S'épelle</dt><dd data-f="epel"></dd>
@@ -126,33 +127,33 @@
 <section class="section" id="accents">
   <div class="wrap">
     <div class="intro">
-      <h2>Les 4 accents</h2>
+      <h2 id="les-4-accents">Les 4 accents</h2>
       <p>Les accents se placent au-dessus ou au-dessous d'une lettre et en changent le son. Un caractère ne porte jamais plus d'un accent à la fois.</p>
     </div>
     <div class="accents">
       <article class="accent">
         <div class="demo"><span class="ay" role="img" aria-label="ã">􏾢</span><span class="ay" role="img" aria-label="ẽ">􏾤</span><span class="ay" role="img" aria-label="ĩ">􏾧</span><span class="ay" role="img" aria-label="õ">􏾩</span><span class="ay" role="img" aria-label="ũ">􏾬</span></div>
-        <h3>L'accent nasalisé</h3>
+        <h3 id="l-accent-nasalise">L'accent nasalisé</h3>
         <p>Deux points couchés au-dessus de la voyelle. Il donne ã, ẽ, ĩ, õ, ũ : la voyelle passe par le nez.</p>
       </article>
       <article class="accent">
         <div class="demo"><span class="ay" role="img" aria-label="ɛ">􏾥</span><span class="ay" role="img" aria-label="ɔ">􏾪</span></div>
-        <h3>L'accent ouvert</h3>
+        <h3 id="l-accent-ouvert">L'accent ouvert</h3>
         <p>Un trait ondulé au-dessus de E et de O seulement. Il donne ɛ (è) et ɔ (o ouvert, comme dans « porte »).</p>
       </article>
       <article class="accent">
         <div class="demo"><span class="ay" role="img" aria-label="aa">􏾡</span><span class="ay" role="img" aria-label="bb">􏾭</span><span class="ay" role="img" aria-label="kk">􏿏</span><span class="ay" role="img" aria-label="ss">􏿁</span></div>
-        <h3>L'accent double</h3>
+        <h3 id="l-accent-double">L'accent double</h3>
         <p>Deux barres sous la lettre. La voyelle est allongée, la consonne est doublée. Toutes les lettres le prennent, sauf H. Une consonne double est toujours suivie d'une voyelle.</p>
       </article>
       <article class="accent">
         <div class="demo"><span class="ay" role="img" aria-label="b">􏾮</span><span class="ay" role="img" aria-label="n">􏾼</span><span class="ay" role="img" aria-label="r">􏿀</span><span class="ay" role="img" aria-label="y">􏿌</span></div>
-        <h3>L'accent muet</h3>
+        <h3 id="l-accent-muet">L'accent muet</h3>
         <p>Un petit L renversé sous la consonne. Il marque une consonne qui n'est pas suivie directement d'une voyelle : en fin de mot, ou devant une autre consonne. Ʃ, TƩ, J, Ɲ et H ne le prennent pas.</p>
       </article>
     </div>
 
-    <h3 style="margin-top:44px">Exemple : le mot « ayneha »</h3>
+    <h3 style="margin-top:44px" id="exemple-le-mot-ayneha">Exemple : le mot « ayneha »</h3>
     <div class="tableau-defile">
       <table>
         <caption class="visually-hidden">Décomposition du mot ayneha, lettre par lettre, de droite à gauche</caption>
@@ -174,7 +175,7 @@
 <section class="section section-claire" id="chiffres">
   <div class="wrap duo duo-haut">
     <div>
-      <h2>Les 10 chiffres</h2>
+      <h2 id="les-10-chiffres">Les 10 chiffres</h2>
       <p>AYNEHA a ses propres chiffres. Comme les lettres, un nombre se lit de droite à gauche : le premier chiffre est à droite. Par exemple, 2026 s'écrit <span class="ay ay-inline" role="img" aria-label="2026">􏽾􏽼􏽾􏾂</span> : le 2 des milliers est tout à droite, le 6 des unités tout à gauche.</p>
       <p>Trois chiffres reprennent l'allure des chiffres latins, redessinés à angles droits : 0 (un rectangle), 3 et 9.</p>
       <p>Pour les nombres décimaux, la virgule AYNEHA se place en bas. Pour un ordinal (premier, deuxième...), on place un petit « i » en haut, juste après le nombre.</p>
@@ -213,7 +214,7 @@
 <section class="section" id="ponctuation">
   <div class="wrap duo duo-haut">
     <div>
-      <h2>La ponctuation</h2>
+      <h2 id="la-ponctuation">La ponctuation</h2>
       <p>La virgule et le point-virgule ont leur propre forme AYNEHA. Le point d'interrogation est inversé (⸮) pour s'accorder avec le sens de droite à gauche de AYNEHA. Les autres signes (point, point d'exclamation, guillemets, signes mathématiques) sont les signes internationaux habituels.</p>
     </div>
     <div class="tablette">
@@ -229,7 +230,7 @@
 <section class="section section-claire" id="regles">
   <div class="wrap">
     <div class="intro">
-      <h2>Les 22 règles d'écriture</h2>
+      <h2 id="les-22-regles-d-ecriture">Les 22 règles d'écriture</h2>
       <p>Ces règles décrivent comment les caractères AYNEHA se comportent entre eux. AYNEHA est jeune : les abréviations et les habitudes d'écriture à la main sont laissées à l'usage.</p>
     </div>
     <ol class="regles serre">
@@ -326,7 +327,8 @@
   </div>
 </footer>
 <button class="haut-page" type="button" aria-label="Revenir en haut de la page">&#8593;</button>
-<script src="assets/js/site.js?v=20261225133354"></script>
+<script src="assets/js/site.js?v=20261226083136"></script>
+<script src="assets/js/recherche.js?v=20261226083136"></script>
 <script src="assets/js/ayneha.js"></script>
 <script src="assets/js/alphabet-data.js"></script>
 <script src="assets/js/alphabet.js"></script>

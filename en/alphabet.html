@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/ayneha-pro.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=20261225133354">
+<link rel="stylesheet" href="../assets/css/site.css?v=20261226083136">
 
 </head>
 <body>
@@ -35,6 +35,7 @@
   <div class="wrap">
     <a class="marque" href="index.html" aria-label="AYNEHA, home"><span class="ay logo" aria-hidden="true">􏾚</span><span class="marque-texte">AYNEHA</span></a>
     <div class="entete-droite">
+    <button class="rech-bouton" type="button" data-rechercher aria-label="Search the site"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Search</span></button>
     <div class="langues" role="group" aria-label="Language / Langue"><a href="../alphabet.html" hreflang="fr" lang="fr">FR</a><span aria-current="true">EN</span></div>
     <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     </div>
@@ -71,7 +72,7 @@
 
 <section class="section-serree" id="systeme">
   <div class="wrap">
-    <h2>The system at a glance</h2>
+    <h2 id="the-system-at-a-glance">The system at a glance</h2>
     <p class="doux serre">The 98 characters of the Ayneha Pro font fall into five families. Only the 27 basic letters make up the alphabet; the others are forms of these letters or signs.</p>
     <div class="tableau-defile">
       <table class="tableau-systeme">
@@ -91,20 +92,20 @@
 
 <section class="section-serree" id="lettres">
   <div class="wrap">
-    <h2>The 27 letters</h2>
+    <h2 id="the-27-letters">The 27 letters</h2>
     <p class="doux serre">This is the alphabetical order of AYNEHA, from right to left: vowels first, then consonants. Tap a letter to see its pronunciation, its spelling name and all its forms.</p>
 
-    <div class="groupe-titre"><h3>Vowels</h3><span class="doux">5 letters</span></div>
+    <div class="groupe-titre"><h3 id="vowels">Vowels</h3><span class="doux">5 letters</span></div>
     <div class="grille-lettres" data-groupe="voyelle"></div>
 
-    <div class="groupe-titre"><h3>Consonants</h3><span class="doux">22 letters</span></div>
+    <div class="groupe-titre"><h3 id="consonants">Consonants</h3><span class="doux">22 letters</span></div>
     <div class="grille-lettres" data-groupe="consonne"></div>
 
     <div class="tablette fiche" id="fiche" hidden tabindex="-1" aria-live="polite">
       <div class="fiche-grille">
         <p class="ay fiche-glyphe" data-f="glyphe"></p>
         <div>
-          <h3 data-f="titre"></h3>
+          <h3 data-f="titre" id="section"></h3>
           <dl>
             <dt>Pronounced</dt><dd data-f="son"></dd>
             <dt>Spelled</dt><dd data-f="epel"></dd>
@@ -126,33 +127,33 @@
 <section class="section" id="accents">
   <div class="wrap">
     <div class="intro">
-      <h2>The 4 diacritics</h2>
+      <h2 id="the-4-diacritics">The 4 diacritics</h2>
       <p>Diacritics are placed above or below a letter and change its sound. A character never carries more than one diacritic at a time.</p>
     </div>
     <div class="accents">
       <article class="accent">
         <div class="demo"><span class="ay" role="img" aria-label="ã">􏾢</span><span class="ay" role="img" aria-label="ẽ">􏾤</span><span class="ay" role="img" aria-label="ĩ">􏾧</span><span class="ay" role="img" aria-label="õ">􏾩</span><span class="ay" role="img" aria-label="ũ">􏾬</span></div>
-        <h3>Nasalisation</h3>
+        <h3 id="nasalisation">Nasalisation</h3>
         <p>Two dots lying above the vowel. It gives ã, ẽ, ĩ, õ, ũ: the vowel goes through the nose.</p>
       </article>
       <article class="accent">
         <div class="demo"><span class="ay" role="img" aria-label="ɛ">􏾥</span><span class="ay" role="img" aria-label="ɔ">􏾪</span></div>
-        <h3>Openness</h3>
+        <h3 id="openness">Openness</h3>
         <p>A wavy line above E and O only. It gives ɛ (as in “bed”) and ɔ (as in “law”).</p>
       </article>
       <article class="accent">
         <div class="demo"><span class="ay" role="img" aria-label="aa">􏾡</span><span class="ay" role="img" aria-label="bb">􏾭</span><span class="ay" role="img" aria-label="kk">􏿏</span><span class="ay" role="img" aria-label="ss">􏿁</span></div>
-        <h3>Double</h3>
+        <h3 id="double">Double</h3>
         <p>Two bars under the letter. The vowel is lengthened, the consonant is doubled. All letters take it except H. A double consonant is always followed by a vowel.</p>
       </article>
       <article class="accent">
         <div class="demo"><span class="ay" role="img" aria-label="b">􏾮</span><span class="ay" role="img" aria-label="n">􏾼</span><span class="ay" role="img" aria-label="r">􏿀</span><span class="ay" role="img" aria-label="y">􏿌</span></div>
-        <h3>Silent</h3>
+        <h3 id="silent">Silent</h3>
         <p>A small upside-down L under the consonant. It marks a consonant that is not directly followed by a vowel: at the end of a word, or before another consonant. Ʃ, TƩ, J, Ɲ and H never take it.</p>
       </article>
     </div>
 
-    <h3 style="margin-top:44px">Example: the word “ayneha”</h3>
+    <h3 style="margin-top:44px" id="example-the-word-ayneha">Example: the word “ayneha”</h3>
     <div class="tableau-defile">
       <table>
         <caption class="visually-hidden">The word ayneha, letter by letter, from right to left</caption>
@@ -174,7 +175,7 @@
 <section class="section section-claire" id="chiffres">
   <div class="wrap duo duo-haut">
     <div>
-      <h2>The 10 digits</h2>
+      <h2 id="the-10-digits">The 10 digits</h2>
       <p>AYNEHA has its own digits. Like letters, a number is read from right to left: the first digit is on the right. For example, 2026 is written <span class="ay ay-inline" role="img" aria-label="2026">􏽾􏽼􏽾􏾂</span>: the 2 of the thousands is on the far right, the 6 of the units on the far left.</p>
       <p>Three digits echo the shape of Latin digits, redrawn with right angles: 0 (a rectangle), 3 and 9.</p>
       <p>For decimal numbers, the AYNEHA comma sits at the bottom. For an ordinal (first, second...), a small “i” is placed at the top, right after the number.</p>
@@ -213,7 +214,7 @@
 <section class="section" id="ponctuation">
   <div class="wrap duo duo-haut">
     <div>
-      <h2>Punctuation</h2>
+      <h2 id="punctuation">Punctuation</h2>
       <p>The comma and the semicolon have their own AYNEHA shape. The question mark is reversed (⸮) to match the right-to-left direction of AYNEHA. Other signs (full stop, exclamation mark, quotation marks, mathematical signs) are the usual international ones.</p>
     </div>
     <div class="tablette">
@@ -229,7 +230,7 @@
 <section class="section section-claire" id="regles">
   <div class="wrap">
     <div class="intro">
-      <h2>The 22 writing rules</h2>
+      <h2 id="the-22-writing-rules">The 22 writing rules</h2>
       <p>These rules describe how AYNEHA characters behave together. AYNEHA is young: abbreviations and handwriting habits are left to usage.</p>
     </div>
     <ol class="regles serre">
@@ -326,7 +327,8 @@
   </div>
 </footer>
 <button class="haut-page" type="button" aria-label="Back to top">&#8593;</button>
-<script src="../assets/js/site.js?v=20261225133354"></script>
+<script src="../assets/js/site.js?v=20261226083136"></script>
+<script src="../assets/js/recherche.js?v=20261226083136"></script>
 <script src="../assets/js/ayneha.js"></script>
 <script src="../assets/js/alphabet-data.js"></script>
 <script src="../assets/js/alphabet.js"></script>

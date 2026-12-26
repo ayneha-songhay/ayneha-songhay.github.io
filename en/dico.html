@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 <link rel="preload" href="../assets/fonts/ayneha-pro.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=20261225133354">
+<link rel="stylesheet" href="../assets/css/site.css?v=20261226083136">
 
 </head>
 <body>
@@ -35,6 +35,7 @@
   <div class="wrap">
     <a class="marque" href="index.html" aria-label="AYNEHA, home"><span class="ay logo" aria-hidden="true">􏾚</span><span class="marque-texte">AYNEHA</span></a>
     <div class="entete-droite">
+    <button class="rech-bouton" type="button" data-rechercher aria-label="Search the site"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Search</span></button>
     <div class="langues" role="group" aria-label="Language / Langue"><a href="../dico.html" hreflang="fr" lang="fr">FR</a><span aria-current="true">EN</span></div>
     <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     </div>
@@ -71,7 +72,7 @@
 <section class="section-serree">
   <div class="wrap cote">
     <div class="texte-long">
-      <h2>What it does</h2>
+      <h2 id="what-it-does">What it does</h2>
       <ul>
         <li>One search box: AYNEHA - French - AYNEHA and AYNEHA - English - AYNEHA. The Dico recognises the script you type by itself.</li>
         <li>Typing help: words are suggested from the first letters, closest first.</li>
@@ -81,19 +82,19 @@
         <li>Copy the AYNEHA word, or share it with its link.</li>
         <li>Interface in French or English.</li>
       </ul>
-      <h2>How to use it</h2>
+      <h2 id="how-to-use-it">How to use it</h2>
       <ol class="regles">
         <li>Tap "Open the Dico".</li>
         <li>Type the beginning of a word. To write in AYNEHA, tap "AYNEHA keyboard".</li>
         <li>Tap a suggested word: its card opens.</li>
       </ol>
-      <h2>Install it on your phone</h2>
+      <h2 id="install-it-on-your-phone">Install it on your phone</h2>
       <ol class="regles">
         <li>Open the Dico in Chrome.</li>
         <li>Tap the three dots at the top right, then "Add to Home screen", then "Install".</li>
         <li>The AYNEHA Dico icon appears on your home screen: the Dico opens like an app, even offline.</li>
       </ol>
-      <h2>In figures</h2>
+      <h2 id="in-figures">In figures</h2>
       <ul>
         <li>1 548 words in AYNEHA.</li>
         <li>2 translation languages: French and English.</li>
@@ -103,14 +104,14 @@
     </div>
     <aside>
       <div class="encadre">
-        <h3>Compatibility</h3>
+        <h3 id="compatibility">Compatibility</h3>
         <p class="doux">Recent Chrome, Edge, Firefox and Safari, on phone, tablet and computer. Works offline after the first visit.</p>
-        <h3>Privacy</h3>
+        <h3 id="privacy">Privacy</h3>
         <p class="doux">No account, no tracker, no advertising. What you type stays on your device.</p>
         <p class="petit"><a href="confidentialite-dico.html">Full privacy policy</a></p>
-        <h3>Free software</h3>
+        <h3 id="free-software">Free software</h3>
         <p class="doux">Version 1.1.0. Code under the GNU GPL v3.0, AYNEHA font under the SIL OFL 1.1.</p>
-        <h3>A technical question?</h3>
+        <h3 id="a-technical-question">A technical question?</h3>
         <p class="doux">Write to us: <a href="mailto:contact@ayneha.org?subject=AYNEHA%20Dico">contact@ayneha.org</a></p>
       </div>
     </aside>
@@ -185,6 +186,7 @@
   </div>
 </footer>
 <button class="haut-page" type="button" aria-label="Back to top">&#8593;</button>
-<script src="../assets/js/site.js?v=20261225133354"></script>
+<script src="../assets/js/site.js?v=20261226083136"></script>
+<script src="../assets/js/recherche.js?v=20261226083136"></script>
 </body>
 </html>

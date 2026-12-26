@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/ayneha-pro.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=20261225133354">
+<link rel="stylesheet" href="assets/css/site.css?v=20261226083136">
 
 </head>
 <body>
@@ -35,6 +35,7 @@
   <div class="wrap">
     <a class="marque" href="index.html" aria-label="AYNEHA, accueil"><span class="ay logo" aria-hidden="true">􏾚</span><span class="marque-texte">AYNEHA</span></a>
     <div class="entete-droite">
+    <button class="rech-bouton" type="button" data-rechercher aria-label="Rechercher dans le site"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Rechercher</span></button>
     <div class="langues" role="group" aria-label="Langue / Language"><span aria-current="true">FR</span><a href="en/carte.html" hreflang="en" lang="en">EN</a></div>
     <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     </div>
@@ -129,7 +130,7 @@
 <section class="section section-claire" id="proposer">
   <div class="wrap duo duo-haut">
     <div>
-      <h2>Proposer ma carte à AYNEHA</h2>
+      <h2 id="proposer-ma-carte-a-ayneha">Proposer ma carte à AYNEHA</h2>
       <p>Votre carte peut rejoindre la galerie ci-dessous. C'est votre façon de faire vivre l'écriture de votre langue : chaque carte partagée, c'est un mot de plus écrit en AYNEHA, et une personne de plus qui le découvre.</p>
       <div class="boutons">
         <a class="btn" id="carte-proposer-mail" href="mailto:contact@ayneha.org">Proposer par e-mail</a>
@@ -137,7 +138,7 @@
       <p class="doux petit">Le message est déjà rempli avec votre texte, votre modèle et votre pseudo. Il ne part que si vous l'envoyez vous-même. Vous pouvez y joindre l'image, mais ce n'est pas nécessaire.</p>
     </div>
     <div class="encadre">
-      <h3>Les règles de la galerie</h3>
+      <h3 id="les-regles-de-la-galerie">Les règles de la galerie</h3>
       <ul class="liste-regles">
         <li>Chaque carte proposée est relue, et corrigée si nécessaire, avant d'être publiée.</li>
         <li>Le pseudo s'affiche sur la carte tel que vous l'avez écrit.</li>
@@ -152,7 +153,7 @@
 <section class="section" id="galerie">
   <div class="wrap duo">
     <div>
-      <h2>La galerie des cartes</h2>
+      <h2 id="la-galerie-des-cartes">La galerie des cartes</h2>
       <p class="doux">Découvrez les cartes déjà publiées par la communauté, et inspirez-vous-en pour la vôtre.</p>
     </div>
     <div class="boutons"><a class="btn btn-ligne" href="galerie.html">Voir la galerie</a></div>
@@ -227,7 +228,8 @@
   </div>
 </footer>
 <button class="haut-page" type="button" aria-label="Revenir en haut de la page">&#8593;</button>
-<script src="assets/js/site.js?v=20261225133354"></script>
+<script src="assets/js/site.js?v=20261226083136"></script>
+<script src="assets/js/recherche.js?v=20261226083136"></script>
 <script src="assets/js/ayneha.js"></script>
 <script src="assets/js/cartes-data.js"></script>
 <script src="assets/js/carte.js"></script>

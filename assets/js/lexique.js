@@ -48,6 +48,11 @@
     compte.textContent = n + " " + (n > 1 ? T("mots", "words") : T("mot", "word"));
   }
   recherche.addEventListener("input", appliquer);
+  /* Arrivée depuis la recherche du site (lexique.html?q=mot) : le mot est déjà filtré. */
+  try {
+    var qDepart = new URLSearchParams(location.search).get("q");
+    if (qDepart) { recherche.value = qDepart; setTimeout(function () { appliquer(); recherche.scrollIntoView({ block: "start" }); }, 0); }
+  } catch (e) { /* navigateur ancien */ }
   document.querySelectorAll("#lex-filtres button").forEach(function (b) {
     b.addEventListener("click", function () {
       filtre = b.getAttribute("data-v");

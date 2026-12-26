@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/ayneha-pro.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=20261225133354">
+<link rel="stylesheet" href="assets/css/site.css?v=20261226083136">
 
 </head>
 <body>
@@ -35,6 +35,7 @@
   <div class="wrap">
     <a class="marque" href="index.html" aria-label="AYNEHA, accueil"><span class="ay logo" aria-hidden="true">􏾚</span><span class="marque-texte">AYNEHA</span></a>
     <div class="entete-droite">
+    <button class="rech-bouton" type="button" data-rechercher aria-label="Rechercher dans le site"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Rechercher</span></button>
     <div class="langues" role="group" aria-label="Langue / Language"><span aria-current="true">FR</span><a href="en/editeur.html" hreflang="en" lang="en">EN</a></div>
     <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     </div>
@@ -72,7 +73,7 @@
   <div class="wrap cote">
     <div class="texte-long">
       <p>Les logiciels de bureau comme Word ou LibreOffice remettent les lettres AYNEHA dans le désordre dès qu'une ligne se coupe. AYNEHA Web Editor règle ce problème : chaque ligne en AYNEHA s'écrit vraiment de droite à gauche, à l'écran, dans le PDF et dans l'image.</p>
-      <h2>Ce qu'il fait</h2>
+      <h2 id="ce-qu-il-fait">Ce qu'il fait</h2>
       <ul>
         <li>Clavier AYNEHA à l'écran, avec la même disposition que l'application AYNEHA Keyboard : voyelles, consonnes, chiffres, et les variantes de chaque lettre (double, nasalisée, ouverte, muette) en un toucher.</li>
         <li>Transcripteur intégré : tapez en latin, le texte s'écrit en AYNEHA et s'insère dans le document ; le bouton « Pourquoi ? » explique chaque lettre.</li>
@@ -88,14 +89,14 @@
         <li>Sauvegarde automatique toutes les 60 secondes, sur votre appareil seulement.</li>
         <li>Mode lecture plein écran, zoom de l'affichage, et un guide « Infos+ » qui explique chaque bouton.</li>
       </ul>
-      <h2>Comment l'utiliser</h2>
+      <h2 id="comment-l-utiliser">Comment l'utiliser</h2>
       <ol class="regles">
         <li>Touchez « Ouvrir l'éditeur ».</li>
         <li>Écrivez avec le clavier AYNEHA (bouton clavier de la barre d'outils) ou collez un texte du transcripteur.</li>
         <li>Dans le menu « Fichier », écrivez votre nom pour le bas de page.</li>
         <li>Exportez en PDF ou en image, ou enregistrez un fichier .ayneha pour le reprendre plus tard.</li>
       </ol>
-      <h2>L'installer sur votre téléphone</h2>
+      <h2 id="l-installer-sur-votre-telephone">L'installer sur votre téléphone</h2>
       <ol class="regles">
         <li>Ouvrez l'éditeur dans Chrome.</li>
         <li>Touchez les trois points en haut à droite, puis « Ajouter à l'écran d'accueil », puis « Installer ».</li>
@@ -104,18 +105,18 @@
     </div>
     <aside>
       <div class="encadre">
-        <h3>Compatibilité</h3>
+        <h3 id="compatibilite">Compatibilité</h3>
         <p class="doux">Chrome, Edge, Firefox et Safari récents, sur téléphone, tablette et ordinateur. Fonctionne hors ligne après la première ouverture.</p>
-        <h3>Confidentialité</h3>
+        <h3 id="confidentialite">Confidentialité</h3>
         <p class="doux">Aucun compte, aucun traceur, aucune publicité. Vos documents restent sur votre appareil.</p>
         <p class="petit"><a href="confidentialite-editeur.html">Politique de confidentialité complète</a></p>
-        <h3>Logiciel libre</h3>
+        <h3 id="logiciel-libre">Logiciel libre</h3>
         <p class="doux">Version 1.2.1. Code sous licence GNU GPL v3.0, police AYNEHA sous SIL OFL 1.1.</p>
-        <h3>Une question technique ?</h3>
+        <h3 id="une-question-technique">Une question technique ?</h3>
         <p class="doux">Écrivez-nous : <a href="mailto:contact@ayneha.org?subject=AYNEHA%20Web%20Editor">contact@ayneha.org</a></p>
       </div>
       <div class="encadre">
-        <h3>Sur votre téléphone</h3>
+        <h3 id="sur-votre-telephone">Sur votre téléphone</h3>
         <p class="doux">L'application Android AYNEHA Editor fonctionne sans connexion.</p>
         <a class="btn btn-petit" href="ayneha-editor.html">Voir AYNEHA Editor</a>
       </div>
@@ -125,7 +126,7 @@
 
 <section class="section-serree captures-section">
   <div class="wrap">
-    <h2>Captures d'écran</h2>
+    <h2 id="captures-d-ecran">Captures d'écran</h2>
     <p class="doux">Touchez une capture pour l'agrandir.</p>
     <div class="captures">
       <figure class="capture"><a href="assets/img/outils/editeur-1.webp" data-capture><img src="assets/img/outils/editeur-1.webp" width="540" height="1180" loading="lazy" alt="Texte en AYNEHA et clavier AYNEHA à l'écran"></a><figcaption>Texte en AYNEHA et clavier AYNEHA à l'écran</figcaption></figure>
@@ -210,6 +211,7 @@
   </div>
 </footer>
 <button class="haut-page" type="button" aria-label="Revenir en haut de la page">&#8593;</button>
-<script src="assets/js/site.js?v=20261225133354"></script>
+<script src="assets/js/site.js?v=20261226083136"></script>
+<script src="assets/js/recherche.js?v=20261226083136"></script>
 </body>
 </html>

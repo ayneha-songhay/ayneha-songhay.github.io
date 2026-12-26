@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/ayneha-pro.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=20261225133354">
+<link rel="stylesheet" href="assets/css/site.css?v=20261226083136">
 
 </head>
 <body>
@@ -35,6 +35,7 @@
   <div class="wrap">
     <a class="marque" href="index.html" aria-label="AYNEHA, accueil"><span class="ay logo" aria-hidden="true">􏾚</span><span class="marque-texte">AYNEHA</span></a>
     <div class="entete-droite">
+    <button class="rech-bouton" type="button" data-rechercher aria-label="Rechercher dans le site"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Rechercher</span></button>
     <div class="langues" role="group" aria-label="Langue / Language"><span aria-current="true">FR</span><a href="en/ayneha-editor.html" hreflang="en" lang="en">EN</a></div>
     <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     </div>
@@ -75,30 +76,30 @@
       <p>AYNEHA Editor est un éditeur de documents en AYNEHA : on écrit de droite à gauche sur des pages A4, on met en forme, puis on exporte en PDF ou en image, lisibles partout. Tout se fait sur le téléphone, sans connexion.</p>
       
       
-      <h2>Ce qu'elle fait</h2>
+      <h2 id="ce-qu-elle-fait">Ce qu'elle fait</h2>
       <ul><li>Clavier AYNEHA intégré, avec la même disposition que AYNEHA Keyboard et les variantes de chaque lettre</li><li>Transcripteur intégré : on tape en lettres latines, le texte s&#x27;écrit en AYNEHA, avec l&#x27;explication de chaque lettre</li><li>Écriture de droite à gauche correcte, même quand la ligne se coupe ; texte latin possible dans le même document</li><li>Pages A4 avec bas de page : votre nom, le numéro de page en chiffres AYNEHA et l&#x27;adresse du site</li><li>Mise en forme : styles de paragraphe, taille, couleurs, listes numérotées en chiffres AYNEHA, images avec description, frise, numéros de verset</li><li>Dictionnaires à deux colonnes AYNEHA - français, AYNEHA - anglais et AYNEHA - N&#x27;ko, avec tri AYNEHA ou latin</li><li>Exports : PDF (police incluse), image PNG, page web, texte brut et Word (expérimental) ; copie pour WhatsApp</li><li>Statistiques : mots, glyphes et lettres les plus fréquentes</li><li>Sauvegarde automatique toutes les 60 secondes, sur votre téléphone</li><li>Interface en français et en anglais, avec « Infos+ », le mode d&#x27;emploi de chaque bouton</li></ul>
-      <h2>Comment l'utiliser</h2><ol class="regles"><li>Ouvrez l&#x27;application : un document d&#x27;exemple s&#x27;affiche. Modifiez-le, ou touchez + pour en créer un autre.</li><li>Touchez le bouton clavier pour écrire en AYNEHA, ou le bouton « Abc » pour transcrire depuis le latin.</li><li>Mettez en forme avec la barre d&#x27;outils ; le bouton ? explique chaque bouton.</li><li>Dans le menu Fichier, ajoutez votre nom en bas de page si vous le souhaitez.</li><li>Exportez en PDF ou en image depuis le menu Fichier, ou enregistrez le document pour le rouvrir plus tard.</li></ol>
+      <h2 id="comment-l-utiliser">Comment l'utiliser</h2><ol class="regles"><li>Ouvrez l&#x27;application : un document d&#x27;exemple s&#x27;affiche. Modifiez-le, ou touchez + pour en créer un autre.</li><li>Touchez le bouton clavier pour écrire en AYNEHA, ou le bouton « Abc » pour transcrire depuis le latin.</li><li>Mettez en forme avec la barre d&#x27;outils ; le bouton ? explique chaque bouton.</li><li>Dans le menu Fichier, ajoutez votre nom en bas de page si vous le souhaitez.</li><li>Exportez en PDF ou en image depuis le menu Fichier, ou enregistrez le document pour le rouvrir plus tard.</li></ol>
     </div>
     <aside>
       <div class="encadre">
-        <h3>Compatibilité</h3>
+        <h3 id="compatibilite">Compatibilité</h3>
         <p class="doux">Android 7 ou plus récent. Fonctionne sans connexion et ne demande aucune autorisation.</p>
-        <h3>Réglages</h3><p class="doux">Langue français ou anglais ; nom ou pseudo affiché en bas de page (50 caractères au plus).</p>
-        <h3>Confidentialité</h3>
+        <h3 id="reglages">Réglages</h3><p class="doux">Langue français ou anglais ; nom ou pseudo affiché en bas de page (50 caractères au plus).</p>
+        <h3 id="confidentialite">Confidentialité</h3>
         <p class="doux">Aucun compte, aucun serveur, aucune publicité, aucun outil d&#x27;analyse. Rien de ce que vous tapez n&#x27;est enregistré ni envoyé.</p>
         <p><a href="https://github.com/maigus223/ayneha-editor" rel="noopener" target="_blank">Code source (logiciel libre, GPL v3)</a></p>
         <p class="petit"><a href="confidentialite-ayneha-editor.html">Politique de confidentialité complète</a></p>
         <p class="petit"><a href="installer-apk.html">Installer un fichier APK</a></p>
-        <h3>Une question technique ?</h3>
+        <h3 id="une-question-technique">Une question technique ?</h3>
         <p class="doux">Écrivez au développeur : <a href="mailto:contact@ayneha.org?subject=AYNEHA%20Editor">contact@ayneha.org</a></p>
       </div>
-      <div class="encadre"><h3>Sans rien installer</h3><p class="doux">Une version de cet outil fonctionne directement sur le site.</p><a class="btn btn-ligne btn-petit" href="editeur.html">Essayer l'éditeur en ligne</a></div>
+      <div class="encadre"><h3 id="sans-rien-installer">Sans rien installer</h3><p class="doux">Une version de cet outil fonctionne directement sur le site.</p><a class="btn btn-ligne btn-petit" href="editeur.html">Essayer l'éditeur en ligne</a></div>
     </aside>
   </div>
 </section>
 <section class="section-serree captures-section">
   <div class="wrap">
-    <h2>Captures d'écran</h2>
+    <h2 id="captures-d-ecran">Captures d'écran</h2>
     <p class="doux">Touchez une capture pour l'agrandir.</p>
     <div class="captures"><figure class="capture"><a href="assets/img/apps/captures/ayneha-editor-01.webp?v=b7819335" data-capture><img src="assets/img/apps/captures/ayneha-editor-01.webp?v=b7819335" width="540" height="1180" loading="lazy" alt="Un document AYNEHA en page A4, avec la barre d&#x27;outils"></a><figcaption>Un document AYNEHA en page A4, avec la barre d&#x27;outils</figcaption></figure><figure class="capture"><a href="assets/img/apps/captures/ayneha-editor-02.webp?v=025ad7e2" data-capture><img src="assets/img/apps/captures/ayneha-editor-02.webp?v=025ad7e2" width="540" height="1180" loading="lazy" alt="Le clavier AYNEHA intégré et les variantes d&#x27;une lettre"></a><figcaption>Le clavier AYNEHA intégré et les variantes d&#x27;une lettre</figcaption></figure><figure class="capture"><a href="assets/img/apps/captures/ayneha-editor-03.webp?v=a3482f6c" data-capture><img src="assets/img/apps/captures/ayneha-editor-03.webp?v=a3482f6c" width="540" height="1180" loading="lazy" alt="Transcrire depuis le latin, puis insérer dans le document"></a><figcaption>Transcrire depuis le latin, puis insérer dans le document</figcaption></figure><figure class="capture"><a href="assets/img/apps/captures/ayneha-editor-04.webp?v=9b706c4e" data-capture><img src="assets/img/apps/captures/ayneha-editor-04.webp?v=9b706c4e" width="540" height="1180" loading="lazy" alt="Trois dictionnaires au choix : français, anglais ou N&#x27;ko"></a><figcaption>Trois dictionnaires au choix : français, anglais ou N&#x27;ko</figcaption></figure><figure class="capture"><a href="assets/img/apps/captures/ayneha-editor-05.webp?v=aa704779" data-capture><img src="assets/img/apps/captures/ayneha-editor-05.webp?v=aa704779" width="540" height="1180" loading="lazy" alt="Le menu Fichier : votre nom en bas de page, créer, ouvrir, enregistrer"></a><figcaption>Le menu Fichier : votre nom en bas de page, créer, ouvrir, enregistrer</figcaption></figure><figure class="capture"><a href="assets/img/apps/captures/ayneha-editor-06.webp?v=ddd4efa2" data-capture><img src="assets/img/apps/captures/ayneha-editor-06.webp?v=ddd4efa2" width="540" height="1180" loading="lazy" alt="Les exports, les statistiques et les sauvegardes automatiques"></a><figcaption>Les exports, les statistiques et les sauvegardes automatiques</figcaption></figure><figure class="capture"><a href="assets/img/apps/captures/ayneha-editor-07.webp?v=f3989e78" data-capture><img src="assets/img/apps/captures/ayneha-editor-07.webp?v=f3989e78" width="540" height="1180" loading="lazy" alt="Infos+ : le mode d&#x27;emploi de chaque bouton"></a><figcaption>Infos+ : le mode d&#x27;emploi de chaque bouton</figcaption></figure><figure class="capture"><a href="assets/img/apps/captures/ayneha-editor-08.webp?v=ab3bf97b" data-capture><img src="assets/img/apps/captures/ayneha-editor-08.webp?v=ab3bf97b" width="540" height="1180" loading="lazy" alt="L&#x27;interface en anglais"></a><figcaption>L&#x27;interface en anglais</figcaption></figure></div>
   </div>
@@ -178,6 +179,7 @@
   </div>
 </footer>
 <button class="haut-page" type="button" aria-label="Revenir en haut de la page">&#8593;</button>
-<script src="assets/js/site.js?v=20261225133354"></script>
+<script src="assets/js/site.js?v=20261226083136"></script>
+<script src="assets/js/recherche.js?v=20261226083136"></script>
 </body>
 </html>

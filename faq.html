@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/ayneha-pro.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=20261225133354">
+<link rel="stylesheet" href="assets/css/site.css?v=20261226083136">
 
 </head>
 <body>
@@ -35,6 +35,7 @@
   <div class="wrap">
     <a class="marque" href="index.html" aria-label="AYNEHA, accueil"><span class="ay logo" aria-hidden="true">􏾚</span><span class="marque-texte">AYNEHA</span></a>
     <div class="entete-droite">
+    <button class="rech-bouton" type="button" data-rechercher aria-label="Rechercher dans le site"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Rechercher</span></button>
     <div class="langues" role="group" aria-label="Langue / Language"><span aria-current="true">FR</span><a href="en/faq.html" hreflang="en" lang="en">EN</a></div>
     <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     </div>
@@ -65,7 +66,7 @@
 <section class="section-serree">
   <div class="wrap faq">
 
-    <h2 class="faq-groupe">Découvrir</h2>
+    <h2 class="faq-groupe" id="decouvrir">Découvrir</h2>
     <details>
       <summary>Qu'est-ce que AYNEHA ?</summary>
       <p>Un système d'écriture original conçu pour le songhay par Mahamadou Issiaka MAIGA (MAIGUS), créé le 2 août 2026. Il compte 27 lettres de base (5 voyelles et 22 consonnes), des accents et ses propres chiffres. <a href="alphabet.html">Voir l'alphabet</a></p>
@@ -103,7 +104,7 @@
       <p>Oui, entièrement. Le site, les outils en ligne, la police et les applications sont gratuits, sans publicité, sans compte et sans collecte de données. Le code est un logiciel libre.</p>
     </details>
 
-    <h2 class="faq-groupe">Écrire</h2>
+    <h2 class="faq-groupe" id="ecrire">Écrire</h2>
     <details>
       <summary>Comment écrire en AYNEHA depuis l'alphabet latin ?</summary>
       <p>Avec le <a href="convertisseur.html">transcripteur</a> : vous tapez en lettres latines, comme vous prononcez, et le texte s'écrit en AYNEHA. Quelques repères suffisent : « ou » s'écrit u, « ch » s'écrit sh, « tch » s'écrit c, une lettre doublée donne l'accent double. Le transcripteur applique des règles automatiques : il ne remplace pas une validation de chaque mot.</p>
@@ -128,7 +129,7 @@
       <p>La raison : les caractères AYNEHA sont placés dans la zone d'usage privé (PUA) d'Unicode. Ils ne sont pas encore encodés officiellement dans Unicode, donc les téléphones et les ordinateurs ne les connaissent pas d'avance : seule la police Ayneha Pro sait les dessiner.</p>
     </details>
 
-    <h2 class="faq-groupe">Les applications</h2>
+    <h2 class="faq-groupe" id="les-applications">Les applications</h2>
     <details>
       <summary>Les applications existent-elles pour iPhone ?</summary>
       <p>Pas pour l'instant : les applications AYNEHA sont seulement pour Android. Sur iPhone, tous les outils du site fonctionnent dans le navigateur : transcripteur, clavier, calculatrice, quiz, cartes.</p>
@@ -138,7 +139,7 @@
       <p>Les applications se téléchargent sur ce site, sous forme de fichier APK. Pour l'installer, suivez les <a href="installer-apk.html">quatre étapes d'installation</a>.</p>
     </details>
 
-    <h2 class="faq-groupe">Participer</h2>
+    <h2 class="faq-groupe" id="participer">Participer</h2>
     <details>
       <summary>Comment participer au projet ?</summary>
       <p>Écrivez une carte en songhay et proposez-la pour la <a href="galerie.html">galerie</a>, faites connaître AYNEHA autour de vous, et signalez les erreurs que vous voyez à <a href="mailto:contact@ayneha.org">contact@ayneha.org</a>.</p>
@@ -213,6 +214,7 @@
   </div>
 </footer>
 <button class="haut-page" type="button" aria-label="Revenir en haut de la page">&#8593;</button>
-<script src="assets/js/site.js?v=20261225133354"></script>
+<script src="assets/js/site.js?v=20261226083136"></script>
+<script src="assets/js/recherche.js?v=20261226083136"></script>
 </body>
 </html>

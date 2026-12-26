@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/ayneha-pro.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=20261225133354">
+<link rel="stylesheet" href="assets/css/site.css?v=20261226083136">
 
 </head>
 <body>
@@ -35,6 +35,7 @@
   <div class="wrap">
     <a class="marque" href="index.html" aria-label="AYNEHA, accueil"><span class="ay logo" aria-hidden="true">􏾚</span><span class="marque-texte">AYNEHA</span></a>
     <div class="entete-droite">
+    <button class="rech-bouton" type="button" data-rechercher aria-label="Rechercher dans le site"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Rechercher</span></button>
     <div class="langues" role="group" aria-label="Langue / Language"><span aria-current="true">FR</span><a href="en/dico.html" hreflang="en" lang="en">EN</a></div>
     <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     </div>
@@ -71,7 +72,7 @@
 <section class="section-serree">
   <div class="wrap cote">
     <div class="texte-long">
-      <h2>Ce qu'il fait</h2>
+      <h2 id="ce-qu-il-fait">Ce qu'il fait</h2>
       <ul>
         <li>Un seul champ de recherche : AYNEHA - français - AYNEHA et AYNEHA - anglais - AYNEHA. Le Dico reconnaît tout seul l'écriture tapée.</li>
         <li>Aide à la saisie : les mots sont proposés dès les premières lettres, les plus proches en premier.</li>
@@ -81,19 +82,19 @@
         <li>Copier le mot AYNEHA, ou le partager avec son lien.</li>
         <li>Interface en français ou en anglais.</li>
       </ul>
-      <h2>Comment l'utiliser</h2>
+      <h2 id="comment-l-utiliser">Comment l'utiliser</h2>
       <ol class="regles">
         <li>Touchez « Ouvrir le Dico ».</li>
         <li>Tapez le début d'un mot. Pour écrire en AYNEHA, touchez « Clavier AYNEHA ».</li>
         <li>Touchez un mot proposé : sa fiche s'ouvre.</li>
       </ol>
-      <h2>L'installer sur votre téléphone</h2>
+      <h2 id="l-installer-sur-votre-telephone">L'installer sur votre téléphone</h2>
       <ol class="regles">
         <li>Ouvrez le Dico dans Chrome.</li>
         <li>Touchez les trois points en haut à droite, puis « Ajouter à l'écran d'accueil », puis « Installer ».</li>
         <li>L'icône AYNEHA Dico apparaît sur votre écran d'accueil : le Dico s'ouvre comme une application, même sans connexion.</li>
       </ol>
-      <h2>En chiffres</h2>
+      <h2 id="en-chiffres">En chiffres</h2>
       <ul>
         <li>1 548 mots en AYNEHA.</li>
         <li>2 langues de traduction : français et anglais.</li>
@@ -103,14 +104,14 @@
     </div>
     <aside>
       <div class="encadre">
-        <h3>Compatibilité</h3>
+        <h3 id="compatibilite">Compatibilité</h3>
         <p class="doux">Chrome, Edge, Firefox et Safari récents, sur téléphone, tablette et ordinateur. Fonctionne hors ligne après la première ouverture.</p>
-        <h3>Confidentialité</h3>
+        <h3 id="confidentialite">Confidentialité</h3>
         <p class="doux">Aucun compte, aucun traceur, aucune publicité. Ce que vous tapez reste sur votre appareil.</p>
         <p class="petit"><a href="confidentialite-dico.html">Politique de confidentialité complète</a></p>
-        <h3>Logiciel libre</h3>
+        <h3 id="logiciel-libre">Logiciel libre</h3>
         <p class="doux">Version 1.1.0. Code sous licence GNU GPL v3.0, police AYNEHA sous SIL OFL 1.1.</p>
-        <h3>Une question technique ?</h3>
+        <h3 id="une-question-technique">Une question technique ?</h3>
         <p class="doux">Écrivez-nous : <a href="mailto:contact@ayneha.org?subject=AYNEHA%20Dico">contact@ayneha.org</a></p>
       </div>
     </aside>
@@ -185,6 +186,7 @@
   </div>
 </footer>
 <button class="haut-page" type="button" aria-label="Revenir en haut de la page">&#8593;</button>
-<script src="assets/js/site.js?v=20261225133354"></script>
+<script src="assets/js/site.js?v=20261226083136"></script>
+<script src="assets/js/recherche.js?v=20261226083136"></script>
 </body>
 </html>

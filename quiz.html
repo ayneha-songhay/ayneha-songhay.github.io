@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/ayneha-pro.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=20261225133354">
+<link rel="stylesheet" href="assets/css/site.css?v=20261226083136">
 
 </head>
 <body>
@@ -35,6 +35,7 @@
   <div class="wrap">
     <a class="marque" href="index.html" aria-label="AYNEHA, accueil"><span class="ay logo" aria-hidden="true">􏾚</span><span class="marque-texte">AYNEHA</span></a>
     <div class="entete-droite">
+    <button class="rech-bouton" type="button" data-rechercher aria-label="Rechercher dans le site"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Rechercher</span></button>
     <div class="langues" role="group" aria-label="Langue / Language"><span aria-current="true">FR</span><a href="en/quiz.html" hreflang="en" lang="en">EN</a></div>
     <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     </div>
@@ -72,12 +73,12 @@
 <section class="section section-claire">
   <div class="wrap duo duo-haut">
     <div>
-      <h2>Pour aller plus loin</h2>
+      <h2 id="pour-aller-plus-loin">Pour aller plus loin</h2>
       <p class="doux">AYNEHA School propose aussi le tracé des lettres au doigt, le syllabaire complet, la lecture de mots et de textes, et un atelier de transcription, sans connexion.</p>
       <div class="boutons"><a class="btn" href="ayneha-school.html">Découvrir AYNEHA School</a></div>
     </div>
     <div class="encadre">
-      <h3>Besoin d'un rappel ?</h3>
+      <h3 id="besoin-d-un-rappel">Besoin d'un rappel ?</h3>
       <p class="doux">Toutes les lettres, leurs formes et leurs accents sont expliqués sur la page de l'alphabet.</p>
       <a class="btn btn-ligne btn-petit" href="alphabet.html">Revoir l'alphabet</a>
     </div>
@@ -152,7 +153,8 @@
   </div>
 </footer>
 <button class="haut-page" type="button" aria-label="Revenir en haut de la page">&#8593;</button>
-<script src="assets/js/site.js?v=20261225133354"></script>
+<script src="assets/js/site.js?v=20261226083136"></script>
+<script src="assets/js/recherche.js?v=20261226083136"></script>
 <script src="assets/js/ayneha.js"></script>
 <script src="assets/js/alphabet-data.js"></script>
 <script src="assets/js/quiz.js"></script>

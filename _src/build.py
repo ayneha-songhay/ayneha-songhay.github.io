@@ -31,6 +31,7 @@ import livres as LIVRES  # noqa: E402
 import reperer as REPERER  # noqa: E402
 import ouvertures as OUVERTURES  # noqa: E402
 import apercus as APERCUS  # noqa: E402
+import recherche as RECHERCHE  # noqa: E402
 
 SITE_URL = "https://ayneha.org"
 CONTACT = "contact@ayneha.org"
@@ -562,6 +563,7 @@ def entete(actif, nom="index.html", lang="fr"):
   <div class="wrap">
     <a class="marque" href="index.html" aria-label="{"AYNEHA, home" if en else "AYNEHA, accueil"}">{LOGO}<span class="marque-texte">AYNEHA</span></a>
     <div class="entete-droite">
+    <button class="rech-bouton" type="button" data-rechercher aria-label="{"Search the site" if en else "Rechercher dans le site"}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>{"Search" if en else "Rechercher"}</span></button>
     {bascule_langue(nom, lang)}
     <button class="menu-bouton" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
     </div>
@@ -774,7 +776,8 @@ def _page_brut(meta, corps, lang="fr"):
 {corps.strip()}{lien_conf(nom, lang)}
 </main>
 {pied(lang, nom)}
-<script src="assets/js/site.js?v={VERSION}"></script>{scripts}{OUVERTURES.script_page(nom)}
+<script src="assets/js/site.js?v={VERSION}"></script>
+<script src="assets/js/recherche.js?v={VERSION}"></script>{scripts}{OUVERTURES.script_page(nom)}
 </body>
 </html>
 """
@@ -851,7 +854,7 @@ def liens_externes(html):
 
 
 def page(meta, corps, lang="fr"):
-    return liens_externes(_page_brut(meta, corps, lang))
+    return RECHERCHE.ancrer(liens_externes(_page_brut(meta, corps, lang)))
 
 
 
@@ -1010,6 +1013,11 @@ def main():
                  "window.AYNEHA_CARTES = " + json.dumps(CARTES.CARTES, ensure_ascii=False, indent=1) + ";\n")
     with open(os.path.join(RACINE, "assets", "js", "alphabet-data.js"), "w", encoding="utf-8") as fh:
         fh.write("/* Généré par _src/build.py - ne pas modifier à la main. */\n" + alphabet_data())
+
+    # Recherche dans tout le site : index des pages FR et EN et des mots du lexique.
+    pages_index = [f for f in os.listdir(RACINE) if f.endswith(".html")]
+    pages_index += ["en/" + f for f in os.listdir(os.path.join(RACINE, "en")) if f.endswith(".html")]
+    RECHERCHE.ecrire_index(RACINE, pages_index, LEXIQUE)
 
     # robots.txt et sitemap.xml : aident les moteurs de recherche à trouver toutes les pages.
     pages_site = sorted(
