@@ -1024,3 +1024,7 @@ main [id] { scroll-margin-top: 124px; }
 .nouveautes strong { font-size: .9rem; }
 .nouveautes ul { margin: 6px 0 0; padding-left: 1.1em; font-size: .93rem; }
 .nouveautes li { margin: 2px 0; }
+.rech-plus { margin: 12px 0 4px; }
+.rech-page li + li { border-top: 1px dashed var(--trait); }
+.windila-encadre { margin: 6px 0 16px; }
+.windila-encadre h3 { margin-top: 0; }

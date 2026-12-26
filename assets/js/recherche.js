@@ -60,7 +60,7 @@
     var i = (positions(norm(texte), terme, DEBUT)[0]);
     if (i === undefined) i = -1;
     if (i < 0) return texte.slice(0, 150) + (texte.length > 150 ? "…" : "");
-    var d = Math.max(0, i - 60), f = Math.min(texte.length, i + 110);
+    var d = Math.max(0, i - 40), f = Math.min(texte.length, i + 90);
     while (d > 0 && texte[d - 1] !== " ") d--;
     return (d > 0 ? "…" : "") + texte.slice(d, f).trim() + (f < texte.length ? "…" : "");
   }
@@ -155,7 +155,9 @@
       var b = e.target.closest("[data-q]");
       if (b) { e.preventDefault(); champ.value = b.getAttribute("data-q"); afficher(); champ.focus(); return; }
       var t = e.target.closest("[data-tout]");
-      if (t) { e.preventDefault(); t.parentNode.querySelectorAll(".rech-cache").forEach(function (x) { x.classList.remove("rech-cache"); }); t.remove(); return; }
+      if (t) { e.preventDefault(); t.parentNode.querySelectorAll(":scope > ul > .rech-cache").forEach(function (x) { x.classList.remove("rech-cache"); }); t.remove(); return; }
+      var pp = e.target.closest("[data-plus-pages]");
+      if (pp) { e.preventDefault(); zone.querySelectorAll(".rech-page.rech-cache").forEach(function (x) { x.classList.remove("rech-cache"); }); pp.remove(); return; }
       if (e.target.closest("a")) memoriser(champ.value);
     });
     fen.addEventListener("keydown", function (e) { if (e.key === "Escape") fermer(); });
@@ -178,33 +180,53 @@
     charger().then(function () {
       var res = chercher(q);
       if (!res) return;
-      var total = res.pages.reduce(function (s, g) { return s + g.occ; }, 0);
-      if (!res.pages.length && !res.mots.length) {
+      /* Moins de résultats, les meilleurs d'abord (retour de Maïgus, 26 déc. 2026) :
+         - les pages juridiques (confidentialité, mentions) seulement si rien d'autre n'est trouvé ;
+         - pour chaque page, le passage le plus utile seulement (les autres s'ouvrent d'un clic) ;
+         - 6 pages et 4 mots du lexique d'abord, le reste derrière un bouton. */
+      var juri = function (g) { return /^(confidentialite|mentions-legales)/.test(g.p); };
+      var pages = res.pages.filter(function (g) { return !juri(g); });
+      if (!pages.length) pages = res.pages;
+      if (!pages.length && !res.mots.length) {
         statut.textContent = T.rien + " « " + q + " »";
         zone.innerHTML = "";
         return;
       }
       var parts = [];
-      if (res.pages.length) parts.push(T.occ(total), T.pages(res.pages.length));
+      if (pages.length) parts.push(EN ? "Found in " + T.pages(pages.length) : "Trouvé dans " + T.pages(pages.length));
       if (res.mots.length) parts.push(res.mots.length + (EN ? (res.mots.length > 1 ? " glossary words" : " glossary word") : (res.mots.length > 1 ? " mots du lexique" : " mot du lexique")));
       statut.textContent = parts.join(" · ");
-      var h = "";
-      if (res.mots.length) {
-        h += '<section class="rech-page"><h3 class="rech-groupe">' + T.mots + ' <span>' + res.mots.length + '</span></h3><ul class="rech-mots">';
-        res.mots.slice(0, 40).forEach(function (m, i) {
-          h += '<li' + (i >= 8 ? ' class="rech-cache"' : "") + '><a href="lexique.html?q=' + encodeURIComponent(m.m) + '"><b>' + surligner(m.m, res.termes) + '</b> <span class="ay">' + (window.Ayneha && Ayneha.transcribe ? esc(Ayneha.transcribe(m.m).text) : "") + '</span><small>' + surligner(m.s, res.termes) + '</small></a></li>';
+      var NB_PAGES = 6, NB_MOTS = 4, h = "";
+      var blocPages = function () {
+        var o = "";
+        pages.slice(0, 40).forEach(function (g, k) {
+          var s1 = g.sections[0];
+          o += '<section class="rech-page' + (k >= NB_PAGES ? " rech-cache" : "") + '"><h3><a href="' + lien(g.p, s1.a, q) + '">' + esc(g.t) + '</a></h3><ul>';
+          g.sections.slice(0, 6).forEach(function (s, i) {
+            o += '<li' + (i >= 1 ? ' class="rech-cache"' : "") + '><a href="' + lien(g.p, s.a, q) + '">' +
+              (s.s && s.s !== g.t ? '<b>' + surligner(s.s, res.termes) + "</b>" : "") +
+              '<span>' + surligner(extrait(s.x, res.termes[0]), res.termes) + "</span></a></li>";
+          });
+          var autres = Math.min(g.sections.length, 6) - 1;
+          o += "</ul>" + (autres > 0 ? '<button type="button" class="rech-tout" data-tout>' + (EN ? "+ " + autres + " other passage" + (autres > 1 ? "s" : "") + " on this page" : "+ " + autres + " autre" + (autres > 1 ? "s" : "") + " passage" + (autres > 1 ? "s" : "") + " dans cette page") + "</button>" : "") + "</section>";
         });
-        h += "</ul>" + (res.mots.length > 8 ? '<button type="button" class="rech-tout" data-tout>' + T.tout + " (" + Math.min(40, res.mots.length) + ")</button>" : "") + "</section>";
-      }
-      res.pages.slice(0, 30).forEach(function (g) {
-        h += '<section class="rech-page"><h3><a href="' + lien(g.p, "", q) + '">' + esc(g.t) + '</a> <span>' + T.occ(g.occ) + '</span></h3><ul>';
-        g.sections.forEach(function (s, i) {
-          h += '<li' + (i >= 3 ? ' class="rech-cache"' : "") + '><a href="' + lien(g.p, s.a, q) + '">' +
-            (s.s ? '<b>' + surligner(s.s, res.termes) + "</b>" : "") +
-            '<span>' + surligner(extrait(s.x, res.termes[0]), res.termes) + "</span></a></li>";
+        if (pages.length > NB_PAGES) {
+          var reste = Math.min(pages.length, 40) - NB_PAGES;
+          o += '<button type="button" class="btn btn-ligne btn-petit rech-plus" data-plus-pages>' + (EN ? "Show " + reste + " more page" + (reste > 1 ? "s" : "") : "Voir " + reste + " autre" + (reste > 1 ? "s" : "") + " page" + (reste > 1 ? "s" : "")) + "</button>";
+        }
+        return o;
+      };
+      var blocMots = function () {
+        if (!res.mots.length) return "";
+        var o = '<section class="rech-page"><h3 class="rech-groupe">' + T.mots + ' <span>' + res.mots.length + '</span></h3><ul class="rech-mots">';
+        res.mots.slice(0, 30).forEach(function (m, i) {
+          o += '<li' + (i >= NB_MOTS ? ' class="rech-cache"' : "") + '><a href="lexique.html?q=' + encodeURIComponent(m.m) + '"><b>' + surligner(m.m, res.termes) + '</b> <span class="ay">' + (window.Ayneha && Ayneha.transcribe ? esc(Ayneha.transcribe(m.m).text) : "") + '</span><small>' + surligner(m.s, res.termes) + '</small></a></li>';
         });
-        h += "</ul>" + (g.sections.length > 3 ? '<button type="button" class="rech-tout" data-tout>' + T.tout + " (" + g.sections.length + ")</button>" : "") + "</section>";
-      });
+        return o + "</ul>" + (res.mots.length > NB_MOTS ? '<button type="button" class="rech-tout" data-tout>' + T.tout + " (" + Math.min(30, res.mots.length) + ")</button>" : "") + "</section>";
+      };
+      /* un mot du lexique trouvé tel quel passe en premier ; sinon les pages d'abord */
+      var motExact = res.mots.some(function (m) { return norm(m.m) === res.termes.join(" "); });
+      h = motExact ? blocMots() + blocPages() : blocPages() + blocMots();
       zone.innerHTML = h;
     }).catch(function () { statut.textContent = EN ? "Search is not available right now." : "La recherche n'est pas disponible pour le moment."; });
   }

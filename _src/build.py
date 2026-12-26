@@ -752,6 +752,7 @@ PIED_EN = """<footer class="pied">
           <li><a href="avis.html?depuis={DEPUIS}">Give my feedback</a></li>
           <li><a href="confidentialite.html">Privacy</a></li>
           <li><a href="mentions-legales.html">Legal notice</a></li>
+          <li><a href="petition.html">Petition</a></li>
         </ul>
       </div>
       <div>
@@ -824,6 +825,7 @@ def pied(lang="fr", nom="index.html"):
           <li><a href="avis.html?depuis={nom}">Donner mon avis</a></li>
           <li><a href="confidentialite.html">Confidentialité</a></li>
           <li><a href="mentions-legales.html">Mentions légales</a></li>
+          <li><a href="petition.html">Pétition</a></li>
         </ul>
       </div>
       <div>

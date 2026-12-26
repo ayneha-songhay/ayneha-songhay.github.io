@@ -84,8 +84,10 @@ def _sections(page_html):
 
 def _titre_page(page_html):
     m = re.search(r"<h1\b[^>]*>(.*?)</h1>", page_html, re.S)
-    if m and _texte(m.group(1)):
-        return _texte(m.group(1))
+    if m:
+        h1 = re.sub(r'<span class="etiquette[^"]*"[^>]*>.*?</span>', "", m.group(1), flags=re.S)
+        if _texte(h1):
+            return _texte(h1)
     m = re.search(r"<title>(.*?)</title>", page_html, re.S)
     return html.unescape(m.group(1)).split(" - ")[0].strip() if m else ""
 
