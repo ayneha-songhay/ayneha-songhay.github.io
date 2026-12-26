@@ -223,6 +223,12 @@
             var canal = new MessageChannel();
             canal.port1.onmessage = function (ev) { if (ev.data && ev.data.fini) { try { localStorage.setItem(cle, String(m.version)); } catch (e) {} } };
             reg.active.postMessage({ type: "tout-enregistrer", fichiers: fichiers }, [canal.port2]);
+          }).then(function () {
+            /* AYNEHA Dico et AYNEHA Web Editor ont leur propre copie hors connexion : on l'installe aussi,
+               pour qu'ils s'ouvrent sans connexion même si on ne les a jamais ouverts */
+            ["dico/", "editeur/"].forEach(function (dossier) {
+              navigator.serviceWorker.register(baseA + dossier + "sw.js", { scope: baseA + dossier }).catch(function () {});
+            });
           });
         }).catch(function () { /* hors connexion : on réessaiera à la prochaine visite */ });
       };
