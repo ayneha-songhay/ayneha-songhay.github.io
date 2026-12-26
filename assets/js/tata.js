@@ -1,0 +1,293 @@
+/* AYNEHA - Tata, l'assistante du site.
+   Tata répond aux questions avec les phrases exactes du site : elle cherche dans l'index
+   produit par _src/build.py à chaque construction (assets/data/recherche-fr.json / -en.json),
+   donc elle suit le site toute seule, sans liste à tenir. Rien n'est envoyé à un serveur,
+   et elle marche hors connexion. Elle n'invente rien : si la réponse n'est pas sur le site,
+   elle le dit.
+   Concepteur et créateur : Mahamadou Issiaka MAIGA (MAIGUS)
+   SPDX-License-Identifier: GPL-3.0-or-later */
+(function () {
+  "use strict";
+  if (document.querySelector(".tata-bouton")) return;
+  var EN = (document.documentElement.lang || "fr").indexOf("en") === 0;
+  var T = EN ? {
+    sous: "AYNEHA assistant - answers with the site",
+    ouvrir: "Ask Tata, the AYNEHA assistant", fermer: "Close", effacer: "Clear the conversation",
+    ph: "Ask your question…", envoyer: "Send",
+    bonjour: "Hello, I am Tata. Ask me a question about AYNEHA: I answer with what is written on the site.",
+    idees: ["How many letters does AYNEHA have?", "How are tones written?", "Where can I download the keyboard?"],
+    dapres: "From the page", lire: "Read on the page", aussi: "See also:",
+    rien: "I did not find the answer on the site. You can write to contact@ayneha.org.",
+    salut: "Hello! Ask me your question about AYNEHA.",
+    merci: "You are welcome.",
+    court: "Ask me a question with at least one word, for example: “How are tones written?”",
+    lexique: "In the glossary:", charge: "Tata could not read the site index. Please try again."
+  } : {
+    sous: "l'assistante AYNEHA - répond avec le site",
+    ouvrir: "Poser une question à Tata, l'assistante AYNEHA", fermer: "Fermer", effacer: "Effacer la conversation",
+    ph: "Posez votre question…", envoyer: "Envoyer",
+    bonjour: "Bonjour, je suis Tata. Posez-moi une question sur AYNEHA : je vous réponds avec ce qui est écrit sur le site.",
+    idees: ["Combien de lettres a AYNEHA ?", "Comment écrire les tons ?", "Où télécharger le clavier ?"],
+    dapres: "D'après la page", lire: "Lire sur la page", aussi: "Voir aussi :",
+    rien: "Je n'ai pas trouvé la réponse sur le site. Vous pouvez écrire à contact@ayneha.org.",
+    salut: "Bonjour ! Posez-moi votre question sur AYNEHA.",
+    merci: "Avec plaisir.",
+    court: "Posez-moi une question avec au moins un mot, par exemple : « Comment écrire les tons ? »",
+    lexique: "Dans le lexique :", charge: "Tata n'a pas pu lire l'index du site. Réessayez."
+  };
+  var src = (document.currentScript && document.currentScript.src) || "";
+  var BASE = src.indexOf("assets/js/tata.js") > -1 ? src.split("assets/js/tata.js")[0] : "";
+  var CLE = "ayneha-tata-" + (EN ? "en" : "fr");
+
+  /* Mots trop courants pour aider à trouver une réponse. */
+  var VIDES = (EN
+    ? "a an the of to in on at for from by with and or is are was were be been it its this that these those what which who whom whose how why when where can could do does did i you we they he she my your our their me us them there here as about into than then so if not no yes will would should may might have has had get got any some all much many more most please tell know want need write written use used ayneha"
+    : "a au aux le la les l un une des de du d et ou est sont ce cet cette ces c ca que qu qui quoi quel quelle quels quelles comment pourquoi combien ou quand est il elle on je j tu vous nous ils elles mon ma mes ton ta tes son sa ses notre nos votre vos leur leurs sur pour par avec dans en pas ne n plus y se s me m te t lui faire fait peut peux puis dois doit faut avoir etre ai as avez a-t-il t-il t-elle svp sil plait dire dites savoir veux voudrais aimerais trouver trouve ecrire ecrit utiliser utilise besoin est-ce qu-est-ce n-est-ce quoi ayneha y-a-t-il ya"
+  ).split(" ");
+  var SANS = {}; VIDES.forEach(function (m) { SANS[m] = 1; });
+
+  function norm(s) {
+    return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’']/g, "'");
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
+  }
+  /* Quelques mots de la question dits autrement sur le site. */
+  var AUTRE = EN
+    ? { cost: "free", costs: "free", price: "free", pay: "free", paid: "free", charge: "free" }
+    : { coute: "gratuit", coutent: "gratuit", cout: "gratuit", prix: "gratuit", payant: "gratuit", payante: "gratuit", payer: "gratuit", gratuite: "gratuit" };
+  function termes(q) {
+    var vus = {}, out = [];
+    norm(q).split(/[^a-z0-9\u00e0-\u024f-]+/).forEach(function (m) {
+      m = m.replace(/^-+|-+$/g, "");
+      if (m.length < 2 || SANS[m]) return;
+      if (AUTRE[m]) m = AUTRE[m];
+      if (m.length > 4) m = m.replace(/(s|x)$/, ""); /* pluriels : « lettres » trouve « lettre » */
+      if (!vus[m]) { vus[m] = 1; out.push(m); }
+    });
+    return out;
+  }
+  /* Nombre de mots du texte qui commencent par le terme. */
+  function compte(t, n) {
+    var c = 0, i = n.indexOf(t);
+    while (i > -1 && c < 4) {
+      if (i === 0 || !/[a-z0-9]/.test(n.charAt(i - 1))) c++;
+      i = n.indexOf(t, i + t.length);
+    }
+    return c;
+  }
+
+  /* ---------- Index (le même que la recherche du site) ---------- */
+  var INDEX = null, chargement = null;
+  function charger() {
+    if (INDEX) return Promise.resolve(INDEX);
+    if (chargement) return chargement;
+    chargement = fetch(BASE + "assets/data/recherche-" + (EN ? "en" : "fr") + ".json")
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) {
+        d.pages.forEach(function (e) { e._t = norm(e.t); e._s = norm(e.s); e._x = norm(e.x); });
+        d.mots.forEach(function (m) { m._m = norm(m.m); });
+        INDEX = d; return d;
+      })
+      .catch(function (e) { chargement = null; throw e; });
+    return chargement;
+  }
+
+  function repondre(q, d) {
+    var ts = termes(q);
+    if (!ts.length) return null;
+    var N = d.pages.length, idf = {};
+    ts.forEach(function (t) {
+      var df = 0;
+      d.pages.forEach(function (e) { if (compte(t, e._t + " " + e._s + " " + e._x)) df++; });
+      idf[t] = df ? Math.log(1 + N / df) : 0;
+    });
+    var total = 0; ts.forEach(function (t) { total += idf[t]; });
+    var NOMBRE = /^(combien|how many|how much)/.test(norm(q)) || /\b(combien|how many)\b/.test(norm(q));
+    var trouves = [];
+    d.pages.forEach(function (e) {
+      var sc = 0, vus = 0, poids = 0;
+      ts.forEach(function (t) {
+        var x = compte(t, e._x), s = compte(t, e._s), ti = compte(t, e._t);
+        if (x || s || ti) { vus++; poids += idf[t]; }
+        sc += (Math.min(x, 2) + 4 * Math.min(s, 1) + 2 * Math.min(ti, 1)) * idf[t];
+      });
+      if (!vus) return;
+      sc *= Math.pow(total ? poids / total : 0, 2);
+      if (NOMBRE && /\d/.test(e.s + " " + e.x.slice(0, 200))) sc *= /\d/.test(e.s) ? 1.8 : 1.3;
+      if (!e.s && ts.some(function (t) { return compte(t, e._t); })) sc *= ts.length === 1 ? 3 : 1.5; /* « c'est quoi X ? » : l'introduction de la page X */
+      if ((e.x.match(/ · /g) || []).length > 6) sc *= 0.5; /* tableau : moins clair qu'une phrase */
+      if (/^(confidentialite|mentions)/.test(e.p) && !ts.some(function (t) { return compte(t, e._t); })) sc *= 0.3;
+      trouves.push({ e: e, sc: sc, vus: vus });
+    });
+    trouves.sort(function (a, b) { return b.sc - a.sc; });
+    var mot = null;
+    ts.forEach(function (t) { d.mots.forEach(function (m) { if (!mot && m._m === t) mot = m; }); });
+    var best = trouves[0];
+    /* Il faut que le passage contienne l'essentiel de la question (au moins 2 mots sur 3). */
+    var assez = best && best.vus >= Math.ceil(ts.length * 0.6);
+    if (!assez && !mot) return { rien: true };
+    var r = { mot: mot, aussi: [] };
+    if (assez) {
+      r.e = best.e;
+      r.extrait = extrait(best.e, ts);
+      r.terme = ts.filter(function (t) { return compte(t, best.e._x); }).sort(function (a, b) { return idf[b] - idf[a]; })[0] || "";
+      var pages = {}; pages[best.e.p] = 1;
+      for (var i = 1; i < trouves.length && r.aussi.length < 2; i++) {
+        var o = trouves[i];
+        if (pages[o.e.p] || o.sc < best.sc * 0.35) continue;
+        pages[o.e.p] = 1; r.aussi.push(o.e);
+      }
+    }
+    return r;
+  }
+
+  /* La ou les phrases du passage qui répondent le mieux. */
+  function extrait(e, ts) {
+    var phrases = e.x.split(/(?<=[.!?…])\s+|\s·\s/).filter(function (p) { return p.trim().length > 1; });
+    if (!phrases.length) return e.x;
+    var meilleur = 0, msc = -1;
+    phrases.forEach(function (p, i) {
+      var n = norm(p), sc = 0;
+      ts.forEach(function (t) { if (compte(t, n)) sc += 1; });
+      if (sc > msc) { msc = sc; meilleur = i; }
+    });
+    var txt = phrases[meilleur].trim();
+    if (meilleur === 0) { /* début de page : on retire le titre et les étiquettes (« Mise à jour 1.3.0 »...) */
+      var mots = e.t.split(/[^\w\u00c0-\u024f']+/).filter(Boolean).map(function (m) { return m.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); });
+      if (mots.length) txt = txt.replace(new RegExp("^" + mots.join("[^\\w\u00c0-\u024f']+") + "\\s*"), "").trim();
+      var avant;
+      do { avant = txt; txt = txt.replace(/^(Version de test|Test version|Mise à jour [\d.]+|Update [\d.]+|Nouveau|Nouvelle|New|Bientôt|Coming soon)\s*/i, ""); } while (txt !== avant);
+      if (!txt) txt = phrases[0].trim();
+    }
+    /* question de FAQ : on donne aussi la réponse qui suit */
+    if ((txt.length < 90 || /\?$/.test(txt)) && phrases[meilleur + 1]) txt += " " + phrases[meilleur + 1].trim();
+    if (/\?$/.test(phrases[meilleur].trim()) && txt.length < 140 && phrases[meilleur + 2]) txt += " " + phrases[meilleur + 2].trim();
+    txt = txt.replace(/^(En savoir plus|Learn more|Read more|Voir les étapes|See the steps)\s+/i, "").replace(/\s+(En savoir plus|Learn more|Read more|Voir les étapes|See the steps)$/i, "");
+    if (txt.length > 320) { /* passage sans ponctuation : on garde le morceau autour du mot cherché */
+      var n = norm(txt), pos = -1;
+      ts.forEach(function (t) { var i = n.indexOf(t); if (i > -1 && (pos < 0 || i < pos)) pos = i; });
+      var deb = Math.max(0, pos - 80), fin = Math.min(txt.length, deb + 300);
+      var morceau = txt.slice(deb, fin);
+      if (deb > 0) morceau = "…" + morceau.replace(/^\S*\s+/, "");
+      if (fin < txt.length) morceau = morceau.replace(/\s+\S*$/, "") + "…";
+      txt = morceau;
+    }
+    return txt;
+  }
+
+  function lien(e, terme) {
+    return BASE + e.p + (terme ? "?trouver=" + encodeURIComponent(terme) : "") + (e.a ? "#" + e.a : "");
+  }
+  function titrePage(e) { return e.s && e.s !== e.t ? e.t + " - " + e.s : e.t; }
+
+  /* ---------- Fenêtre ---------- */
+  var ICONE = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18l1.5-3.6A7.5 7 0 1 1 8.5 18.5z"/><path d="M9 10h.01M12.5 10h.01M16 10h.01"/></svg>';
+  var bouton = document.createElement("button");
+  bouton.type = "button"; bouton.className = "tata-bouton";
+  bouton.setAttribute("aria-label", T.ouvrir); bouton.setAttribute("aria-expanded", "false");
+  bouton.innerHTML = ICONE + '<span class="tata-nom">Tata</span>';
+  var fen = document.createElement("section");
+  fen.className = "tata-fenetre"; fen.hidden = true; fen.setAttribute("aria-label", "Tata");
+  fen.innerHTML =
+    '<header class="tata-tete"><span class="tata-pastille" aria-hidden="true">' + ICONE + '</span>' +
+    '<div><strong>Tata</strong><small>' + esc(T.sous) + '</small></div>' +
+    '<button type="button" class="tata-effacer" aria-label="' + esc(T.effacer) + '" title="' + esc(T.effacer) + '">↺</button>' +
+    '<button type="button" class="tata-fermer" aria-label="' + esc(T.fermer) + '">✕</button></header>' +
+    '<div class="tata-fil" aria-live="polite"></div>' +
+    '<form class="tata-saisie"><input type="text" maxlength="200" autocomplete="off" aria-label="' + esc(T.ph) + '" placeholder="' + esc(T.ph) + '">' +
+    '<button type="submit" aria-label="' + esc(T.envoyer) + '"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>';
+  document.body.appendChild(fen);
+  document.body.appendChild(bouton);
+  document.body.classList.add("avec-tata");
+  var fil = fen.querySelector(".tata-fil"), champ = fen.querySelector("input");
+
+  /* La conversation suit le visiteur d'une page à l'autre pendant sa visite. */
+  var HIST = [];
+  try { HIST = JSON.parse(sessionStorage.getItem(CLE) || "[]"); } catch (e) { HIST = []; }
+  function garder() { try { sessionStorage.setItem(CLE, JSON.stringify(HIST.slice(-30))); } catch (e) {} }
+
+  function bulle(qui, html) {
+    var b = document.createElement("div");
+    b.className = "tata-bulle tata-" + qui; b.innerHTML = html;
+    fil.appendChild(b); fil.scrollTop = fil.scrollHeight;
+    return b;
+  }
+  function accueil() {
+    bulle("elle", esc(T.bonjour) + '<div class="tata-idees">' +
+      T.idees.map(function (i) { return '<button type="button" data-tata-q="' + esc(i) + '">' + esc(i) + '</button>'; }).join("") + '</div>');
+  }
+  function rendu(r) {
+    if (r.html) return r.html;
+    if (r.texte) return esc(r.texte);
+    var h = "";
+    if (r.e) {
+      h += '<small class="tata-source">' + esc(T.dapres) + " " + esc(titrePage(r.e)) + " :</small>" +
+        "<q>" + esc(r.extrait) + "</q>" +
+        '<a class="tata-lien" href="' + esc(lien(r.e, r.terme)) + '">→ ' + esc(T.lire) + " " + esc(r.e.t) + "</a>";
+      if (r.aussi.length) h += '<small class="tata-aussi">' + esc(T.aussi) + " " +
+        r.aussi.map(function (e) { return '<a href="' + esc(lien(e, r.terme)) + '">' + esc(titrePage(e)) + "</a>"; }).join(" · ") + "</small>";
+    }
+    if (r.mot) h += (h ? "<hr>" : "") + '<small class="tata-source">' + esc(T.lexique) + "</small><strong>" + esc(r.mot.m) + "</strong> - " + esc(r.mot.s) +
+      '<a class="tata-lien" href="' + esc(BASE + "lexique.html?q=" + encodeURIComponent(r.mot.m)) + '">→ ' + esc(T.lire) + (EN ? " Glossary" : " Lexique") + "</a>";
+    return h;
+  }
+  function afficherHist() {
+    fil.innerHTML = "";
+    accueil();
+    HIST.forEach(function (m) {
+      if (m.q) bulle("vous", esc(m.q));
+      if (m.r) bulle("elle", rendu(m.r));
+    });
+  }
+  function demander(q) {
+    q = (q || "").trim();
+    if (!q) return;
+    bulle("vous", esc(q));
+    var att = bulle("elle", '<span class="tata-attente" aria-label="…"><i></i><i></i><i></i></span>');
+    var n = norm(q).replace(/[^a-z ]/g, " ").trim();
+    var simple = null;
+    if (/^(bonjour|bonsoir|salut|coucou|hello|hi|hey|good morning|good evening)( tata)?$/.test(n)) simple = { texte: T.salut };
+    else if (/^(merci|merci beaucoup|merci tata|thanks|thank you|thank you tata)$/.test(n)) simple = { texte: T.merci };
+    var fini = function (r) {
+      att.innerHTML = rendu(r);
+      HIST.push({ q: q, r: r }); garder();
+      fil.scrollTop = fil.scrollHeight;
+    };
+    if (simple) { setTimeout(function () { fini(simple); }, 250); return; }
+    charger().then(function (d) {
+      var r = repondre(q, d);
+      if (!r) r = { texte: T.court };
+      else if (r.rien) r = { texte: T.rien };
+      else r = { e: r.e ? { p: r.e.p, t: r.e.t, s: r.e.s, a: r.e.a } : null, extrait: r.extrait, terme: r.terme,
+        aussi: r.aussi.map(function (e) { return { p: e.p, t: e.t, s: e.s, a: e.a }; }), mot: r.mot ? { m: r.mot.m, s: r.mot.s } : null };
+      setTimeout(function () { fini(r); }, 300);
+    }).catch(function () { att.innerHTML = esc(T.charge); });
+  }
+
+  function ouvrir() {
+    if (!fil.childNodes.length) afficherHist();
+    fen.hidden = false; bouton.setAttribute("aria-expanded", "true"); bouton.classList.add("ouvert");
+    charger().catch(function () {});
+    setTimeout(function () { champ.focus(); fil.scrollTop = fil.scrollHeight; }, 30);
+    try { sessionStorage.setItem(CLE + "-ouvert", "1"); } catch (e) {}
+  }
+  function fermer() {
+    fen.hidden = true; bouton.setAttribute("aria-expanded", "false"); bouton.classList.remove("ouvert");
+    try { sessionStorage.removeItem(CLE + "-ouvert"); } catch (e) {}
+    bouton.focus();
+  }
+  bouton.addEventListener("click", function () { if (fen.hidden) ouvrir(); else fermer(); });
+  fen.querySelector(".tata-fermer").addEventListener("click", fermer);
+  fen.querySelector(".tata-effacer").addEventListener("click", function () { HIST = []; garder(); afficherHist(); champ.focus(); });
+  fen.querySelector("form").addEventListener("submit", function (ev) {
+    ev.preventDefault(); var q = champ.value; champ.value = ""; demander(q);
+  });
+  fil.addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-tata-q]");
+    if (b) demander(b.getAttribute("data-tata-q"));
+  });
+  fen.addEventListener("keydown", function (ev) { if (ev.key === "Escape") fermer(); });
+  try { if (sessionStorage.getItem(CLE + "-ouvert") && window.innerWidth > 700) ouvrir(); } catch (e) {}
+  window.AYNEHA_TATA = { ouvrir: ouvrir, demander: function (q) { ouvrir(); demander(q); } };
+})();

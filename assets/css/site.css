@@ -1042,3 +1042,43 @@ main [id] { scroll-margin-top: 124px; }
 .ecr-liste span { color: var(--texte-doux); font-size: .84rem; line-height: 1.35; }
 .ecr-liste a { font-size: .8rem; overflow-wrap: anywhere; margin-top: 2px; }
 .ecr-liste li.ecr-ayneha { border-color: var(--orange); }
+
+/* ---------- Tata, l'assistante du site (assets/js/tata.js) ---------- */
+body.avec-tata .haut-page { bottom: 84px; }
+.tata-bouton { position: fixed; right: 16px; bottom: 16px; z-index: 140; display: flex; align-items: center; gap: 6px; height: 56px; padding: 0 18px 0 14px; border: 0; border-radius: 999px; background: var(--orange); color: var(--nuit); font: inherit; font-weight: 700; cursor: pointer; box-shadow: 0 10px 26px rgba(0,0,0,.4); transition: transform .15s; }
+.tata-bouton:hover { transform: translateY(-2px); }
+.tata-bouton.ouvert { padding: 0 14px; }
+.tata-bouton.ouvert .tata-nom { display: none; }
+.tata-fenetre { position: fixed; right: 16px; bottom: 84px; z-index: 145; width: min(380px, calc(100vw - 24px)); height: min(560px, calc(100vh - 110px)); display: flex; flex-direction: column; background: var(--nuit-2); border: 1px solid var(--orange); border-radius: 18px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,.5); }
+.tata-fenetre[hidden] { display: none; }
+.tata-tete { display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 14px; background: var(--nuit); border-bottom: 1px solid var(--trait); }
+.tata-tete div { flex: 1; min-width: 0; line-height: 1.2; }
+.tata-tete strong { display: block; color: var(--sable); font-size: 1.05rem; }
+.tata-tete small { color: var(--texte-doux); font-size: .78rem; }
+.tata-pastille { width: 38px; height: 38px; border-radius: 50%; background: var(--orange); color: var(--nuit); display: flex; align-items: center; justify-content: center; flex: none; }
+.tata-pastille svg { width: 22px; height: 22px; }
+.tata-tete button { background: none; border: 0; color: var(--texte-doux); font-size: 1.05rem; cursor: pointer; padding: 6px 8px; border-radius: 8px; }
+.tata-tete button:hover { color: var(--sable); background: rgba(255,255,255,.06); }
+.tata-fil { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; font-size: .93rem; line-height: 1.5; }
+.tata-bulle { max-width: 88%; padding: 9px 12px; border-radius: 14px; overflow-wrap: anywhere; }
+.tata-vous { align-self: flex-end; background: var(--orange); color: var(--nuit); border-bottom-right-radius: 4px; }
+.tata-elle { align-self: flex-start; background: var(--nuit-3); color: var(--texte); border-bottom-left-radius: 4px; }
+.tata-elle q { display: block; quotes: "« " " »"; margin: 2px 0 6px; }
+.tata-elle hr { border: 0; border-top: 1px solid var(--trait); margin: 8px 0; }
+.tata-source, .tata-aussi { display: block; color: var(--texte-doux); font-size: .8rem; }
+.tata-aussi { margin-top: 6px; }
+.tata-lien { display: inline-block; margin-top: 2px; font-weight: 600; }
+.tata-idees { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.tata-idees button { background: rgba(240,124,34,.12); border: 1px solid rgba(240,124,34,.55); color: var(--sable); border-radius: 999px; padding: 5px 10px; font: inherit; font-size: .82rem; cursor: pointer; text-align: left; }
+.tata-idees button:hover { background: rgba(240,124,34,.25); }
+.tata-saisie { display: flex; gap: 8px; padding: 10px; border-top: 1px solid var(--trait); background: var(--nuit); }
+.tata-saisie input { flex: 1; min-width: 0; height: 42px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--trait); background: var(--nuit-2); color: var(--texte); font: inherit; }
+.tata-saisie input:focus { border-color: var(--orange); outline: none; }
+.tata-saisie button { width: 42px; height: 42px; border: 0; border-radius: 12px; background: var(--orange); color: var(--nuit); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.tata-attente { display: inline-flex; gap: 4px; padding: 4px 0; }
+.tata-attente i { width: 7px; height: 7px; border-radius: 50%; background: var(--texte-doux); animation: tata-point 1s infinite ease-in-out; }
+.tata-attente i:nth-child(2) { animation-delay: .15s; } .tata-attente i:nth-child(3) { animation-delay: .3s; }
+@keyframes tata-point { 0%, 80%, 100% { opacity: .3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+@media (max-width: 600px) { .tata-bouton { height: 50px; right: 12px; bottom: 12px; } .tata-fenetre { right: 8px; left: 8px; width: auto; bottom: 72px; height: calc(100vh - 150px); } body.avec-tata .haut-page { bottom: 72px; right: 12px; } }
+@media (prefers-reduced-motion: reduce) { .tata-attente i { animation: none; } .tata-bouton { transition: none; } }
+@media print { .tata-bouton, .tata-fenetre { display: none !important; } }

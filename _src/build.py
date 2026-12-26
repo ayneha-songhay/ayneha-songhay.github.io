@@ -916,7 +916,8 @@ def _page_brut(meta, corps, lang="fr"):
 </main>
 {pied(lang, nom)}
 <script src="assets/js/site.js?v={VERSION}"></script>
-<script src="assets/js/recherche.js?v={VERSION}"></script>{scripts}{OUVERTURES.script_page(nom)}
+<script src="assets/js/recherche.js?v={VERSION}"></script>
+<script src="assets/js/tata.js?v={VERSION}"></script>{scripts}{OUVERTURES.script_page(nom)}
 </body>
 </html>
 """
@@ -1135,7 +1136,7 @@ def ecrire_pwa(version):
     essentiel = [f for f in ESSENTIEL if os.path.exists(os.path.join(RACINE, f))]
     # styles et scripts communs, avec le même « ?v= » que dans les pages
     # styles et scripts communs (sans « ?v= » : sw.js ne change ainsi qu'avec le contenu du site)
-    essentiel += ["assets/css/site.css", "assets/js/site.js", "assets/js/recherche.js", "assets/js/ayneha.js"]
+    essentiel += ["assets/css/site.css", "assets/js/site.js", "assets/js/recherche.js", "assets/js/tata.js", "assets/js/ayneha.js"]
     src = open(os.path.join(ICI, "sw.src.js"), encoding="utf-8").read()
     src = src.replace("/*@@VERSION@@*/", version).replace("/*@@ESSENTIEL@@*/[]", json.dumps(essentiel))
     with open(os.path.join(RACINE, "sw.js"), "w", encoding="utf-8") as fh:

@@ -63,8 +63,11 @@ def _sections(page_html):
     """Découpe le <main> d'une page en sections : (titre, ancre, texte)."""
     m = re.search(r"<main\b[^>]*>(.*)</main>", page_html, re.S)
     if not m:
-        return []
-    main = m.group(1)
+        # page écrite à part (ex. petition.html) : on prend le corps, sans menus ni scripts
+        m = re.search(r"<body\b[^>]*>(.*)</body>", page_html, re.S)
+        if not m:
+            return []
+    main = re.sub(r"<(script|style|nav|header|footer|form|noscript)\b.*?</\1>", " ", m.group(1), flags=re.S)
     morceaux = []
     pos, titre, ancre = 0, "", ""
     for t in _TITRE.finditer(main):
@@ -111,6 +114,10 @@ def ecrire_index(racine, pages, lexique):
             if 'name="robots" content="noindex"' in src:
                 continue
             tp = _titre_page(src)
+            if "<main" not in src:  # page écrite à part : son titre d'onglet est plus parlant
+                mt = re.search(r"<title>(.*?)</title>", src, re.S)
+                if mt:
+                    tp = _texte(mt.group(1)).split(" | ")[0].strip() or tp
             for titre, ancre, txt in _sections(src):
                 entrees.append({"p": nom, "t": tp, "s": titre, "a": ancre, "x": txt})
         mots = [{"m": m[0], "s": (m[2] if lang == "en" else m[1]), "c": m[3]} for m in lexique.MOTS]
