@@ -32,6 +32,7 @@ import reperer as REPERER  # noqa: E402
 import ouvertures as OUVERTURES  # noqa: E402
 import apercus as APERCUS  # noqa: E402
 import recherche as RECHERCHE  # noqa: E402
+import publications as PUBLICATIONS  # noqa: E402
 
 SITE_URL = "https://ayneha.org"
 CONTACT = "contact@ayneha.org"
@@ -112,6 +113,10 @@ def macros(src, lang="fr"):
     src = src.replace("{{applications}}", rendu_apps_grille())
     src = src.replace("{{apps-accueil}}", rendu_apps_accueil())
     src = src.replace("{{portes}}", rendu_portes(lang == "en"))
+    src = src.replace("{{publications}}", PUBLICATIONS.rendu(lang, ANNEE))
+    src = src.replace("{{nb-publications}}", str(PUBLICATIONS.nombre(lang)))
+    src = src.replace("{{nb-apps}}", str(len(APPS.APPS)))
+    src = src.replace("{{nb-outils}}", str(len(OUVERTURES.OUTILS)))
     src = re.sub(r"\{\{apps-nav:([a-z-]+)\}\}", lambda m: apps_nav(m.group(1), lang == "en"), src)
     src = re.sub(r"\{\{version-([a-z]+)\}\}", lambda m: version_outil(m.group(1)), src)
     src = LIVRES.marquer_liens(src)
@@ -262,8 +267,10 @@ def rendu_apps_accueil():
     for a in APPS.APPS:
         if a["id"] == "ayneha-school":
             continue
-        items.append(f'<li>{logo_app(a, " app-logo-petit")}<a href="{a["id"]}.html"><h4>{E(a["nom"])} {etiquette(a)}</h4><p>{E(a["resume"])}</p></a></li>')
-    return '<ul class="liste-apps">' + "".join(items) + "</ul>"
+        # Accueil (refonte 2026-12) : une tuile par application (logo et nom) ; le résumé reste sur la page Applications.
+        nom = E(a["nom"].replace("AYNEHA ", ""))
+        items.append(f'<li><a href="{a["id"]}.html" title="{E(a["resume"])}">{logo_app(a, " app-logo-petit")}<span>{nom}</span>{etiquette(a)}</a></li>')
+    return '<ul class="tuiles-apps">' + "".join(items) + "</ul>"
 
 
 def _version_tuple(v):

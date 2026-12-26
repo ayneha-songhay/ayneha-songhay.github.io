@@ -82,6 +82,37 @@
     majS();
   }
 
+  /* Listes longues repliées : seuls les premiers éléments s'affichent, un bouton montre le reste.
+     <ol data-replie="8"> ; la recherche du site déplie la liste si un mot trouvé s'y cache. */
+  var EN_S = (document.documentElement.lang || "fr").indexOf("en") === 0;
+  document.querySelectorAll("[data-replie]").forEach(function (liste) {
+    var n = parseInt(liste.getAttribute("data-replie"), 10) || 6;
+    var enfants = Array.prototype.slice.call(liste.children);
+    if (enfants.length <= n + 2) return;
+    liste.classList.add("replie");
+    enfants.forEach(function (li, i) { if (i >= n) li.classList.add("replie-cache"); });
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "btn btn-ligne btn-petit replie-bouton";
+    var reste = enfants.length - n;
+    b.textContent = EN_S ? "Show the other " + reste : "Voir les " + reste + " autres";
+    b.setAttribute("aria-expanded", "false");
+    b.addEventListener("click", function () { liste.deplier(); b.focus(); });
+    liste.deplier = function () { liste.classList.remove("replie"); b.remove(); };
+    liste.insertAdjacentElement("afterend", b);
+    if (location.hash && liste.querySelector(location.hash.replace(/[^#\w-]/g, ""))) liste.deplier();
+  });
+
+  /* Boutons « Copier » (citations de la page Presse...) */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-copier]");
+    if (!b || !navigator.clipboard) return;
+    var avant = b.textContent;
+    navigator.clipboard.writeText(b.getAttribute("data-copier")).then(function () {
+      b.textContent = EN_S ? "Copied ✓" : "Copié ✓"; b.classList.add("copie");
+      setTimeout(function () { b.textContent = avant; b.classList.remove("copie"); }, 1800);
+    });
+  });
+
   var haut = document.querySelector(".haut-page");
   if (haut) {
     var maj = function () { haut.classList.toggle("visible", window.scrollY > 600); };

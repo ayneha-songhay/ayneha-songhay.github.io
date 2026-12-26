@@ -292,6 +292,7 @@
     var m = marques[courant];
     m.classList.add("actif");
     var d = m.closest("details"); if (d) d.open = true;
+    var r = m.closest(".replie"); if (r && r.deplier) r.deplier();
     m.scrollIntoView({ block: "center", behavior: "smooth" });
     barre.querySelector(".trouve-compte").textContent = (courant + 1) + " / " + marques.length + " · « " + q + " »";
   }
@@ -305,5 +306,6 @@
     }
   });
   marques[courant].classList.add("actif");
+  marques.forEach(function (m) { var r = m.closest(".replie"); if (r && r.deplier) r.deplier(); });
   setTimeout(function () { aller(courant); }, 150);
 })();

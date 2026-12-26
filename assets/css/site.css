@@ -953,3 +953,44 @@ body:has(.trouve-barre) .haut-page { bottom: 78px; }
 .sommaire-etiquette { flex: none; font-size: .74rem; text-transform: uppercase; letter-spacing: .07em; color: var(--texte-doux); margin-right: 4px; }
 main [id] { scroll-margin-top: 124px; }
 @media (max-width: 640px) { .sommaire-etiquette { display: none; } }
+
+/* ---------- Accueil : les applications en tuiles ---------- */
+.tuiles-apps { list-style: none; padding: 0; margin: 8px 0 12px; display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
+.tuiles-apps li { margin: 0; }
+.tuiles-apps a { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; padding: 12px 6px 10px; border-radius: 14px; border: 1px solid var(--trait); background: var(--nuit-2); color: var(--sable); text-decoration: none; font-weight: 600; font-size: .92rem; height: 100%; }
+.tuiles-apps a:hover { border-color: var(--orange); }
+.tuiles-apps .app-logo { width: 48px; height: 48px; }
+.tuiles-apps .etiquette, .tuiles-apps [class*="etiquette"] { font-size: .68rem; padding: 1px 7px; }
+
+/* ---------- Listes repliées et règles en deux colonnes ---------- */
+.replie > .replie-cache { display: none; }
+.replie-bouton { margin-top: 12px; }
+.regles-grille { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+.regles li { padding: 11px 0 11px 50px; }
+.regles li::before { top: 9px; width: 34px; height: 34px; }
+@media (max-width: 860px) { .regles-grille { grid-template-columns: 1fr; } }
+
+/* ---------- Page Presse ---------- */
+.chiffres-cles { list-style: none; padding: 0; margin: 6px 0 8px; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.chiffres-cles li { margin: 0; background: var(--nuit-2); border: 1px solid var(--trait); border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; }
+.chiffres-cles li[hidden] { display: none; }
+.chiffres-cles strong { font-size: 1.9rem; line-height: 1.1; color: var(--orange-clair); }
+.chiffres-cles span { color: var(--texte-doux); font-size: .9rem; }
+.citation { font-size: .88rem; color: var(--texte-doux); margin: 6px 0 0; }
+.citation q { quotes: none; color: var(--texte); }
+.lien-bouton { background: none; border: 0; padding: 0; font: inherit; color: var(--orange-clair); text-decoration: underline; text-underline-offset: .18em; cursor: pointer; }
+.lien-bouton.copie { color: var(--doum); text-decoration: none; }
+.kit-presse { list-style: none; padding: 0; margin: 6px 0 10px; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.kit-presse li { margin: 0; }
+.kit-presse a { display: flex; align-items: center; gap: 12px; padding: 10px; border: 1px solid var(--trait); border-radius: 14px; background: var(--nuit-2); text-decoration: none; color: var(--texte); height: 100%; }
+.kit-presse a:hover { border-color: var(--orange); }
+.kit-presse img, .kit-icone { width: 54px; height: 54px; border-radius: 10px; object-fit: cover; flex: none; background: var(--sable); }
+.kit-icone { display: inline-flex; align-items: center; justify-content: center; color: var(--encre); font-weight: 700; }
+.kit-presse strong { display: block; font-size: .95rem; }
+.kit-presse small { color: var(--texte-doux); }
+.frise-dates { list-style: none; padding: 0 0 0 18px; margin: 6px 0 14px; border-left: 2px solid var(--orange); }
+.frise-dates li { position: relative; margin: 0 0 10px; padding-left: 6px; }
+.frise-dates li::before { content: ""; position: absolute; left: -25px; top: .45em; width: 12px; height: 12px; border-radius: 50%; background: var(--orange); border: 3px solid var(--nuit); }
+.frise-dates b { display: block; color: var(--sable); }
+.cote > * { min-width: 0; }
+.citation q, .ressources p { overflow-wrap: anywhere; }
