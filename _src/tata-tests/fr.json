@@ -229,7 +229,7 @@
 ],
 [
 "l'heure en ayneha",
-"horloge.html|ayneha-horloge.html|index.html"
+"HEURE|horloge.html|ayneha-horloge.html|index.html"
 ],
 [
 "calendrier",
@@ -746,5 +746,85 @@
 [
 "comment on prononce le u",
 "faq.html"
+],
+[
+"transcrit en AYNEHA: hantum",
+"TRANSCRIRE"
+],
+[
+"transcris en ayneha : ay ga ba ni",
+"TRANSCRIRE"
+],
+[
+"ecris hantum en ayneha",
+"TRANSCRIRE"
+],
+[
+"hantum en ayneha",
+"TRANSCRIRE"
+],
+[
+"ecrire mon nom en ayneha : mayga",
+"TRANSCRIRE"
+],
+[
+"1234 en nko",
+"NOMBRE"
+],
+[
+"convertir 2026",
+"NOMBRE"
+],
+[
+"2026 en adlam",
+"NOMBRE"
+],
+[
+"comment on ecrit 45 en songhay",
+"NOMBRE"
+],
+[
+"75",
+"NOMBRE"
+],
+[
+"15 en dogon nene",
+"NOMBRE"
+],
+[
+"ecrire 300 en chiffres ayneha",
+"NOMBRE"
+],
+[
+"1 500 en arabe",
+"NOMBRE"
+],
+[
+"combien font 12 + 5",
+"CALCUL"
+],
+[
+"125 x 4",
+"CALCUL"
+],
+[
+"calcule 100 / 4",
+"CALCUL"
+],
+[
+"quelle heure est il",
+"HEURE"
+],
+[
+"on est quel jour",
+"HEURE"
+],
+[
+"les 10 chiffres",
+"alphabet.html"
+],
+[
+"27 lettres",
+"alphabet.html|index.html"
 ]
 ]

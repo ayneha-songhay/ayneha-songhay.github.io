@@ -446,5 +446,37 @@
   "ok": true,
   "s": "Writing",
   "x": "How is the AYNEHA letter U pronounced? Like “oo” in “food” (the French “ou”). The French “u” sound, as in “lun"
+ },
+ {
+  "q": "write hantum in ayneha",
+  "att": "TRANSCRIRE",
+  "got": "TRANSCRIRE",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "2026 in nko",
+  "att": "NOMBRE",
+  "got": "NOMBRE",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "what is 7 x 8",
+  "att": "CALCUL",
+  "got": "CALCUL",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "what time is it",
+  "att": "HEURE",
+  "got": "HEURE",
+  "ok": true,
+  "s": "",
+  "x": ""
  }
 ]

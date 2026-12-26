@@ -127,6 +127,11 @@
     if (localStorage.getItem(CLE_SENS) === "ayneha") sens = "ayneha";
     var sauve = localStorage.getItem(sens === "ayneha" ? CLE + "-ay" : CLE); if (sauve) entree.value = sauve;
   } catch (e) { /* rien */ }
+  /* convertisseur.html?texte=...&sens=ayneha : texte apporté par un lien (Tata, par exemple) */
+  try {
+    var pa = new URLSearchParams(location.search), tx = pa.get("texte");
+    if (tx) { sens = pa.get("sens") === "ayneha" ? "ayneha" : "latin"; entree.value = tx.slice(0, 2000); }
+  } catch (e) { /* rien */ }
   appliquerSens();
   entree.addEventListener("input", maj);
   maj();

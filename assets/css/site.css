@@ -1094,3 +1094,14 @@ body.avec-tata .haut-page { bottom: 84px; }
 .tata-mots li .ay.tata-ay-grand { font-size: 1.9rem; color: var(--orange-clair); }
 .tata-mots li b { color: var(--sable); font-weight: 600; }
 .tata-mots li small { color: var(--texte-doux); font-size: .8rem; }
+.tata-ay-texte { font-size: 1.9rem; color: var(--orange-clair); direction: rtl; text-align: right; margin: 4px 0 2px; line-height: 1.4; overflow-wrap: anywhere; }
+.tata-grand { font-size: 1.5rem; font-weight: 600; color: var(--sable); margin: 4px 0 6px; }
+.tata-grand .ay { font-size: 1.8rem; color: var(--orange-clair); margin-left: 8px; }
+.tata-nombres { list-style: none; margin: 4px 0 8px; padding: 0; }
+.tata-nombres li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 4px 0; border-top: 1px solid var(--trait); }
+.tata-nombres li small { color: var(--texte-doux); font-size: .8rem; }
+.tata-nombres li span { font-size: 1.5rem; color: var(--sable); white-space: nowrap; }
+.tata-nombres li .nb-ayneha { font-size: 1.8rem; color: var(--orange-clair); }
+.tata-nombres li .nb-dogon { font-size: 1.7rem; }
+.tata-lettres b { display: block; color: var(--sable); }
+.tata-lettres .ay { display: block; direction: rtl; text-align: right; font-size: 1.5rem; color: var(--orange-clair); }

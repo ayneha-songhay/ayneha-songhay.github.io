@@ -457,11 +457,11 @@
  },
  {
   "q": "l'heure en ayneha",
-  "att": "horloge.html|ayneha-horloge.html|index.html",
-  "got": "index.html",
+  "att": "HEURE|horloge.html|ayneha-horloge.html|index.html",
+  "got": "HEURE",
   "ok": true,
-  "s": "L'heure en AYNEHA",
-  "x": "Cette horloge affiche l'heure de votre appareil, le jour et la date du calendrier lunaire songhay, entièrement"
+  "s": "",
+  "x": ""
  },
  {
   "q": "calendrier",
@@ -1494,5 +1494,165 @@
   "ok": true,
   "s": "Écrire",
   "x": "Comment se prononce la lettre U de AYNEHA ? Comme « ou » en français, dans « fou » ou « nous ». Le son « u » d"
+ },
+ {
+  "q": "transcrit en AYNEHA: hantum",
+  "att": "TRANSCRIRE",
+  "got": "TRANSCRIRE",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "transcris en ayneha : ay ga ba ni",
+  "att": "TRANSCRIRE",
+  "got": "TRANSCRIRE",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "ecris hantum en ayneha",
+  "att": "TRANSCRIRE",
+  "got": "TRANSCRIRE",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "hantum en ayneha",
+  "att": "TRANSCRIRE",
+  "got": "TRANSCRIRE",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "ecrire mon nom en ayneha : mayga",
+  "att": "TRANSCRIRE",
+  "got": "TRANSCRIRE",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "1234 en nko",
+  "att": "NOMBRE",
+  "got": "NOMBRE",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "convertir 2026",
+  "att": "NOMBRE",
+  "got": "NOMBRE",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "2026 en adlam",
+  "att": "NOMBRE",
+  "got": "NOMBRE",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "comment on ecrit 45 en songhay",
+  "att": "NOMBRE",
+  "got": "NOMBRE",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "75",
+  "att": "NOMBRE",
+  "got": "NOMBRE",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "15 en dogon nene",
+  "att": "NOMBRE",
+  "got": "NOMBRE",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "ecrire 300 en chiffres ayneha",
+  "att": "NOMBRE",
+  "got": "NOMBRE",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "1 500 en arabe",
+  "att": "NOMBRE",
+  "got": "NOMBRE",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "combien font 12 + 5",
+  "att": "CALCUL",
+  "got": "CALCUL",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "125 x 4",
+  "att": "CALCUL",
+  "got": "CALCUL",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "calcule 100 / 4",
+  "att": "CALCUL",
+  "got": "CALCUL",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "quelle heure est il",
+  "att": "HEURE",
+  "got": "HEURE",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "on est quel jour",
+  "att": "HEURE",
+  "got": "HEURE",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "les 10 chiffres",
+  "att": "alphabet.html",
+  "got": "alphabet.html",
+  "ok": true,
+  "s": "Les 10 chiffres",
+  "x": "AYNEHA a ses propres chiffres. Comme les lettres, un nombre se lit de droite à gauche : le premier chiffre est"
+ },
+ {
+  "q": "27 lettres",
+  "att": "alphabet.html|index.html",
+  "got": "index.html",
+  "ok": true,
+  "s": "27 lettres, lues de droite à gauche",
+  "x": "La première lettre, A, est tout à droite : on lit la rangée de droite à gauche. Touchez une lettre pour voir s"
  }
 ]

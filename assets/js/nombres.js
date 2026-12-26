@@ -25,6 +25,13 @@
   var valeur = "";
   var source = "ayneha";
 
+  /* Les mêmes tables servent à Tata, l'assistante du site, qui charge ce fichier sur les autres pages. */
+  var EN_LETTRES = null;
+  window.AynehaNombres = {
+    SYSTEMES: SYSTEMES, ORDRE: ORDRE, MAX: MAX,
+    versSysteme: function (c, sys) { return versSysteme(c, sys); },
+    enLettres: function (n) { return EN_LETTRES ? EN_LETTRES(n) : null; }
+  };
   var choix = document.getElementById("nb-source");
   var pave = document.getElementById("nb-pave");
   var saisie = document.getElementById("nb-saisie");
@@ -61,6 +68,8 @@
     return p.join(" ŋda ");
   }
   window.AynehaNombresSonghay = enLettres;
+  EN_LETTRES = enLettres;
+  if (!choix || !resultats) return; /* page autre que le convertisseur : seulement les tables */
 
   function dessinerResultats() {
     resultats.innerHTML = "";
@@ -147,6 +156,8 @@
     else if (e.key === "Escape" || e.key === "Delete") { e.preventDefault(); touche("tout"); }
   });
   valeur = "2026";
+  /* nombres.html?n=1234 : le nombre demandé (lien de Tata, par exemple) */
+  try { var nq = (new URLSearchParams(location.search).get("n") || "").replace(/\D/g, "").replace(/^0+(?=\d)/, ""); if (nq) valeur = nq.slice(0, MAX); } catch (e) { /* rien */ }
   dessinerPave();
   dessinerResultats();
 })();

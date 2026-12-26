@@ -587,6 +587,121 @@
     return { html: h, type: "traduction" };
   }
 
+  /* ---------- Les outils du site, directement dans la conversation ----------
+     Transcrire, convertir un nombre, calculer, l'heure : Tata fait le travail avec les mêmes fichiers
+     que les outils (ayneha.js, nombres.js) et donne le lien pour continuer dans l'outil. */
+  function chargerScript(f, test) {
+    if (test()) return Promise.resolve();
+    return new Promise(function (ok) {
+      var sc = document.createElement("script"); sc.src = BASE + "assets/js/" + f;
+      sc.onload = sc.onerror = function () { ok(); }; document.head.appendChild(sc);
+    });
+  }
+  function chargerNombres() {
+    return chargerAlphabet().then(function () { return chargerScript("nombres.js", function () { return !!window.AynehaNombres; }); });
+  }
+  function continuer(page, txt) { return '<a class="tata-lien" href="' + esc(BASE + page) + '">→ ' + esc(txt) + "</a>"; }
+  var PUA = /[\u{F0000}-\u{FFFFD}]/u;
+
+  /* Transcrire : « transcris en AYNEHA : hantum », « écris hantum en ayneha », « ayneha: bonjour », un texte AYNEHA collé */
+  function questionTranscrire(q, brut) {
+    if (PUA.test(brut) && brut.replace(/[\s\u{F0000}-\u{FFFFD}.,;:!?«»"'-]/gu, "").length < 3) return { texte: brut.trim(), sens: "ayneha" };
+    var n = q, m;
+    var verbe = "(?:transcri\\w*|ecri\\w*|ecrit|mets?|mettre|met|convert\\w*|tape\\w*|transcribe\\w*|write|convert|put|type)";
+    var re1 = new RegExp("^" + verbe + "?\\s*(?:le mot |le texte |la phrase |mon nom |the word |the text |my name )?(?:en|in)\\s+(?:lettres? |letters? )?ayneha\\s*[:\\-]\\s*(.+)$");
+    var re2 = new RegExp("^" + verbe + "\\s+(?:le mot |le texte |la phrase |the word |the text )?[«\"']?(.+?)[»\"']?\\s+(?:en|in)\\s+(?:lettres? |letters? )?ayneha$");
+    var re3 = new RegExp("^" + verbe + "\\s*(?:en|in)\\s+ayneha\\s+(.+)$");
+    var re4 = /^ayneha\s*:\s*(.+)$/;
+    if ((m = n.match(re1)) || (m = n.match(re4))) return { texte: m[1].replace(/^[«"'\s]+|[»"'\s]+$/g, ""), sens: "latin", sur: true };
+    if ((m = n.match(re2)) || (m = n.match(re3))) return { texte: m[1].replace(/^[«"'\s]+|[»"'\s]+$/g, ""), sens: "latin", sur: /[«"']/.test(brut) };
+    return null;
+  }
+  function repondreTranscrire(t) {
+    return chargerAlphabet().then(function () {
+      var A = window.Ayneha; if (!A) return null;
+      if (t.sens === "ayneha") {
+        var lat = A.toLatin ? A.toLatin(t.texte) : "";
+        lat = typeof lat === "string" ? lat : (lat && lat.text) || "";
+        return { html: '<small class="tata-source">' + esc(EN ? "In Latin letters:" : "En lettres latines :") + "</small><p class=\"tata-grand\">" + esc(lat) + "</p>" +
+          continuer("convertisseur.html?sens=ayneha&texte=" + encodeURIComponent(t.texte), EN ? "Continue in the transcriber" : "Continuer dans le transcripteur"), type: "transcrire" };
+      }
+      var ay = A.transcribe(t.texte).text;
+      return { html: '<small class="tata-source">' + esc(EN ? "In AYNEHA (automatic transcription, as in the transcriber):" : "En AYNEHA (transcription automatique, comme le transcripteur) :") + "</small>" +
+        '<p class="ay tata-ay-texte">' + esc(ay) + '</p><small class="tata-aussi">' + esc(t.texte) + "</small>" +
+        continuer("convertisseur.html?texte=" + encodeURIComponent(t.texte), EN ? "Continue in the transcriber" : "Continuer dans le transcripteur"), type: "transcrire" };
+    });
+  }
+
+  /* Nombres : « 1234 en nko », « convertir 2026 », « comment on écrit 45 en songhay », « 75 » */
+  var SYS_MOTS = { ayneha: /\bayneha\b/, nko: /\bn ?'? ?ko\b|\bnko\b/, adlam: /\badlam\b|\bpeul\b|\bfulfulde\b|\bfula\b/, dogon: /\bdogon\b|\bnene\b/, arabe: /\barabe?\b|\barabic\b/, francais: /\bfrancais\b|\blatin\b|\bwestern\b|\bnormal\b/ };
+  function questionNombre(q) {
+    var n = q.replace(/(\d)[\s.](?=\d{3}\b)/g, "$1");
+    var m = n.match(/\b(\d{1,17})\b/);
+    if (!m) return null;
+    var autour = n.replace(m[1], " ").trim();
+    var demande = /\b(convert\w*|ecri\w*|ecrit|transcri\w*|chiffres?|nombres?|number|digits?|en lettres|toutes lettres|in words|dit|dire|say|write|lire|lit)\b/.test(n);
+    var systemes = Object.keys(SYS_MOTS).filter(function (k) { return SYS_MOTS[k].test(n); });
+    var songhay = /\b(songhay|en lettres|toutes lettres|in words)\b/.test(n);
+    var seul = /^[\s?!.]*$/.test(autour);
+    /* « les 10 chiffres », « 27 lettres » : ce sont des questions sur l'écriture, pas des conversions */
+    if (/\b(les|des|the)\s+\d+\s+(chiffres|lettres|regles|accents|consonnes|voyelles|digits|letters|rules)\b/.test(n)) return null;
+    if (!seul && !systemes.length && !(demande && /\b(en|in)\b/.test(n)) && !/^(convert|ecri|transcri)/.test(n)) return null;
+    return { nombre: m[1].replace(/^0+(?=\d)/, ""), systemes: systemes, songhay: songhay };
+  }
+  function repondreNombre(c) {
+    return chargerNombres().then(function () {
+      var N = window.AynehaNombres; if (!N) return null;
+      var choix = c.systemes.length ? c.systemes : N.ORDRE;
+      var h = '<small class="tata-source">' + esc((EN ? "The number " : "Le nombre ") + Number(c.nombre).toLocaleString(EN ? "en" : "fr-FR") + (EN ? ", as in the number converter:" : ", comme dans le convertisseur de nombres :")) + '</small><ul class="tata-nombres">';
+      choix.forEach(function (sys) {
+        var S = N.SYSTEMES[sys];
+        h += '<li><small>' + esc(S.nom) + '</small><span class="nb-' + sys + (S.rtl ? " nb-rtl" : "") + '">' + esc(N.versSysteme(c.nombre, sys)) + "</span></li>";
+      });
+      h += "</ul>";
+      var mots = N.enLettres(parseInt(c.nombre, 10));
+      if (mots && (c.songhay || !c.systemes.length)) {
+        h += '<small class="tata-source">' + esc(EN ? "In words (Songhay):" : "En toutes lettres (songhay) :") + '</small><p class="tata-lettres"><b>' + esc(mots) + '</b><span class="ay">' + esc(enAyneha(mots)) + "</span></p>";
+      }
+      h += continuer("nombres.html?n=" + c.nombre, EN ? "Continue in the number converter" : "Continuer dans le convertisseur de nombres");
+      return { html: h, type: "nombre" };
+    });
+  }
+
+  /* Calcul : « combien font 12 + 5 », « 125 x 4 », « calcule 100 / 4 » */
+  function questionCalcul(q) {
+    var n = q.replace(/\b(combien (font|fait|ca fait)|calcule[rz]?|calcul|what is|how much is|whats|resultat de|egal|=)\b/g, " ").replace(/\bfois\b/g, "*").replace(/\bplus\b/g, "+").replace(/\bmoins\b/g, "-").replace(/\bdivise par\b/g, "/").replace(/\btimes\b/g, "*").replace(/\bminus\b/g, "-");
+    n = n.replace(/[?=]/g, " ").trim();
+    if (!/^[\d\s+\-*/x×÷().,]+$/.test(n) || !/\d\s*[+\-*/x×÷]\s*\d/.test(n)) return null;
+    var expr = n.replace(/[x×]/g, "*").replace(/÷/g, "/").replace(/,/g, ".").replace(/\s+/g, "");
+    if (!/^[\d.+\-*/()]+$/.test(expr)) return null;
+    var v; try { v = Function('"use strict";return (' + expr + ")")(); } catch (e) { return null; }
+    if (typeof v !== "number" || !isFinite(v)) return null;
+    return { expr: expr, valeur: Math.round(v * 1e6) / 1e6 };
+  }
+  function repondreCalcul(c) {
+    return chargerAlphabet().then(function () {
+      var A = window.Ayneha, txt = String(c.valeur).replace(".", EN ? "." : ",");
+      var ay = A && A.digits ? txt.replace(/\d/g, function (d) { return A.digits(d); }) : "";
+      return { html: '<small class="tata-source">' + esc(c.expr.replace(/\*/g, " × ").replace(/\//g, " ÷ ").replace(/\+/g, " + ").replace(/(\d)-/g, "$1 - ") + " =") + '</small><p class="tata-grand">' + esc(txt) +
+        ' <span class="ay nb-rtl">' + esc(ay) + "</span></p>" + continuer("calculatrice.html", EN ? "Continue in the calculator" : "Continuer dans la calculatrice"), type: "calcul" };
+    });
+  }
+
+  /* L'heure et la date en AYNEHA */
+  function questionHeure(q) {
+    return /\b(quelle heure|l heure|heure actuelle|il est quelle heure|what time|the time|time is it|date d aujourd hui|quel jour|on est quel jour|today s date|what day)\b/.test(q);
+  }
+  function repondreHeure() {
+    return chargerAlphabet().then(function () {
+      var A = window.Ayneha, d = new Date(), deux = function (x) { return (x < 10 ? "0" : "") + x; };
+      var hh = deux(d.getHours()) + ":" + deux(d.getMinutes());
+      var ay = A && A.digits ? hh.replace(/\d/g, function (x) { return A.digits(x); }) : "";
+      var jour = d.toLocaleDateString(EN ? "en-GB" : "fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      return { html: '<small class="tata-source">' + esc(EN ? "On your device, now:" : "Sur votre appareil, maintenant :") + '</small><p class="tata-grand">' + esc(hh) + ' <span class="ay nb-rtl">' + esc(ay) + "</span></p><p>" + esc(jour) + "</p>" +
+        continuer("horloge.html", EN ? "Open the clock and calendar" : "Ouvrir l'horloge et le calendrier"), type: "heure" };
+    });
+  }
+
   /* ---------- Pétition : le nombre de signatures, lu en direct comme sur la page Pétition ---------- */
   function questionPetition(q) {
     var n = norm(q);
@@ -732,7 +847,30 @@
 
   /* Comprendre la question et préparer la réponse (sans toucher à la fenêtre). */
   function analyser(q) {
+    var brut = q;
     q = canon(q);
+    var outil = questionTranscrire(norm(brut).replace(/\s+/g, " ").trim().replace(/^(tata[, ]+)/, ""), brut);
+    if (outil) {
+      /* le texte à transcrire garde ses lettres d'origine (ɛ, ɔ, ŋ...) */
+      var i = brut.toLowerCase().lastIndexOf(":");
+      if (outil.sens === "latin" && i > -1) outil.texte = brut.slice(i + 1).trim();
+      if (outil.sur || outil.sens === "ayneha") return repondreTranscrire(outil);
+      /* « écris hantum en ayneha » : à transcrire ; « écrire un texte en ayneha » : une question sur le site */
+      var aTranscrire = outil;
+      return charger().then(function (d) {
+        var r = repondre(q, d);
+        return (r && !r.rien) ? null : repondreTranscrire(aTranscrire);
+      }).then(function (rt) { return rt || analyserSuite(q); });
+    }
+    return analyserSuite(q);
+  }
+  function analyserSuite(q) {
+    var qq = q.replace(/[?!]/g, " ").replace(/\s+/g, " ").trim();
+    var calc = questionCalcul(qq);
+    if (calc) return repondreCalcul(calc);
+    var nb = questionNombre(qq);
+    if (nb) return repondreNombre(nb);
+    if (questionHeure(qq.replace(/'/g, " "))) return repondreHeure();
     var n = norm(q).replace(/[^a-z ]/g, " ").trim();
     /* Salutations et remerciements, même abrégés ou mal tapés (bjr, bjt, slt, mrc...). Une salutation
        suivie d'une question (« bonjour, combien de lettres ? ») : Tata répond à la question. */
@@ -773,7 +911,14 @@
         var w0 = norm(tr.mot).replace(/^(les|des|the) /, ""), cr = AUTRE[w0] || AUTRE[racine(w0)] || racine(w0);
         if (d.pages.some(function (e) { return (e.p === "alphabet.html" || e.p === "apprendre.html") && e._s && compte(cr, e._s); })) tr = null;
       }
-      if (tr) return chargerAlphabet().then(function () { return repondreTraduction(tr, d) || suite(d); });
+      if (tr) return chargerAlphabet().then(function () {
+        var rt = repondreTraduction(tr, d);
+        if (rt) return rt;
+        /* « hantum en ayneha » : ni dans le lexique, ni sur le site, alors on l'écrit en AYNEHA */
+        var rs = suite(d);
+        if (tr.sens === "fr" && /\b(en|in) ayneha\b/.test(norm(q)) && rs.type === "rien") return repondreTranscrire({ texte: tr.mot, sens: "latin" });
+        return rs;
+      });
       var c = questionChiffres(q);
       if (c || /(telecharg|download)/.test(norm(q))) {
         return chargerStats().then(function (st) {
@@ -786,7 +931,17 @@
     function suite(d) {
       var r = repondre(q, d);
       if (!r) return { texte: T.court, type: "court" };
-      if (r.rien) return { texte: T.rien, type: "rien" };
+      if (r.rien) {
+        /* un ou deux mots que le site ne connaît pas (« hantumey ») : peut-être du songhay -> on montre son écriture AYNEHA */
+        var ms = norm(q).split(/\s+/).filter(Boolean);
+        if (ms.length <= 3 && ms.every(function (w) { return /^[a-z'-]{2,}$/.test(w) && !SANS[w]; }) && !/\d/.test(q)) {
+          return repondreTranscrire({ texte: q.trim(), sens: "latin" }).then(function (rt) {
+            if (!rt) return { texte: T.rien, type: "rien" };
+            return { html: "<p>" + esc(EN ? "I did not find this word on the site. If it is Songhay, here is how it is written in AYNEHA:" : "Je n'ai pas trouvé ce mot sur le site. Si c'est du songhay, voici comment il s'écrit en AYNEHA :") + "</p>" + rt.html, type: "rien" };
+          });
+        }
+        return { texte: T.rien, type: "rien" };
+      }
       return { e: r.e ? { p: r.e.p, t: r.e.t, s: r.e.s, a: r.e.a } : null, extrait: r.extrait, terme: r.terme,
         aussi: r.aussi.map(function (e) { return { p: e.p, t: e.t, s: e.s, a: e.a }; }), mot: r.mot ? { m: r.mot.m, s: r.mot.s } : null };
     }

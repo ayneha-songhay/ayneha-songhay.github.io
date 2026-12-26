@@ -10,7 +10,7 @@ const { chromium } = require('playwright'); const fs=require('fs');
     const out = [];
     for (const [q, att] of tests) {
       const r = await window.AYNEHA_TATA.analyser(q);
-      let got = r.type === 'rien' || r.type === 'court' ? 'RIEN' : r.type === 'salut' ? 'SALUT' : r.type === 'merci' ? 'MERCI' : r.type === 'tata' ? 'TATA' : r.type === 'chiffres' ? 'CHIFFRES' : r.type === 'traduction' ? 'TRADUCTION' : r.type === 'petition' ? 'PETITION' : (r.e ? r.e.p : (r.mot ? 'lexique.html' : '?'));
+      let got = (r.type === 'rien' && r.html) ? 'RIEN' : r.type === 'rien' || r.type === 'court' ? 'RIEN' : r.type === 'salut' ? 'SALUT' : r.type === 'merci' ? 'MERCI' : r.type === 'tata' ? 'TATA' : r.type === 'chiffres' ? 'CHIFFRES' : r.type === 'traduction' ? 'TRADUCTION' : r.type === 'petition' ? 'PETITION' : r.type === 'transcrire' ? 'TRANSCRIRE' : r.type === 'nombre' ? 'NOMBRE' : r.type === 'calcul' ? 'CALCUL' : r.type === 'heure' ? 'HEURE' : (r.e ? r.e.p : (r.mot ? 'lexique.html' : '?'));
       const ok = att.split('|').includes(got) || (got === 'lexique.html' && att.includes('lexique'));
       out.push({ q, att, got, ok, s: r.e ? r.e.s : '', x: (r.extrait || r.texte || '').slice(0, 110) });
     }
