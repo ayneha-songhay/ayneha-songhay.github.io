@@ -125,7 +125,13 @@
     var fins = EN ? ["ings", "ing", "ies", "ed", "es", "s"] : ["ements", "ement", "ations", "ation", "ees", "ee", "es", "er", "ez", "ent", "ir", "e", "s", "x"];
     for (var i = 0; i < fins.length; i++) {
       var f = fins[i];
-      if (m.length - f.length >= (f === "ir" ? 5 : 4) && m.slice(-f.length) === f) return m.slice(0, -f.length);
+      if (m.length - f.length >= (f === "ir" ? 5 : 4) && m.slice(-f.length) === f) {
+        var r = m.slice(0, -f.length);
+        /* féminins : « muette » -> « muet », « nouvelle » -> « nouvel », « ancienne » -> « ancien » */
+        if (!EN && /(tt|ll|nn)$/.test(r)) r = r.slice(0, -1);
+        if (!EN && /iv$/.test(r)) r = r.slice(0, -1) + "f";
+        return r;
+      }
     }
     if (m.length === 4 && /s$/.test(m)) return m.slice(0, 3);
     return m;
@@ -138,6 +144,8 @@
     : [[/\b(prendre|ecrire) des notes?\b/g, " carnet "], [/\b(sans|pas d) ?(internet|connexion|reseau)\b|\bhors (ligne|connexion)\b/g, " connexion|internet "],
        [/\bn ?'? ?ko\b/g, " n'ko "], [/\b(dans|sur|avec|sous) (word|libre ?office|writer|open ?office)\b/g, " libreoffice "],
        [/\b(mon|ton|son|votre|leur|un|le) (nom|prenom|pseudo)\b/g, " nom|prenom|pseudo "],
+       /* « les lettres muettes », « voyelle nasale », « consonne double » : ce sont les accents de AYNEHA */
+       [/\b(?:lettres?|consonnes?|voyelles?|sons?) (muet|muette|muets|muettes|double|doubles|doublee|doublees|nasale|nasales|nasalisee|nasalisees|ouverte|ouvertes|ouvert)\b/g, " accent $1 "],
        [/\breseaux? sociaux\b|\b(sur|les) reseaux\b/g, " suivre|tiktok|facebook "], [/\b(installer|mettre|ajouter) (le|ce) site\b/g, " ecran|installer|home "],
        [/\bsources? inconnues?\b/g, " autorisation|inconnu|permission|install "], [/\bquoi de neuf\b/g, " nouveau|nouveaute|deja fait "],
        [/\b(quel|quelle|quels|lequel|laquelle|ke?l|kelle) (songhay|variete|parler|dialecte)\b/g, " variete|parler|dialecte "],
@@ -323,7 +331,7 @@
       var txt = faq.ph[faq.i] + " " + faq.ph[faq.i + 1];
       if (txt.length < 150 && faq.ph[faq.i + 2] && !/\?$/.test(faq.ph[faq.i + 2])) txt += " " + faq.ph[faq.i + 2];
       var autres = trouves.filter(function (o) { return o.e.p !== faq.e.p; }).slice(0, 2).map(function (o) { return o.e; });
-      return { e: faq.e, extrait: nettoyer(txt), terme: ts.slice().sort(function (a, b) { return idf[b] - idf[a]; })[0], aussi: autres, mot: mot };
+      return { e: faq.e, extrait: nettoyer(txt), terme: ts.slice().sort(function (a, b) { return idf[b] - idf[a]; })[0], aussi: autres, mot: mot, mode: "faq" };
     }
     /* Il faut que le passage contienne l'essentiel de la question (au moins 2 mots sur 3). */
     var assez = !!best;
@@ -331,6 +339,7 @@
     var r = { mot: mot, aussi: [] };
     if (assez) {
       r.e = best.e;
+      r.mode = best.e.s && ts.some(function (t) { return compte(t, best.e._s); }) ? "section" : (!best.e.s ? "intro" : "");
       r.extrait = extrait(best.e, ts);
       r.terme = ts.filter(function (t) { return compte(t, best.e._x); }).sort(function (a, b) { return idf[b] - idf[a]; })[0] || "";
       var pages = {}; pages[best.e.p] = 1;
@@ -918,7 +927,12 @@
     if (r.texte) return esc(r.texte);
     var h = "";
     if (r.e) {
-      h += '<small class="tata-source">' + esc(T.dapres) + " " + esc(titrePage(r.e)) + " :</small>" +
+      /* l'entrée de la réponse suit la question : FAQ, titre de section qui reprend ses mots, ou page */
+      var tete = r.mode === "faq" ? (EN ? "This question is answered on the page " + r.e.t + ":" : "Cette question a sa réponse sur la page " + r.e.t + " :")
+        : r.mode === "section" ? (EN ? "About “" + r.e.s + "”, the page " + r.e.t + " says:" : "Sur « " + r.e.s + " », la page " + r.e.t + " dit :")
+        : r.mode === "intro" ? (EN ? "The page " + r.e.t + " says:" : "La page " + r.e.t + " dit :")
+        : T.dapres + " " + titrePage(r.e) + (EN ? ":" : " :");
+      h += '<small class="tata-source">' + esc(tete) + "</small>" +
         "<q>" + esc(r.extrait) + "</q>" +
         '<a class="tata-lien" href="' + esc(lien(r.e, r.terme)) + '">→ ' + esc(T.lire) + " " + esc(r.e.t) + "</a>";
       if (r.aussi.length) h += '<small class="tata-aussi">' + esc(T.aussi) + " " +
@@ -1107,7 +1121,7 @@
         return { html: pasTrouve(), type: "rien" };
       }
       return { e: r.e ? { p: r.e.p, t: r.e.t, s: r.e.s, a: r.e.a } : null, extrait: r.extrait, terme: r.terme,
-        aussi: r.aussi.map(function (e) { return { p: e.p, t: e.t, s: e.s, a: e.a }; }), mot: r.mot ? { m: r.mot.m, s: r.mot.s } : null };
+        aussi: r.aussi.map(function (e) { return { p: e.p, t: e.t, s: e.s, a: e.a }; }), mot: r.mot ? { m: r.mot.m, s: r.mot.s } : null, mode: r.mode || "" };
     }
   }
   function demander(q) {

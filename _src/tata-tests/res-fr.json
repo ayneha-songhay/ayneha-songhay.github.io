@@ -1926,5 +1926,37 @@
   "ok": true,
   "s": "Le créateur",
   "x": "AYNEHA a été conçu et créé par Mahamadou Issiaka MAIGA , dit MAIGUS , créateur de l'écriture AYNEHA, originair"
+ },
+ {
+  "q": "les lettres muettes",
+  "att": "alphabet.html",
+  "got": "alphabet.html",
+  "ok": true,
+  "s": "L'accent muet",
+  "x": "Un petit L renversé sous la consonne. Il marque une consonne qui n'est pas suivie directement d'une voyelle : "
+ },
+ {
+  "q": "consonne muette",
+  "att": "alphabet.html",
+  "got": "alphabet.html",
+  "ok": true,
+  "s": "L'accent muet",
+  "x": "Un petit L renversé sous la consonne. Il marque une consonne qui n'est pas suivie directement d'une voyelle : "
+ },
+ {
+  "q": "l'accent ouvert",
+  "att": "alphabet.html",
+  "got": "alphabet.html",
+  "ok": true,
+  "s": "L'accent ouvert",
+  "x": "Il donne ɛ (è) et ɔ (o ouvert, comme dans « porte »)."
+ },
+ {
+  "q": "voyelle nasale",
+  "att": "alphabet.html",
+  "got": "alphabet.html",
+  "ok": true,
+  "s": "L'accent nasalisé",
+  "x": "Deux points couchés au-dessus de la voyelle. Il donne ã, ẽ, ĩ, õ, ũ : la voyelle passe par le nez."
  }
 ]
