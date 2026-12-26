@@ -1,5 +1,5 @@
 {
-  "version": "20261226102505",
+  "version": "20261226110515",
   "files": [
     "404.html",
     "alphabet.html",
@@ -340,7 +340,7 @@
     "apprendre.html": "eb086320aeb2fe762593",
     "apropos.html": "5efb45430359b8edf34b",
     "assets/css/horloge.css": "1b62595caf6ce58071d3",
-    "assets/css/site.css": "9f182053c8662f89a5a6",
+    "assets/css/site.css": "2b1033fbffd27014bab2",
     "assets/data/du-jour.json": "b8778fc9e9bd66f47595",
     "assets/data/recherche-en.json": "e08b7249e431725f0a05",
     "assets/data/recherche-fr.json": "fdeed2661a72bf585f5d",
@@ -521,7 +521,7 @@
     "assets/js/quiz.js": "d4d211128d07db235d0c",
     "assets/js/recherche.js": "a3b6a645ed7ccb21c12a",
     "assets/js/site.js": "e70a2447aba309de3a2d",
-    "assets/js/tata.js": "5b67743a12a8aeddcf01",
+    "assets/js/tata.js": "f876d58b13b2728c919b",
     "assets/js/transcripteur.js": "f1a3d94969c71a7c4a54",
     "assets/petition-partage.png": "473c04efd1435fade436",
     "assets/petition-qr.png": "fb804b0af049e6d44806",

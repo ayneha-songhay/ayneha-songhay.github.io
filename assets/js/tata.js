@@ -121,6 +121,10 @@
       trouves.push({ e: e, sc: sc, vus: vus });
     });
     trouves.sort(function (a, b) { return b.sc - a.sc; });
+    /* Les mots de la question doivent être proches les uns des autres dans le passage,
+       sinon ce n'est pas une vraie réponse (mots éparpillés dans une longue liste). */
+    var besoin = Math.ceil(ts.length * 0.6);
+    trouves = trouves.slice(0, 25).filter(function (o) { return proches(o.e, ts) >= besoin; });
     var mot = null;
     ts.forEach(function (t) { d.mots.forEach(function (m) { if (!mot && m._m === t) mot = m; }); });
     var best = trouves[0];
@@ -140,6 +144,26 @@
       }
     }
     return r;
+  }
+
+  function proches(e, ts) {
+    var fixes = 0, pos = [];
+    ts.forEach(function (t, k) {
+      if (compte(t, e._t) || compte(t, e._s)) { fixes++; return; }
+      var i = e._x.indexOf(t);
+      while (i > -1) {
+        if (i === 0 || !/[a-z0-9]/.test(e._x.charAt(i - 1))) pos.push([i, k]);
+        i = e._x.indexOf(t, i + t.length);
+      }
+    });
+    pos.sort(function (a, b) { return a[0] - b[0]; });
+    var max = 0;
+    for (var a = 0; a < pos.length; a++) {
+      var vus = {}, n = 0;
+      for (var b = a; b < pos.length && pos[b][0] - pos[a][0] <= 220; b++) if (!vus[pos[b][1]]) { vus[pos[b][1]] = 1; n++; }
+      if (n > max) max = n;
+    }
+    return fixes + max;
   }
 
   /* La ou les phrases du passage qui répondent le mieux. */
@@ -174,6 +198,66 @@
       txt = morceau;
     }
     return txt;
+  }
+
+  /* ---------- Chiffres des téléchargements (assets/data/telechargements.json) ---------- */
+  var STATS = null;
+  function chargerStats() {
+    if (STATS) return Promise.resolve(STATS);
+    return fetch(BASE + "assets/data/telechargements.json", { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) { STATS = d; return d; });
+  }
+  function questionChiffres(q) {
+    var n = norm(q);
+    if (!/(telecharg|download)/.test(n)) return null;
+    var sens = /(moins|least|fewest|derniere|dernier|faible)/.test(n) ? "moins" : /(plus|most|premiere|meilleur|populaire|popular|best)/.test(n) ? "plus" : "";
+    var total = /(total|en tout|au total|altogether|overall|toutes|all)/.test(n);
+    var app = null;
+    if (STATS) Object.keys(STATS.applications).forEach(function (k) {
+      var court = k.replace(/^ayneha-/, "");
+      if (new RegExp("\\b" + court + "\\b").test(n)) app = k;
+    });
+    if (!sens && !total && !app && !/(combien|how many|chiffre|nombre|number|classement|ranking)/.test(n)) return null;
+    return { sens: sens, total: total, app: app };
+  }
+  function dateTexte(iso) {
+    var p = (iso || "").split("-"); if (p.length !== 3) return iso || "";
+    var mois = EN ? ["January","February","March","April","May","June","July","August","September","October","November","December"]
+      : ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+    return EN ? mois[+p[1] - 1] + " " + (+p[2]) + ", " + p[0] : (+p[2] === 1 ? "1er" : +p[2]) + " " + mois[+p[1] - 1] + " " + p[0];
+  }
+  function nomApp(k, d) {
+    var nom = null;
+    if (d) d.pages.forEach(function (e) { if (!nom && e.p === k + ".html") nom = e.t; });
+    return nom || k.replace(/(^|-)(\w)/g, function (m, a, b) { return (a ? " " : "") + b.toUpperCase(); }).replace(/^Ayneha/, "AYNEHA");
+  }
+  function repondreChiffres(c, st, d) {
+    var fois = function (x) { return x.toLocaleString(EN ? "en" : "fr-FR") + (EN ? (x > 1 ? " times" : " time") : " fois"); };
+    var apps = Object.keys(st.applications).map(function (k) { var a = st.applications[k]; return { k: k, nom: nomApp(k, d), n: a.total || 0, depuis: a.depuis }; });
+    apps.sort(function (a, b) { return c.sens === "moins" ? a.n - b.n : b.n - a.n; });
+    var h = '<small class="tata-source">' + esc(EN ? "Downloads from this site, figures of " + dateTexte(st.maj) + ":" : "Téléchargements depuis ce site, chiffres du " + dateTexte(st.maj) + " :") + "</small>";
+    if (c.app) {
+      var a = apps.filter(function (x) { return x.k === c.app; })[0];
+      h += "<p>" + esc(EN ? a.nom + " has been downloaded " + fois(a.n) + " since " + dateTexte(a.depuis) + "."
+        : a.nom + " a été téléchargée " + fois(a.n) + " depuis le " + dateTexte(a.depuis) + ".") + "</p>";
+    } else if (c.sens) {
+      var v = apps[0].n, egaux = apps.filter(function (x) { return x.n === v; });
+      var noms = egaux.map(function (x) { return x.nom; }).join(EN ? " and " : " et ");
+      h += "<p>" + esc(c.sens === "moins"
+        ? (EN ? (egaux.length > 1 ? "The least downloaded: " : "The least downloaded: ") + noms + " (" + fois(v) + (egaux.length > 1 ? " each" : "") + ")."
+              : (egaux.length > 1 ? "Les moins téléchargées : " : "La moins téléchargée : ") + noms + " (" + fois(v) + (egaux.length > 1 ? " chacune" : "") + ").")
+        : (EN ? "The most downloaded: " + noms + " (" + fois(v) + (egaux.length > 1 ? " each" : "") + ")."
+              : (egaux.length > 1 ? "Les plus téléchargées : " : "La plus téléchargée : ") + noms + " (" + fois(v) + (egaux.length > 1 ? " chacune" : "") + ").")) + "</p>";
+    } else {
+      h += "<p>" + esc(EN ? "In all, the apps have been downloaded " + fois(st.total) + "." : "En tout, les applications ont été téléchargées " + fois(st.total) + ".") + "</p>";
+    }
+    h += '<ol class="tata-liste">' + apps.map(function (x) {
+      return "<li" + (x.k === c.app ? ' class="tata-ici"' : "") + "><span>" + esc(x.nom) + "</span><b>" + esc(fois(x.n)) + "</b><small>" +
+        esc(EN ? "since " + dateTexte(x.depuis) : "depuis le " + dateTexte(x.depuis)) + "</small></li>";
+    }).join("") + "</ol>" +
+      '<a class="tata-lien" href="' + esc(BASE + "applications.html") + '">→ ' + esc(EN ? "Read on the page The AYNEHA apps" : "Lire sur la page Les applications AYNEHA") + "</a>";
+    return h;
   }
 
   function lien(e, terme) {
@@ -255,14 +339,24 @@
       fil.scrollTop = fil.scrollHeight;
     };
     if (simple) { setTimeout(function () { fini(simple); }, 250); return; }
-    charger().then(function (d) {
+    var c0 = questionChiffres(q);
+    if (c0 || /(telecharg|download)/.test(norm(q))) {
+      Promise.all([charger(), chargerStats()]).then(function (v) {
+        var c = questionChiffres(q);
+        if (c) { setTimeout(function () { fini({ html: repondreChiffres(c, v[1], v[0]) }); }, 300); return; }
+        suite(v[0]);
+      }).catch(function () { charger().then(suite).catch(function () { att.innerHTML = esc(T.charge); }); });
+      return;
+    }
+    charger().then(suite).catch(function () { att.innerHTML = esc(T.charge); });
+    function suite(d) {
       var r = repondre(q, d);
       if (!r) r = { texte: T.court };
       else if (r.rien) r = { texte: T.rien };
       else r = { e: r.e ? { p: r.e.p, t: r.e.t, s: r.e.s, a: r.e.a } : null, extrait: r.extrait, terme: r.terme,
         aussi: r.aussi.map(function (e) { return { p: e.p, t: e.t, s: e.s, a: e.a }; }), mot: r.mot ? { m: r.mot.m, s: r.mot.s } : null };
       setTimeout(function () { fini(r); }, 300);
-    }).catch(function () { att.innerHTML = esc(T.charge); });
+    }
   }
 
   function ouvrir() {
