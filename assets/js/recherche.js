@@ -184,12 +184,15 @@
         zone.innerHTML = "";
         return;
       }
-      statut.textContent = T.occ(total) + " · " + T.pages(res.pages.length) + (res.mots.length ? " · " + res.mots.length + (EN ? " glossary words" : " mots du lexique") : "");
+      var parts = [];
+      if (res.pages.length) parts.push(T.occ(total), T.pages(res.pages.length));
+      if (res.mots.length) parts.push(res.mots.length + (EN ? (res.mots.length > 1 ? " glossary words" : " glossary word") : (res.mots.length > 1 ? " mots du lexique" : " mot du lexique")));
+      statut.textContent = parts.join(" · ");
       var h = "";
       if (res.mots.length) {
         h += '<section class="rech-page"><h3 class="rech-groupe">' + T.mots + ' <span>' + res.mots.length + '</span></h3><ul class="rech-mots">';
         res.mots.slice(0, 40).forEach(function (m, i) {
-          h += '<li' + (i >= 8 ? ' class="rech-cache"' : "") + '><a href="lexique.html?q=' + encodeURIComponent(m.m) + '"><b>' + surligner(m.m, res.termes) + '</b> <span class="ay">' + (window.Ayneha && Ayneha.transcribe ? esc(Ayneha.transcribe(m.m)) : "") + '</span><small>' + surligner(m.s, res.termes) + '</small></a></li>';
+          h += '<li' + (i >= 8 ? ' class="rech-cache"' : "") + '><a href="lexique.html?q=' + encodeURIComponent(m.m) + '"><b>' + surligner(m.m, res.termes) + '</b> <span class="ay">' + (window.Ayneha && Ayneha.transcribe ? esc(Ayneha.transcribe(m.m).text) : "") + '</span><small>' + surligner(m.s, res.termes) + '</small></a></li>';
         });
         h += "</ul>" + (res.mots.length > 8 ? '<button type="button" class="rech-tout" data-tout>' + T.tout + " (" + Math.min(40, res.mots.length) + ")</button>" : "") + "</section>";
       }

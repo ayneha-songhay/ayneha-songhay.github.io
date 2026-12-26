@@ -635,6 +635,16 @@ PORTES_EN = [
 ]
 
 
+def rendu_du_jour(en=False):
+    """Lettre et mot du jour : remplis par site.js à partir de assets/data/du-jour.json."""
+    t = ("Letter of the day", "Word of the day", "See its card", "In the glossary") if en else \
+        ("La lettre du jour", "Le mot du jour", "Voir sa fiche", "Dans le lexique")
+    return f"""<div class="du-jour" hidden>
+      <a class="jour-carte" data-jour-lettre href="alphabet.html"><span class="jour-titre">{t[0]}</span><span class="ay jour-glyphe"></span><span class="jour-info"><strong></strong><small></small></span><span class="jour-lien">{t[2]} →</span></a>
+      <a class="jour-carte" data-jour-mot href="lexique.html"><span class="jour-titre">{t[1]}</span><span class="ay jour-glyphe"></span><span class="jour-info"><strong></strong><small></small></span><span class="jour-lien">{t[3]} →</span></a>
+    </div>"""
+
+
 def carte_installer(en=False):
     """Carte « Installer AYNEHA » : cachée par défaut, montrée par site.js quand l'appareil le permet."""
     if en:
@@ -657,8 +667,10 @@ def rendu_portes(en=False):
   <div class="wrap">
     <h2 id="portes-titre" class="portes-titre">{titre}</h2>
     <p class="reprendre" hidden><span>{reprendre}</span> <a href="#"></a></p>
+    <div class="nouveautes" hidden><strong>{"New since your last visit" if en else "Nouveau depuis votre dernière visite"}</strong><ul></ul></div>
     <div class="portes">{"".join(cartes)}</div>
     {carte_installer(en)}
+    {rendu_du_jour(en)}
   </div>
 </section>'''
 
@@ -1058,6 +1070,34 @@ def alias_hors_du_site():
                     print("alias remplacé :", os.path.relpath(chemin, RACINE))
 
 
+# ---------------------------------------------------------------- lettre et mot du jour (accueil)
+def ecrire_du_jour():
+    """assets/data/du-jour.json : les 27 lettres et 366 mots du lexique (un par jour de l'année),
+    choisis une fois pour toutes dans l'ordre d'une empreinte : la page n'a pas à charger tout le lexique.
+    Les mots viennent tous de _src/lexique.py (rien n'est inventé)."""
+    import hashlib
+    mots = [m for m in LEXIQUE.MOTS if " " not in m[0].strip() and 2 < len(m[0]) <= 10]
+    mots.sort(key=lambda m: hashlib.sha1(m[0].encode("utf-8")).hexdigest())
+    choix = [{"l": m[0], "fr": m[1], "en": m[2]} for m in mots[:366]]
+    lettres = []
+    for L in G.LETTERS:
+        label, son, epel, lat = G.INFO[L]
+        lettres.append({"id": L, "nom": label, "g": chr(G.CP[L]), "son": son, "son_en": SON_EN.get(L, son)})
+    # Nouveautés des applications (arrivée sur le site, nouvelle version), pour « Nouveau depuis votre dernière visite »
+    nouveautes = []
+    for a in APPS.APPS:
+        nom = a["nom"]
+        d = a.get("en_ligne") or a.get("depuis")
+        if d:
+            nouveautes.append({"d": d, "u": a["id"] + ".html", "fr": f"{nom} arrive sur le site", "en": f"{nom} arrives on the website"})
+        if a.get("date_maj") and a.get("date_maj") != d and a.get("version"):
+            v = a["version"]
+            nouveautes.append({"d": a["date_maj"], "u": a["id"] + ".html", "fr": f"{nom} passe en version {v}", "en": f"{nom} is now version {v}"})
+    nouveautes.sort(key=lambda x: x["d"], reverse=True)
+    with open(os.path.join(RACINE, "assets", "data", "du-jour.json"), "w", encoding="utf-8") as fh:
+        json.dump({"lettres": lettres, "mots": choix, "nouveautes": nouveautes[:30]}, fh, ensure_ascii=False, separators=(",", ":"))
+
+
 # ---------------------------------------------------------------- PWA (refonte 2026-12)
 # Le site entier s'installe comme une application (Android, iPhone, ordinateur) et reste lisible sans
 # connexion. site.webmanifest et sw.js ne sont pas dans manifest.json (celui de AYNEHA Home).
@@ -1182,6 +1222,7 @@ def main():
     pages_index = [f for f in os.listdir(RACINE) if f.endswith(".html")]
     pages_index += ["en/" + f for f in os.listdir(os.path.join(RACINE, "en")) if f.endswith(".html")]
     RECHERCHE.ecrire_index(RACINE, pages_index, LEXIQUE)
+    ecrire_du_jour()
 
     # robots.txt et sitemap.xml : aident les moteurs de recherche à trouver toutes les pages.
     pages_site = sorted(

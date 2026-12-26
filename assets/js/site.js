@@ -39,6 +39,17 @@
   /* Sur téléphone, le groupe de la page en cours est déjà ouvert dans le menu. */
   if (!large()) { var actif = document.querySelector(".nav-racine > li.actif > .nav-groupe"); if (actif) actif.open = true; }
 
+  /* Date de la visite précédente (gardée sur cet appareil seulement), pour « Nouveau depuis votre dernière visite » */
+  var visitePrec = "";
+  try {
+    if (!sessionStorage.getItem("ayneha-session")) {
+      sessionStorage.setItem("ayneha-prec", localStorage.getItem("ayneha-visite") || "");
+      sessionStorage.setItem("ayneha-session", "1");
+      localStorage.setItem("ayneha-visite", new Date().toISOString().slice(0, 10));
+    }
+    visitePrec = sessionStorage.getItem("ayneha-prec") || "";
+  } catch (e) { /* stockage indisponible */ }
+
   /* « Reprendre où vous en étiez » : le site retient la dernière page lue, sur cet appareil seulement. */
   try {
     var chemin = location.pathname.split("/").pop() || "index.html";
@@ -212,6 +223,41 @@
 
   /* Raccourci « Rechercher » de l'application installée (index.html?rechercher=1) */
   if (/[?&]rechercher=1/.test(location.search)) setTimeout(function () { if (window.AYNEHA_RECHERCHE) window.AYNEHA_RECHERCHE.ouvrir(); }, 200);
+
+  /* Lettre et mot du jour (accueil) : le même pour tout le monde, il change chaque jour. */
+  var duJour = document.querySelector(".du-jour");
+  if (duJour && window.fetch) {
+    fetch(baseSite + "assets/data/du-jour.json").then(function (r) { return r.json(); }).then(function (d) {
+      var maintenant = new Date(), debut = new Date(maintenant.getFullYear(), 0, 0);
+      var jour = Math.floor((maintenant - debut) / 864e5);
+      var L = d.lettres[jour % d.lettres.length], M = d.mots[jour % d.mots.length];
+      var cl = duJour.querySelector("[data-jour-lettre]"), cm = duJour.querySelector("[data-jour-mot]");
+      cl.href = "alphabet.html#lettre-" + L.id;
+      cl.querySelector(".jour-glyphe").textContent = L.g;
+      cl.querySelector(".jour-glyphe").setAttribute("aria-label", L.nom);
+      cl.querySelector("strong").textContent = L.nom;
+      cl.querySelector("small").textContent = EN_S ? L.son_en : L.son;
+      cm.href = "lexique.html?q=" + encodeURIComponent(M.l);
+      var g = cm.querySelector(".jour-glyphe");
+      g.textContent = window.Ayneha ? window.Ayneha.transcribe(M.l).text : "";
+      g.setAttribute("aria-label", M.l);
+      cm.querySelector("strong").textContent = M.l;
+      cm.querySelector("small").textContent = EN_S ? M.en : M.fr;
+      duJour.hidden = false;
+      var boiteN = document.querySelector(".nouveautes");
+      if (boiteN && visitePrec && d.nouveautes) {
+        var neufs = d.nouveautes.filter(function (x) { return x.d > visitePrec; }).slice(0, 5);
+        if (neufs.length) {
+          var ul = boiteN.querySelector("ul");
+          neufs.forEach(function (x) {
+            var li = document.createElement("li"), a = document.createElement("a");
+            a.href = x.u; a.textContent = EN_S ? x.en : x.fr; li.appendChild(a); ul.appendChild(li);
+          });
+          boiteN.hidden = false;
+        }
+      }
+    }).catch(function () { /* sans données : la carte reste cachée */ });
+  }
 
   var haut = document.querySelector(".haut-page");
   if (haut) {

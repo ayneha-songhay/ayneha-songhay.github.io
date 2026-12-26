@@ -1005,3 +1005,22 @@ main [id] { scroll-margin-top: 124px; }
 .toast-fermer { background: none; border: 0; color: var(--texte-doux); font-size: 1rem; cursor: pointer; padding: 6px; }
 .hors-ligne-liste { columns: 2 220px; }
 .hors-ligne-liste li { text-transform: capitalize; }
+
+/* ---------- Accueil : lettre et mot du jour ---------- */
+.du-jour { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+.du-jour[hidden] { display: none; }
+.jour-carte { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto 1fr auto; column-gap: 16px; align-items: center; padding: 14px 18px; border-radius: 18px; background: var(--sable); color: var(--encre); text-decoration: none; transition: transform .15s; }
+.jour-carte:hover { transform: translateY(-2px); color: var(--encre); }
+.jour-titre { grid-column: 1 / -1; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: #B24E0B; }
+.jour-glyphe { grid-row: 2 / 4; font-size: 3.2rem; line-height: 1.2; color: var(--encre); min-width: 1.2em; text-align: center; }
+.jour-info strong { display: block; font-size: 1.15rem; color: var(--encre); }
+.jour-info small { display: block; color: #5A6378; font-size: .9rem; line-height: 1.35; }
+.jour-lien { font-size: .85rem; font-weight: 600; color: #B24E0B; }
+@media (max-width: 640px) { .du-jour { grid-template-columns: 1fr; gap: 10px; } .jour-glyphe { font-size: 2.6rem; } }
+.jour-glyphe { white-space: nowrap; }
+[data-jour-lettre] .jour-glyphe { font-size: 3.6rem; }
+.nouveautes { margin: 0 0 14px; padding: 10px 14px; border-radius: 14px; background: rgba(62,154,114,.12); border: 1px dashed var(--doum); }
+.nouveautes[hidden] { display: none; }
+.nouveautes strong { font-size: .9rem; }
+.nouveautes ul { margin: 6px 0 0; padding-left: 1.1em; font-size: .93rem; }
+.nouveautes li { margin: 2px 0; }
