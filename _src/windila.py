@@ -75,7 +75,8 @@ def ecritures():
         if len(parts) < 4:
             continue
         pays_txt, typ, uni = parts[-4], parts[-3], parts[-2]
-        pays = [p for p in OUEST if p in pays_txt]
+        # mot entier : « Niger » ne doit pas trouver « Nigeria », ni « Guinée » « Guinée-Bissau »
+        pays = [p for p in OUEST if re.search(r"(?<![\w-])" + re.escape(p) + r"(?![\w-])", pays_txt)]
         if not pays and ("Afrique de l'Ouest" in pays_txt or "Sahel" in pays_txt):
             pays = ["Afrique de l'Ouest" if "Afrique de l'Ouest" in pays_txt else "Sahel"]
         if "Cameroun" in pays_txt and slug in GARDER:
