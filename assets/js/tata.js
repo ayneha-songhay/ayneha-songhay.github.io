@@ -21,7 +21,8 @@
     salut: "Hello! Ask me your question about AYNEHA.",
     merci: "You are welcome.",
     court: "Ask me a question with at least one word, for example: “How are tones written?”",
-    lexique: "In the glossary:", charge: "Tata could not read the site index. Please try again."
+    lexique: "In the glossary:", charge: "Tata could not read the site index. Please try again.",
+    moi: "My name is Tata. It is the nickname of the mother of the creator of AYNEHA, Mahamadou Issiaka MAIGA (MAIGUS): this name pays tribute to her. I answer your questions with what is written on the site."
   } : {
     sous: "l'assistante AYNEHA - répond avec le site",
     ouvrir: "Poser une question à Tata, l'assistante AYNEHA", fermer: "Fermer", effacer: "Effacer la conversation",
@@ -33,7 +34,8 @@
     salut: "Bonjour ! Posez-moi votre question sur AYNEHA.",
     merci: "Avec plaisir.",
     court: "Posez-moi une question avec au moins un mot, par exemple : « Comment écrire les tons ? »",
-    lexique: "Dans le lexique :", charge: "Tata n'a pas pu lire l'index du site. Réessayez."
+    lexique: "Dans le lexique :", charge: "Tata n'a pas pu lire l'index du site. Réessayez.",
+    moi: "Je m'appelle Tata. C'est le surnom de la mère du créateur de AYNEHA, Mahamadou Issiaka MAIGA (MAIGUS) : ce nom lui rend hommage. Je réponds à vos questions avec ce qui est écrit sur le site."
   };
   var src = (document.currentScript && document.currentScript.src) || "";
   var BASE = src.indexOf("assets/js/tata.js") > -1 ? src.split("assets/js/tata.js")[0] : "";
@@ -41,8 +43,8 @@
 
   /* Mots trop courants pour aider à trouver une réponse. */
   var VIDES = (EN
-    ? "a an the of to in on at for from by with and or is are was were be been it its this that these those what which who whom whose how why when where can could do does did i you we they he she my your our their me us them there here as about into than then so if not no yes will would should may might have has had get got any some all much many more most please tell know want need write written use used ayneha"
-    : "a au aux le la les l un une des de du d et ou est sont ce cet cette ces c ca que qu qui quoi quel quelle quels quelles comment pourquoi combien ou quand est il elle on je j tu vous nous ils elles mon ma mes ta tes son sa ses notre nos votre vos leur leurs sur pour par avec dans en pas ne n plus y se s me m te t lui faire fait peut peux puis dois doit faut avoir etre ai as avez a-t-il t-il t-elle svp sil plait stp kel kelle koi ki ke pk pq cmt dire dites savoir veux voudrais aimerais trouver trouve ecrire ecrit utiliser utilise besoin est-ce qu-est-ce n-est-ce quoi ayneha y-a-t-il ya"
+    ? "a an the of to in on at for from by with and or is are was were be been it its this that these those what which who whom whose how why when where can could do does did i you we they he she my your our their me us them there here as about into than then so if not no yes will would should may might have has had get got any some all much many more most please tell know want need but so also really very just write written use used ayneha"
+    : "a au aux le la les l un une des de du d et ou est sont ce cet cette ces c ca que qu qui quoi quel quelle quels quelles comment pourquoi combien ou quand est il elle on je j tu vous nous ils elles mon ma mes ta tes son sa ses notre nos votre vos leur leurs sur pour par avec dans en pas ne n plus y se s me m te t lui faire fait peut peux puis dois doit faut avoir etre ai as avez a-t-il t-il t-elle svp sil plait mais donc alors aussi encore bien tres vraiment juste stp kel kelle koi ki ke pk pq cmt dire dites savoir veux voudrais aimerais trouver trouve ecrire ecrit utiliser utilise besoin est-ce qu-est-ce n-est-ce quoi ayneha y-a-t-il ya"
   ).split(" ");
   var SANS = {}; VIDES.forEach(function (m) { SANS[m] = 1; });
 
@@ -375,6 +377,28 @@
     return v[n];
   }
 
+  /* ---------- Questions sur Tata elle-même et sur le créateur ---------- */
+  function intention(q) {
+    var n = norm(q).replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim(), mots = n.split(" ");
+    var proche = function (cible, tol) { return mots.some(function (w) { return w.length >= 5 && w.charAt(0) === cible.charAt(0) && distance(w, cible) <= tol; }); };
+    /* « qui es-tu ? », « c'est qui Tata ? », « pourquoi Tata ? », « who are you? » */
+    var tata = mots.some(function (w) { return w === "tata" || (w.length === 4 && distance(w, "tata") <= 1 && /^t/.test(w)); });
+    if (/\b(qui es tu|tu es qui|t es qui|qui etes vous|vous etes qui|ton nom|tu t appelles|comment tu t appelles|who are you|what is your name|your name)\b/.test(n)
+      || (tata && (mots.length <= 2 || /\b(qui|quoi|koi|ki|pourquoi|pk|nom|signifie|veut dire|who|what|why|name|mean)\b/.test(n)))) return "tata";
+    /* le créateur : son nom complet ou MAIGUS, même mal écrit, ou « qui a créé AYNEHA ? » */
+    if (proche("maigus", 2) || proche("maiga", 1) || proche("mahamadou", 2) || proche("issiaka", 2)
+      || /\b(createur|creatrice|concepteur|inventeur|auteur|creator|inventor|author|designer)\b/.test(n)
+      || /\b(qui|ki|who)\b.*\b(cree|creer|invente|concu|fait|created|invented|made|designed)\b/.test(n)) return "createur";
+    return null;
+  }
+  function repondreCreateur(d) {
+    var e = null;
+    d.pages.forEach(function (x) { if (!e && x.p === "apropos.html" && /^(le createur|the creator)$/.test(norm(x.s))) e = x; });
+    if (!e) return null;
+    var ph = e.x.split(/(?<=[.!?])\s+/);
+    return { e: { p: e.p, t: e.t, s: e.s, a: e.a }, extrait: ph.slice(0, 3).join(" "), terme: "MAIGUS", aussi: [], mot: null };
+  }
+
   function lien(e, terme) {
     return BASE + e.p + (terme ? "?trouver=" + encodeURIComponent(terme) : "") + (e.a ? "#" + e.a : "");
   }
@@ -454,6 +478,15 @@
       fil.scrollTop = fil.scrollHeight;
     };
     if (simple) { setTimeout(function () { fini(simple); }, 250); return; }
+    var qui = intention(q);
+    if (qui === "tata") { setTimeout(function () { fini({ texte: T.moi }); }, 250); return; }
+    if (qui === "createur") {
+      charger().then(function (d) {
+        var r = repondreCreateur(d);
+        if (r) setTimeout(function () { fini(r); }, 300); else suite(d);
+      }).catch(function () { att.innerHTML = esc(T.charge); });
+      return;
+    }
     var c0 = questionChiffres(q);
     if (c0 || /(telecharg|download)/.test(norm(q))) {
       Promise.all([charger(), chargerStats()]).then(function (v) {
