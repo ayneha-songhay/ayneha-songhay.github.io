@@ -42,7 +42,7 @@
   /* Mots trop courants pour aider à trouver une réponse. */
   var VIDES = (EN
     ? "a an the of to in on at for from by with and or is are was were be been it its this that these those what which who whom whose how why when where can could do does did i you we they he she my your our their me us them there here as about into than then so if not no yes will would should may might have has had get got any some all much many more most please tell know want need write written use used ayneha"
-    : "a au aux le la les l un une des de du d et ou est sont ce cet cette ces c ca que qu qui quoi quel quelle quels quelles comment pourquoi combien ou quand est il elle on je j tu vous nous ils elles mon ma mes ton ta tes son sa ses notre nos votre vos leur leurs sur pour par avec dans en pas ne n plus y se s me m te t lui faire fait peut peux puis dois doit faut avoir etre ai as avez a-t-il t-il t-elle svp sil plait dire dites savoir veux voudrais aimerais trouver trouve ecrire ecrit utiliser utilise besoin est-ce qu-est-ce n-est-ce quoi ayneha y-a-t-il ya"
+    : "a au aux le la les l un une des de du d et ou est sont ce cet cette ces c ca que qu qui quoi quel quelle quels quelles comment pourquoi combien ou quand est il elle on je j tu vous nous ils elles mon ma mes ta tes son sa ses notre nos votre vos leur leurs sur pour par avec dans en pas ne n plus y se s me m te t lui faire fait peut peux puis dois doit faut avoir etre ai as avez a-t-il t-il t-elle svp sil plait stp kel kelle koi ki ke pk pq cmt dire dites savoir veux voudrais aimerais trouver trouve ecrire ecrit utiliser utilise besoin est-ce qu-est-ce n-est-ce quoi ayneha y-a-t-il ya"
   ).split(" ");
   var SANS = {}; VIDES.forEach(function (m) { SANS[m] = 1; });
 
@@ -54,15 +54,33 @@
   }
   /* Quelques mots de la question dits autrement sur le site. */
   var AUTRE = EN
-    ? { cost: "free", costs: "free", price: "free", pay: "free", paid: "free", charge: "free" }
-    : { coute: "gratuit", coutent: "gratuit", cout: "gratuit", prix: "gratuit", payant: "gratuit", payante: "gratuit", payer: "gratuit", gratuite: "gratuit" };
+    ? { u: "you", ur: "your", r: "are", pls: "please", plz: "please", app: "application", apps: "application",
+        cost: "free", costs: "free", price: "free", pay: "free", paid: "free", charge: "free" }
+    : { kel: "quel", kelle: "quelle", koi: "quoi", ki: "qui", ke: "que", pk: "pourquoi", pq: "pourquoi", cmt: "comment", cmnt: "comment",
+        stp: "svp", appli: "application", applis: "application", app: "application", apps: "application",
+        coute: "gratuit", coutent: "gratuit", cout: "gratuit", prix: "gratuit", payant: "gratuit", payante: "gratuit", payer: "gratuit", gratuite: "gratuit" };
+  /* Racine d'un mot : « téléchargée », « téléchargés », « télécharger » donnent « telecharg ». */
+  function racine(m) {
+    if (/^\d+$/.test(m)) return m;
+    var fins = EN ? ["ings", "ing", "ies", "ed", "es", "s"] : ["ements", "ement", "ations", "ation", "ees", "ee", "es", "er", "ez", "ent", "e", "s", "x"];
+    for (var i = 0; i < fins.length; i++) {
+      var f = fins[i];
+      if (m.length - f.length >= 4 && m.slice(-f.length) === f) return m.slice(0, -f.length);
+    }
+    if (m.length === 4 && /s$/.test(m)) return m.slice(0, 3);
+    return m;
+  }
+  var SANS_R = null;
   function termes(q) {
+    if (!SANS_R) { SANS_R = {}; VIDES.forEach(function (m) { if (m.length > 4) SANS_R[racine(m)] = 1; }); }
     var vus = {}, out = [];
     norm(q).split(/[^a-z0-9\u00e0-\u024f-]+/).forEach(function (m) {
       m = m.replace(/^-+|-+$/g, "");
       if (m.length < 2 || SANS[m]) return;
       if (AUTRE[m]) m = AUTRE[m];
-      if (m.length > 4) m = m.replace(/(s|x)$/, ""); /* pluriels : « lettres » trouve « lettre » */
+      if (SANS[m]) return;
+      m = racine(m);
+      if (SANS_R[m]) return; /* pluriels : « lettres » trouve « lettre » */
       if (!vus[m]) { vus[m] = 1; out.push(m); }
     });
     return out;
@@ -93,8 +111,24 @@
     return chargement;
   }
 
+  /* Fautes de frappe : un mot que le site ne connaît pas est remplacé par le mot du site le plus proche. */
+  function corriger(t, d) {
+    if (!d._vocab) {
+      var v = {};
+      d.pages.forEach(function (e) { (e._t + " " + e._s + " " + e._x).split(/[^a-z0-9]+/).forEach(function (w) { if (w.length > 3) v[w] = 1; }); });
+      d._vocab = Object.keys(v);
+    }
+    if (t.length < 4 || /^\d+$/.test(t) || d._vocab.some(function (w) { return w.indexOf(t) === 0; })) return t;
+    var max = t.length >= 7 ? 2 : 1, best = null, bd = 9;
+    d._vocab.forEach(function (w) {
+      if (Math.abs(w.length - t.length) > 3) return;
+      var dd = Math.min(distance(t, w), distance(t, w.slice(0, t.length)));
+      if (dd < bd) { bd = dd; best = w; }
+    });
+    return best && bd <= max ? racine(best) : t;
+  }
   function repondre(q, d) {
-    var ts = termes(q);
+    var ts = termes(q).map(function (t) { return corriger(t, d); });
     if (!ts.length) return null;
     var N = d.pages.length, idf = {};
     ts.forEach(function (t) {
@@ -200,28 +234,44 @@
     return txt;
   }
 
-  /* ---------- Chiffres des téléchargements (assets/data/telechargements.json) ---------- */
+  /* ---------- Chiffres : téléchargements des applications et des documents, ouvertures des outils ----------
+     Les chiffres viennent de assets/data/telechargements.json (mis à jour toutes les 6 heures sur
+     GitHub) et les noms de assets/data/tata.json (écrit par build.py) : tout suit le site tout seul. */
   var STATS = null;
   function chargerStats() {
     if (STATS) return Promise.resolve(STATS);
-    return fetch(BASE + "assets/data/telechargements.json", { cache: "no-cache" })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (d) { STATS = d; return d; });
+    var lire = function (f, opt) { return fetch(BASE + "assets/data/" + f, opt).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); };
+    return Promise.all([lire("telechargements.json", { cache: "no-cache" }), lire("tata.json").catch(function () { return { livres: [], outils: [] }; })])
+      .then(function (v) { STATS = { c: v[0], noms: v[1] }; return STATS; });
+  }
+  /* Un mot de la question ressemble-t-il à une racine (fautes de frappe comprises) ? */
+  function ressemble(n, racines) {
+    var mots = n.split(/[^a-z0-9]+/);
+    return racines.some(function (r) {
+      return mots.some(function (w) {
+        if (w.indexOf(r) === 0) return true;
+        if (r.length < 6 || w.length < r.length - 1) return false;
+        var tol = r.length >= 8 ? 2 : 1;
+        return distance(w.slice(0, r.length), r) <= tol || distance(w.slice(0, r.length + 1), r) <= tol;
+      });
+    });
   }
   function questionChiffres(q) {
     var n = norm(q);
-    var recent = /\b(appli|application|app|apps)/.test(n) && /(recente|recent|nouvelle|derniere|dernier|latest|newest)/.test(n);
-    if (!/(telecharg|download)/.test(n) && !recent) return null;
-    var sens = recent ? "recent" : /(moins|least|fewest|faible)/.test(n) ? "moins" : /(plus|most|premiere|meilleur|populaire|popular|best)/.test(n) ? "plus" : "";
-    var total = /(total|en tout|au total|altogether|overall|toutes|all)/.test(n);
-    var app = null;
-    if (!STATS && recent) return { sens: "recent" };
-    if (STATS) Object.keys(STATS.applications).forEach(function (k) {
-      var court = k.replace(/^ayneha-/, "");
-      if (new RegExp("\\b" + court + "\\b").test(n)) app = k;
-    });
-    if (!sens && !total && !app && !/(combien|how many|chiffre|nombre|number|classement|ranking)/.test(n)) return null;
-    return { sens: sens, total: total, app: app };
+    var TELE = ["telecharg", "download", "telechar"], OUV = ["ouvert", "ouvre", "utilise", "utilisation", "opened", "used", "visite"];
+    var tele = ressemble(n, TELE), ouv = ressemble(n, OUV);
+    var genre = ressemble(n, ["livre", "document", "pdf", "affiche", "cahier", "imagier", "book", "poster", "workbook", "hymne", "anthem"]) ? "livres"
+      : ressemble(n, ["outil", "tool", "transcripteur", "transcriber", "calculatrice", "calculator", "dico", "quiz", "carte", "editeur", "editor"]) && !/\bapp/.test(n) ? "outils" : "apps";
+    var recent = genre === "apps" && /\b(appli|application|app|apps)/.test(n) && /(recente|recent|nouvelle|derniere|dernier|latest|newest)/.test(n);
+    var populaire = /(populaire|popular|aime|prefere|favorite|favourite)/.test(n);
+    if (!tele && !ouv && !recent && !populaire) return null;
+    if (genre === "apps" && ouv && !tele) genre = "outils";
+    var sens = recent ? "recent" : /(\bmoin|least|fewest|faible|pire)/.test(n) ? "moins"
+      : /(\bplu|\bmost|premier|meilleur|\bbest|\btop)/.test(n) || populaire ? "plus" : "";
+    var total = /(total|en tout|au total|altogether|overall|toutes|tous|all)/.test(n);
+    var nombre = /(combien|how many|how much|chiffre|nombre|number|classement|ranking|stat)/.test(n);
+    if (!sens && !total && !nombre) return null;
+    return { genre: genre, sens: sens, total: total, n: n };
   }
   function dateTexte(iso) {
     var p = (iso || "").split("-"); if (p.length !== 3) return iso || "";
@@ -229,41 +279,100 @@
       : ["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
     return EN ? mois[+p[1] - 1] + " " + (+p[2]) + ", " + p[0] : (+p[2] === 1 ? "1er" : +p[2]) + " " + mois[+p[1] - 1] + " " + p[0];
   }
-  function nomApp(k, d) {
+  function titreDe(page, d) {
     var nom = null;
-    if (d) d.pages.forEach(function (e) { if (!nom && e.p === k + ".html") nom = e.t; });
-    return nom || k.replace(/(^|-)(\w)/g, function (m, a, b) { return (a ? " " : "") + b.toUpperCase(); }).replace(/^Ayneha/, "AYNEHA");
+    if (d) d.pages.forEach(function (e) { if (!nom && e.p === page) nom = e.t; });
+    return nom;
   }
   function repondreChiffres(c, st, d) {
+    var cpt = st.c, noms = st.noms;
     var fois = function (x) { return x.toLocaleString(EN ? "en" : "fr-FR") + (EN ? (x > 1 ? " times" : " time") : " fois"); };
-    var apps = Object.keys(st.applications).map(function (k) { var a = st.applications[k]; return { k: k, nom: nomApp(k, d), n: a.total || 0, depuis: a.depuis }; });
-    apps.sort(function (a, b) { return c.sens === "recent" ? (b.depuis || "").localeCompare(a.depuis || "") : c.sens === "moins" ? a.n - b.n : b.n - a.n; });
-    var h = '<small class="tata-source">' + esc(EN ? "Downloads from this site, figures of " + dateTexte(st.maj) + ":" : "Téléchargements depuis ce site, chiffres du " + dateTexte(st.maj) + " :") + "</small>";
-    if (c.app) {
-      var a = apps.filter(function (x) { return x.k === c.app; })[0];
-      h += "<p>" + esc(EN ? a.nom + " has been downloaded " + fois(a.n) + " since " + dateTexte(a.depuis) + "."
-        : a.nom + " a été téléchargée " + fois(a.n) + " depuis le " + dateTexte(a.depuis) + ".") + "</p>";
-    } else if (c.sens === "recent") {
-      h = '<small class="tata-source">' + esc(EN ? "The apps on this site, newest first:" : "Les applications du site, de la plus récente à la plus ancienne :") + "</small>" +
-        "<p>" + esc(EN ? "The newest: " + apps[0].nom + ", on the site since " + dateTexte(apps[0].depuis) + "."
-          : "La plus récente : " + apps[0].nom + ", sur le site depuis le " + dateTexte(apps[0].depuis) + ".") + "</p>";
-    } else if (c.sens) {
-      var v = apps[0].n, egaux = apps.filter(function (x) { return x.n === v; });
-      var noms = egaux.map(function (x) { return x.nom; }).join(EN ? " and " : " et ");
-      h += "<p>" + esc(c.sens === "moins"
-        ? (EN ? (egaux.length > 1 ? "The least downloaded: " : "The least downloaded: ") + noms + " (" + fois(v) + (egaux.length > 1 ? " each" : "") + ")."
-              : (egaux.length > 1 ? "Les moins téléchargées : " : "La moins téléchargée : ") + noms + " (" + fois(v) + (egaux.length > 1 ? " chacune" : "") + ").")
-        : (EN ? "The most downloaded: " + noms + " (" + fois(v) + (egaux.length > 1 ? " each" : "") + ")."
-              : (egaux.length > 1 ? "Les plus téléchargées : " : "La plus téléchargée : ") + noms + " (" + fois(v) + (egaux.length > 1 ? " chacune" : "") + ").")) + "</p>";
+    var liste = [], page, titrePageLien, quoi;
+    if (c.genre === "livres") {
+      var tl = {}; (noms.livres || []).forEach(function (l) { tl[l.id] = EN ? l.en : l.fr; });
+      Object.keys(cpt.livres || {}).forEach(function (k) {
+        liste.push({ k: k, nom: tl[k] || k, n: (cpt.livres[k] || {}).total || 0 });
+      });
+      /* « le livre... » : seulement les livres ; « document », « PDF »... : tous les documents */
+      var livresSeuls = ressemble(c.n, ["livre", "book"]) && !ressemble(c.n, ["document", "pdf"]);
+      if (livresSeuls) {
+        var l2 = liste.filter(function (x) { return /(livre|imagier|book)/.test(norm(x.nom)); });
+        if (l2.length) liste = l2; else livresSeuls = false;
+      }
+      page = "ressources.html";
+      quoi = livresSeuls ? (EN ? "Books downloaded from this site" : "Livres téléchargés depuis ce site")
+        : (EN ? "Books and documents downloaded from this site" : "Livres et documents téléchargés depuis ce site");
+    } else if (c.genre === "outils") {
+      var po = {}; (noms.outils || []).forEach(function (o) { po[o.id] = o.page; });
+      Object.keys(cpt.outils || {}).forEach(function (k) {
+        liste.push({ k: k, nom: titreDe(po[k], d) || k, n: cpt.outils[k] || 0 });
+      });
+      page = "outils.html"; quoi = EN ? "Openings of the online tools" : "Ouvertures des outils en ligne";
     } else {
-      h += "<p>" + esc(EN ? "In all, the apps have been downloaded " + fois(st.total) + "." : "En tout, les applications ont été téléchargées " + fois(st.total) + ".") + "</p>";
+      Object.keys(cpt.applications).forEach(function (k) {
+        var a = cpt.applications[k];
+        liste.push({ k: k, nom: titreDe(k + ".html", d) || k, n: a.total || 0, depuis: a.depuis });
+      });
+      page = "applications.html"; quoi = EN ? "Apps downloaded from this site" : "Applications téléchargées depuis ce site";
     }
-    h += '<ol class="tata-liste">' + apps.map(function (x) {
-      return "<li" + (x.k === c.app ? ' class="tata-ici"' : "") + "><span>" + esc(x.nom) + "</span><b>" + esc(fois(x.n)) + "</b><small>" +
-        esc(EN ? "since " + dateTexte(x.depuis) : "depuis le " + dateTexte(x.depuis)) + "</small></li>";
+    titrePageLien = titreDe(page, d) || page;
+    /* une seule chose nommée dans la question (ex. « AYNEHA School », « le livre des enfants ») */
+    var vise = null, meilleur = 0;
+    liste.forEach(function (x) {
+      var mots = norm(x.nom).replace(/\bayneha\b/g, " ").split(/[^a-z0-9]+/).filter(function (w) { return w.length > 3 && !SANS[w]; });
+      if (!mots.length) return;
+      var ok = mots.filter(function (w) { return ressemble(c.n, [w.length > 5 ? w.slice(0, -1) : w]); }).length;
+      var note = ok / mots.length + ok / 100;
+      if (ok >= Math.max(1, mots.length - 1) && note > meilleur) { meilleur = note; vise = x; }
+    });
+    if (!vise) liste.forEach(function (x) {
+      var cle = x.k.replace(/^ayneha-/, "").split("-")[0];
+      if (cle.length > 3 && new RegExp("\\b" + cle).test(c.n)) vise = x;
+    });
+    liste.sort(function (a, b) { return c.sens === "recent" ? (b.depuis || "").localeCompare(a.depuis || "") : c.sens === "moins" ? a.n - b.n : b.n - a.n; });
+    var somme = liste.reduce(function (t, x) { return t + x.n; }, 0);
+    var h = '<small class="tata-source">' + esc(quoi + (EN ? ", figures of " + dateTexte(cpt.maj) + ":" : ", chiffres du " + dateTexte(cpt.maj) + " :")) + "</small>";
+    var fem = c.genre !== "outils" || true;
+    if (vise && !c.sens) {
+      h += "<p>" + esc(EN ? vise.nom + ": " + fois(vise.n) + (vise.depuis ? " since " + dateTexte(vise.depuis) : "") + "."
+        : vise.nom + " : " + fois(vise.n) + (vise.depuis ? " depuis le " + dateTexte(vise.depuis) : "") + ".") + "</p>";
+    } else if (c.sens === "recent") {
+      h += "<p>" + esc(EN ? "The newest: " + liste[0].nom + ", on the site since " + dateTexte(liste[0].depuis) + "."
+        : "La plus récente : " + liste[0].nom + ", sur le site depuis le " + dateTexte(liste[0].depuis) + ".") + "</p>";
+    } else if (c.sens && liste.length) {
+      var v = liste[0].n, egaux = liste.filter(function (x) { return x.n === v; });
+      var ns = egaux.map(function (x) { return x.nom; });
+      var tous = ns.length > 1 ? ns.slice(0, -1).join(", ") + (EN ? " and " : " et ") + ns[ns.length - 1] : ns[0];
+      var f = c.genre === "apps", pl = egaux.length > 1;
+      var mot = EN ? (c.sens === "moins" ? "Least " : "Most ") + (c.genre === "outils" ? "opened" : "downloaded") + ": "
+        : (f ? (pl ? "Les " : "La ") : (pl ? "Les " : "Le ")) + (c.sens === "moins" ? "moins " : "plus ")
+          + (c.genre === "outils" ? "ouvert" : "téléchargé") + (f ? "e" : "") + (pl ? "s" : "") + " : ";
+      h += "<p>" + esc(mot + tous + " (" + fois(v) + (pl ? (EN ? " each" : (f ? " chacune" : " chacun")) : "") + ").") + "</p>";
+    } else {
+      h += "<p>" + esc(EN ? "In all: " + fois(somme) + "." : "En tout : " + fois(somme) + ".") + "</p>";
+    }
+    h += '<ol class="tata-liste">' + liste.map(function (x) {
+      return "<li" + (vise && x.k === vise.k ? ' class="tata-ici"' : "") + "><span>" + esc(x.nom) + "</span><b>" + esc(fois(x.n)) + "</b>" +
+        (x.depuis ? "<small>" + esc(EN ? "since " + dateTexte(x.depuis) : "depuis le " + dateTexte(x.depuis)) + "</small>" : "") + "</li>";
     }).join("") + "</ol>" +
-      '<a class="tata-lien" href="' + esc(BASE + "applications.html") + '">→ ' + esc(EN ? "Read on the page The AYNEHA apps" : "Lire sur la page Les applications AYNEHA") + "</a>";
+      '<a class="tata-lien" href="' + esc(BASE + page) + '">→ ' + esc(T.lire + " " + titrePageLien) + "</a>";
     return h;
+  }
+
+  /* Distance d'édition (fautes de frappe : une lettre en trop, en moins ou changée). */
+  function distance(a, b) {
+    if (a === b) return 0;
+    var m = a.length, n = b.length, v = [], i, j;
+    for (j = 0; j <= n; j++) v[j] = j;
+    for (i = 1; i <= m; i++) {
+      var prec = v[0]; v[0] = i;
+      for (j = 1; j <= n; j++) {
+        var t = v[j];
+        v[j] = Math.min(v[j] + 1, v[j - 1] + 1, prec + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1));
+        prec = t;
+      }
+    }
+    return v[n];
   }
 
   function lien(e, terme) {

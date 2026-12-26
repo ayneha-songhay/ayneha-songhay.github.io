@@ -8,7 +8,7 @@
    - Le bouton « Tout enregistrer » garde tout le site (liste de manifest.json).
    - Chaque nouvelle version du site change ce fichier : le site propose alors « Actualiser ». */
 "use strict";
-var VERSION = "20261226110615";
+var VERSION = "20261226111410";
 var CACHE = "ayneha-" + VERSION;
 var ESSENTIEL = ["index.html", "en/index.html", "hors-ligne.html", "alphabet.html", "apprendre.html", "quiz.html", "lexique.html", "en/alphabet.html", "site.webmanifest", "assets/fonts/ayneha-pro.woff2", "assets/fonts/ayneha-pro-bold.woff2", "assets/fonts/jost-latin.woff2", "assets/fonts/jost-latin-ext.woff2", "assets/img/favicon.svg", "assets/img/icone-192.png", "assets/data/recherche-fr.json", "assets/css/site.css", "assets/js/site.js", "assets/js/recherche.js", "assets/js/tata.js", "assets/js/ayneha.js"];
 var HORS_LIGNE = "hors-ligne.html";
@@ -87,7 +87,7 @@ self.addEventListener("fetch", function (e) {
     }));
     return;
   }
-  if (/\/assets\/data\/recherche-/.test(url.pathname)) {
+  if (/\/assets\/data\/(recherche-|tata\.json)/.test(url.pathname)) {
     /* index de recherche : le réseau d'abord (à jour), l'appareil sinon */
     e.respondWith(fetch(req).then(function (rep) { return memoriser(req, rep); }).catch(function () { return caches.match(req); }));
     return;

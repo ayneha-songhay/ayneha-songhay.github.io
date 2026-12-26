@@ -104,12 +104,14 @@ def livres(anciens_id):
         paires = dict(zip(seuls_en, seuls_fr)) if len(seuls_en) == len(seuls_fr) else {}
         for f, titre in en:
             if f in groupe:
+                groupe[f].setdefault("titre_en", titre)
                 continue
             if f in paires:
                 groupe[f] = groupe[paires[f]]
                 groupe[f]["fichiers"].append(f)
+                groupe[f].setdefault("titre_en", titre)
             else:
-                groupe[f] = {"titre": "", "fichiers": [f]}
+                groupe[f] = {"titre": "", "titre_en": titre, "fichiers": [f]}
                 docs.append(groupe[f])
     res, pris = [], set()
     for d in docs:
@@ -121,7 +123,8 @@ def livres(anciens_id):
             pris.add(nom.lower())
             fichiers.append((f, nom))
         res.append({"id": anciens_id.get(d["fichiers"][0]) or fichiers[0][1][:-4].lower().replace(".", "-").replace("_", "-"),
-                    "mot": "Téléchargée" if feminin(d["titre"]) else "Téléchargé", "fichiers": fichiers})
+                    "mot": "Téléchargée" if feminin(d["titre"]) else "Téléchargé", "fichiers": fichiers,
+                    "titre": d["titre"] or d.get("titre_en", ""), "titre_en": d.get("titre_en") or d["titre"]})
     return res
 
 

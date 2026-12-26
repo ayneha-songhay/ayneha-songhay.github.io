@@ -87,7 +87,7 @@ self.addEventListener("fetch", function (e) {
     }));
     return;
   }
-  if (/\/assets\/data\/recherche-/.test(url.pathname)) {
+  if (/\/assets\/data\/(recherche-|tata\.json)/.test(url.pathname)) {
     /* index de recherche : le réseau d'abord (à jour), l'appareil sinon */
     e.respondWith(fetch(req).then(function (rep) { return memoriser(req, rep); }).catch(function () { return caches.match(req); }));
     return;

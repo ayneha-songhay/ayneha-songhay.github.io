@@ -1078,6 +1078,17 @@ def alias_hors_du_site():
 
 
 # ---------------------------------------------------------------- lettre et mot du jour (accueil)
+def ecrire_tata():
+    """assets/data/tata.json : les noms des documents et des outils dont le site compte les
+    téléchargements et les ouvertures, pour que Tata réponde aux questions sur les chiffres."""
+    donnees = {
+        "livres": [{"id": l["id"], "fr": l["titre"], "en": l["titre_en"]} for l in LIVRES.LIVRES],
+        "outils": [{"id": o, "page": page.replace("/index.html", ".html")} for o, (_, page) in OUVERTURES.OUTILS.items()],
+    }
+    with open(os.path.join(RACINE, "assets", "data", "tata.json"), "w", encoding="utf-8") as fh:
+        json.dump(donnees, fh, ensure_ascii=False, separators=(",", ":"))
+
+
 def ecrire_du_jour():
     """assets/data/du-jour.json : les 27 lettres et 366 mots du lexique (un par jour de l'année),
     choisis une fois pour toutes dans l'ordre d'une empreinte : la page n'a pas à charger tout le lexique.
@@ -1231,6 +1242,7 @@ def main():
     pages_index += ["en/" + f for f in os.listdir(os.path.join(RACINE, "en")) if f.endswith(".html")]
     RECHERCHE.ecrire_index(RACINE, pages_index, LEXIQUE)
     ecrire_du_jour()
+    ecrire_tata()
 
     # robots.txt et sitemap.xml : aident les moteurs de recherche à trouver toutes les pages.
     pages_site = sorted(

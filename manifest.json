@@ -1,5 +1,5 @@
 {
-  "version": "20261226110615",
+  "version": "20261226111410",
   "files": [
     "404.html",
     "alphabet.html",
@@ -11,6 +11,7 @@
     "assets/data/du-jour.json",
     "assets/data/recherche-en.json",
     "assets/data/recherche-fr.json",
+    "assets/data/tata.json",
     "assets/fonts/OFL-Jost.txt",
     "assets/fonts/OFL-NotoSansAdlam.txt",
     "assets/fonts/OFL-NotoSansNKo.txt",
@@ -344,6 +345,7 @@
     "assets/data/du-jour.json": "b8778fc9e9bd66f47595",
     "assets/data/recherche-en.json": "e08b7249e431725f0a05",
     "assets/data/recherche-fr.json": "fdeed2661a72bf585f5d",
+    "assets/data/tata.json": "c32dcc4c150ea4e79132",
     "assets/fonts/OFL-Jost.txt": "536533cad95838e13777",
     "assets/fonts/OFL-NotoSansAdlam.txt": "67bfd448fa01b76112d3",
     "assets/fonts/OFL-NotoSansNKo.txt": "18aabf190848725e2576",
@@ -521,7 +523,7 @@
     "assets/js/quiz.js": "d4d211128d07db235d0c",
     "assets/js/recherche.js": "a3b6a645ed7ccb21c12a",
     "assets/js/site.js": "e70a2447aba309de3a2d",
-    "assets/js/tata.js": "9352b20547048be621e3",
+    "assets/js/tata.js": "a925ef2b403e5f115068",
     "assets/js/transcripteur.js": "f1a3d94969c71a7c4a54",
     "assets/petition-partage.png": "473c04efd1435fade436",
     "assets/petition-qr.png": "fb804b0af049e6d44806",
