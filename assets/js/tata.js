@@ -121,13 +121,16 @@
   var SANS_R = null;
   var PHRASES = EN
     ? [[/\b(take|taking|write) notes?\b/g, " notebook "], [/\bwithout (internet|connection)\b|\boff ?line\b/g, " connection|internet|offline "], [/\b(in|on|with) (word|libre ?office|writer)\b/g, " libreoffice "],
-       [/\b(my|your|a|the) (name|first name|nickname)\b/g, " name|nickname "]]
+       [/\b(my|your|a|the) (name|first name|nickname)\b/g, " name|nickname "],
+       [/\b(the letter|letter|the sound|sound|the|no) u\b|\bu (sound|in ayneha|pronounced)\b|\boo (in|sound)\b|^u ?\??$/g, " pronounc letter "]]
     : [[/\b(prendre|ecrire) des notes?\b/g, " carnet "], [/\b(sans|pas d) ?(internet|connexion|reseau)\b|\bhors (ligne|connexion)\b/g, " connexion|internet "],
        [/\bn ?'? ?ko\b/g, " n'ko "], [/\b(dans|sur|avec|sous) (word|libre ?office|writer|open ?office)\b/g, " libreoffice "],
        [/\b(mon|ton|son|votre|leur|un|le) (nom|prenom|pseudo)\b/g, " nom|prenom|pseudo "],
        [/\breseaux? sociaux\b|\b(sur|les) reseaux\b/g, " suivre|tiktok|facebook "], [/\b(installer|mettre|ajouter) (le|ce) site\b/g, " ecran|installer|home "],
        [/\bsources? inconnues?\b/g, " autorisation|inconnu|permission|install "], [/\bquoi de neuf\b/g, " nouveau|nouveaute|deja fait "],
-       [/\b(quel|quelle|quels|lequel|laquelle|ke?l|kelle) (songhay|variete|parler|dialecte)\b/g, " variete|parler|dialecte "]];
+       [/\b(quel|quelle|quels|lequel|laquelle|ke?l|kelle) (songhay|variete|parler|dialecte)\b/g, " variete|parler|dialecte "],
+       /* la lettre U : « le u », « le son u », « u se prononce comment », « pas de u ? », « ou en ayneha » */
+       [/\b(la lettre|lettre|le son|son|le|du|un|pas de) u\b|\bu (se prononce|se dit|en ayneha|ayneha|francais)\b|\b(ou|u) (en|dans) ayneha\b|^u ?\??$/g, " prononc lettre "]];
   function termes(q) {
     PHRASES.forEach(function (ph) { q = norm(q).replace(ph[0], ph[1]); });
     if (!SANS_R) { SANS_R = {}; VIDES.forEach(function (m) { if (m.length > 4) SANS_R[racine(m)] = 1; }); }
