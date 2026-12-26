@@ -25,6 +25,11 @@
     revoir: "Goodbye, and see you soon on AYNEHA!",
     court: "Ask me a question with at least one word, for example: “How are tones written?”",
     lexique: "In the glossary:", charge: "TATA could not read the site index. Please try again.",
+    pourquoi: "Why AYNEHA?", lirePourquoi: "Read more",
+    capacites: "I can: answer your questions about AYNEHA with the pages of the site; translate a word (“child in Songhay”); write a text in AYNEHA (“write in AYNEHA: …”); convert a number (“2026 in N'Ko”); calculate (“12 + 5”); give the time in AYNEHA; give the download figures and the number of petition signatures.",
+    robot: "I am a small program of the AYNEHA website, not a person. I am not connected to any artificial intelligence: I look for my answers in the pages of the site, even offline.",
+    origine: "I am part of the AYNEHA website, created by Mahamadou Issiaka MAIGA (MAIGUS). My name, TATA, is his mother's nickname: it pays tribute to her.",
+    langues: "I understand French and English. For Songhay, I know the words of the site's glossary: ask for example “child in Songhay”.",
     moi: "My name is TATA. It is the nickname of the mother of the creator of AYNEHA, Mahamadou Issiaka MAIGA (MAIGUS): this name pays tribute to her. I answer your questions with what is written on the site."
   } : {
     sous: "l'assistante AYNEHA - répond avec le site",
@@ -40,6 +45,11 @@
     revoir: "Au revoir, et à bientôt sur AYNEHA !",
     court: "Posez-moi une question avec au moins un mot, par exemple : « Comment écrire les tons ? »",
     lexique: "Dans le lexique :", charge: "TATA n'a pas pu lire l'index du site. Réessayez.",
+    pourquoi: "Pourquoi AYNEHA ?", lirePourquoi: "En savoir plus",
+    capacites: "Je peux : répondre à vos questions sur AYNEHA avec les pages du site ; traduire un mot (« enfant en songhay ») ; écrire un texte en AYNEHA (« transcris en AYNEHA : … ») ; convertir un nombre (« 2026 en nko ») ; calculer (« 12 + 5 ») ; donner l'heure en AYNEHA ; donner les chiffres des téléchargements et le nombre de signatures de la pétition.",
+    robot: "Je suis un petit programme du site AYNEHA, pas une personne. Je ne suis reliée à aucune intelligence artificielle : je cherche mes réponses dans les pages du site, même sans connexion.",
+    origine: "Je fais partie du site AYNEHA, créé par Mahamadou Issiaka MAIGA (MAIGUS). Mon nom, TATA, est le surnom de sa mère : il lui rend hommage.",
+    langues: "Je comprends le français et l'anglais. Pour le songhay, je connais les mots du lexique du site : demandez par exemple « enfant en songhay ».",
     moi: "Je m'appelle TATA. C'est le surnom de la mère du créateur de AYNEHA, Mahamadou Issiaka MAIGA (MAIGUS) : ce nom lui rend hommage. Je réponds à vos questions avec ce qui est écrit sur le site."
   };
   var src = (document.currentScript && document.currentScript.src) || "";
@@ -803,15 +813,38 @@
   function intention(q) {
     var n = norm(q).replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim(), mots = n.split(" ");
     var proche = function (cible, tol) { return mots.some(function (w) { return w.length >= 5 && w.charAt(0) === cible.charAt(0) && distance(w, cible) <= tol; }); };
-    /* « qui es-tu ? », « c'est qui Tata ? », « pourquoi Tata ? », « who are you? » */
+    /* Questions sur TATA elle-même, même mal écrites : « qui es-tu », « qui est tu », « t'es qui », « c'est qui toi »... */
     var tata = mots.some(function (w) { return w === "tata" || (w.length === 4 && distance(w, "tata") <= 1 && /^t/.test(w)); });
-    if (/\b(qui es tu|tu es qui|t es qui|qui etes vous|vous etes qui|ton nom|tu t appelles|comment tu t appelles|who are you|what is your name|your name)\b/.test(n)
+    var toi = /\b(tu|t|toi|vous|you|u|your|ur)\b/.test(n);
+    if (/\b(qui|ki|kel|quel|quelle) (t|vous|tu)? ?(a|as|avez|ont)? ?(cree|creee|creer|fait|faite|programme|programmee|concu|concue|invente|inventee)\b/.test(n) && /\b(t|tu|vous|toi)\b/.test(n)
+      || /\b(who (made|created|built|programmed|designed) (you|u))\b|\b(d ou (tu )?viens|tu viens d ou|where (do )?you come from)\b/.test(n)) return "tata-origine";
+    if (/\b(tu es|t es|es tu|etes vous|vous etes|est tu|tes|are you|r u|you are|youre)\b.*\b(robot|machine|ia|i a|intelligence|artificielle|humain|humaine|personne|vraie|reelle|programme|bot|chatbot|ai|human|real|person)\b/.test(n)
+      || /^(robot|ia|bot|chatbot|ai)( \?)?$/.test(n)) return "tata-robot";
+    if (/\b(tu (sers|sert) a quoi|a quoi (tu )?(sers|sert)|tu fais quoi|que (sais|peux) tu faire|qu est ce que tu (sais|peux) faire|tu sais faire quoi|tu peux faire quoi|tu peux m aider|aide moi|aidez moi|comment (tu )?(marches|fonctionnes)|what can you do|how can you help|help me|what do you do)\b/.test(n)) return "tata-capacites";
+    if (/\b(tu parles?|parles tu|vous parlez|tu comprends|tu connais) (le |la )?(songhay|bambara|francais|anglais|arabe|zarma|peul|langue|langues)\b|\b(do you speak|can you speak|which languages)\b/.test(n)) return "tata-langues";
+    if (/\b(qui (es|est|et|e|etes) (tu|toi|vous)|(tu|t) (es|est|et|e) qui|tes qui|t es qui|c est qui (toi|vous)|qui (tu es|t es|vous etes)|toi c est qui|toi t es qui|qui etes vous|vous etes qui|presente toi|presentez vous|ton nom|tu t appelles?|comment (tu t appelles?|t appelles tu|vous appelez vous)|c est quoi ton nom|t es quoi|tu es quoi|qui parle|who are you|what are you|who r u|what is your name|whats your name|your name|introduce yourself)\b/.test(n)
       || (tata && (mots.length <= 2 || /\b(qui|quoi|koi|ki|pourquoi|pk|nom|signifie|veut dire|who|what|why|name|mean)\b/.test(n)))) return "tata";
     /* le créateur : son nom complet ou MAIGUS, même mal écrit, ou « qui a créé AYNEHA ? » */
     if (proche("maigus", 2) || proche("maiga", 1) || proche("mahamadou", 2) || proche("issiaka", 2)
       || /\b(createur|creatrice|concepteur|inventeur|auteur|creator|inventor|author|designer)\b/.test(n)
       || /\b(qui|ki|who)\b.*\b(cree|creer|invente|concu|fait|created|invented|made|designed)\b/.test(n)) return "createur";
     return null;
+  }
+  /* « Qui es-tu ? » : TATA se présente, puis présente AYNEHA et pourquoi il existe (textes du site) */
+  function presentation(d) {
+    var h = "<p>" + esc(T.moi) + "</p>";
+    var faq = null, pq = null;
+    d.pages.forEach(function (e) {
+      if (!faq) { var ph = e.x.split(/(?<=[.!?…])\s+/); ph.forEach(function (p, i) { if (!faq && /^(qu'est-ce que|what is) ayneha \?$/.test(norm(p).trim()) && ph[i + 1]) faq = ph[i + 1]; }); }
+      if (!pq && e.p === "index.html" && /^(pourquoi une ecriture|why a writing)/.test(e._s)) pq = e;
+    });
+    if (faq) h += '<small class="tata-source">AYNEHA</small><p>' + esc(faq) + "</p>";
+    if (pq) {
+      var phr = pq.x.split(/(?<=[.!?])\s+/).slice(0, 3).join(" ");
+      h += '<small class="tata-source">' + esc(T.pourquoi) + "</small><p>" + esc(phr) + "</p>" +
+        '<a class="tata-lien" href="' + esc(lien(pq, "")) + '">→ ' + esc(T.lirePourquoi) + "</a>";
+    }
+    return { html: h, type: "tata" };
   }
   function repondreCreateur(d) {
     var e = null;
@@ -989,9 +1022,13 @@
       return Promise.resolve({ texte: T.merci, type: "merci" });
     if (k > mots.length) k = 0;
     if (k === mots.length && (salut || merci)) return Promise.resolve({ texte: merci ? T.merci : T.salut, type: merci ? "merci" : "salut" });
-    if (k > 0 && k < mots.length) q = q.split(/\s+/).slice(k).join(" ");
+    if (k > 0 && k < mots.length && (salut || merci || /^(tata|ok|okay|oki)$/.test(mots[0]))) q = q.split(/\s+/).slice(k).join(" ");
     var qui = intention(q);
-    if (qui === "tata") return Promise.resolve({ texte: T.moi, type: "tata" });
+    if (qui === "tata-robot") return Promise.resolve({ texte: T.robot, type: "tata" });
+    if (qui === "tata-origine") return Promise.resolve({ texte: T.origine, type: "tata" });
+    if (qui === "tata-capacites") return Promise.resolve({ texte: T.capacites, type: "tata" });
+    if (qui === "tata-langues") return Promise.resolve({ texte: T.langues, type: "tata" });
+    if (qui === "tata") return charger().then(presentation, function () { return { texte: T.moi, type: "tata" }; });
     return charger().then(function (d) {
       if (qui === "createur") { var rc = repondreCreateur(d); if (rc) return rc; }
       if (questionPetition(q)) return repondrePetition(d);

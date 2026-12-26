@@ -389,7 +389,7 @@
   "got": "TATA",
   "ok": true,
   "s": "",
-  "x": "My name is TATA. It is the nickname of the mother of the creator of AYNEHA, Mahamadou Issiaka MAIGA (MAIGUS): "
+  "x": ""
  },
  {
   "q": "most downloaded app",
@@ -478,5 +478,53 @@
   "ok": true,
   "s": "",
   "x": ""
+ },
+ {
+  "q": "who are you",
+  "att": "TATA",
+  "got": "TATA",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "what are you",
+  "att": "TATA",
+  "got": "TATA",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "are you a robot",
+  "att": "TATA",
+  "got": "TATA",
+  "ok": true,
+  "s": "",
+  "x": "I am a small program of the AYNEHA website, not a person. I am not connected to any artificial intelligence: I"
+ },
+ {
+  "q": "who made you",
+  "att": "TATA",
+  "got": "TATA",
+  "ok": true,
+  "s": "",
+  "x": "I am part of the AYNEHA website, created by Mahamadou Issiaka MAIGA (MAIGUS). My name, TATA, is his mother's n"
+ },
+ {
+  "q": "what can you do",
+  "att": "TATA",
+  "got": "TATA",
+  "ok": true,
+  "s": "",
+  "x": "I can: answer your questions about AYNEHA with the pages of the site; translate a word (“child in Songhay”); w"
+ },
+ {
+  "q": "do you speak songhay",
+  "att": "TATA",
+  "got": "TATA",
+  "ok": true,
+  "s": "",
+  "x": "I understand French and English. For Songhay, I know the words of the site's glossary: ask for example “child "
  }
 ]

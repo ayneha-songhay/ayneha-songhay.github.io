@@ -1093,7 +1093,7 @@
   "got": "TATA",
   "ok": true,
   "s": "",
-  "x": "Je m'appelle TATA. C'est le surnom de la mère du créateur de AYNEHA, Mahamadou Issiaka MAIGA (MAIGUS) : ce nom"
+  "x": ""
  },
  {
   "q": "pourquoi tu t'appelles tata",
@@ -1101,7 +1101,7 @@
   "got": "TATA",
   "ok": true,
   "s": "",
-  "x": "Je m'appelle TATA. C'est le surnom de la mère du créateur de AYNEHA, Mahamadou Issiaka MAIGA (MAIGUS) : ce nom"
+  "x": ""
  },
  {
   "q": "qui est maigus",
@@ -1701,7 +1701,7 @@
   "got": "TATA",
   "ok": true,
   "s": "",
-  "x": "Je m'appelle TATA. C'est le surnom de la mère du créateur de AYNEHA, Mahamadou Issiaka MAIGA (MAIGUS) : ce nom"
+  "x": ""
  },
  {
   "q": "hantumey",
@@ -1766,5 +1766,165 @@
   "ok": true,
   "s": "Écrire",
   "x": "Comment installer la police sur mon ordinateur ? Téléchargez la police Ayneha Pro depuis la page Ressources (f"
+ },
+ {
+  "q": "qui est tu ?",
+  "att": "TATA",
+  "got": "TATA",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "qui es tu",
+  "att": "TATA",
+  "got": "TATA",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "tu es qui",
+  "att": "TATA",
+  "got": "TATA",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "t'es qui",
+  "att": "TATA",
+  "got": "TATA",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "c'est qui toi",
+  "att": "TATA",
+  "got": "TATA",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "toi c'est qui",
+  "att": "TATA",
+  "got": "TATA",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "presente toi",
+  "att": "TATA",
+  "got": "TATA",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "comment tu t'appelles",
+  "att": "TATA",
+  "got": "TATA",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "tu es un robot ?",
+  "att": "TATA",
+  "got": "TATA",
+  "ok": true,
+  "s": "",
+  "x": "Je suis un petit programme du site AYNEHA, pas une personne. Je ne suis reliée à aucune intelligence artificie"
+ },
+ {
+  "q": "tu es une ia",
+  "att": "TATA",
+  "got": "TATA",
+  "ok": true,
+  "s": "",
+  "x": "Je suis un petit programme du site AYNEHA, pas une personne. Je ne suis reliée à aucune intelligence artificie"
+ },
+ {
+  "q": "tu es humaine ?",
+  "att": "TATA",
+  "got": "TATA",
+  "ok": true,
+  "s": "",
+  "x": "Je suis un petit programme du site AYNEHA, pas une personne. Je ne suis reliée à aucune intelligence artificie"
+ },
+ {
+  "q": "qui t'a créée",
+  "att": "TATA",
+  "got": "TATA",
+  "ok": true,
+  "s": "",
+  "x": "Je fais partie du site AYNEHA, créé par Mahamadou Issiaka MAIGA (MAIGUS). Mon nom, TATA, est le surnom de sa m"
+ },
+ {
+  "q": "d'ou tu viens",
+  "att": "TATA",
+  "got": "TATA",
+  "ok": true,
+  "s": "",
+  "x": "Je fais partie du site AYNEHA, créé par Mahamadou Issiaka MAIGA (MAIGUS). Mon nom, TATA, est le surnom de sa m"
+ },
+ {
+  "q": "tu sers a quoi",
+  "att": "TATA",
+  "got": "TATA",
+  "ok": true,
+  "s": "",
+  "x": "Je peux : répondre à vos questions sur AYNEHA avec les pages du site ; traduire un mot (« enfant en songhay »)"
+ },
+ {
+  "q": "que sais tu faire",
+  "att": "TATA",
+  "got": "TATA",
+  "ok": true,
+  "s": "",
+  "x": "Je peux : répondre à vos questions sur AYNEHA avec les pages du site ; traduire un mot (« enfant en songhay »)"
+ },
+ {
+  "q": "tu peux m'aider",
+  "att": "TATA",
+  "got": "TATA",
+  "ok": true,
+  "s": "",
+  "x": "Je peux : répondre à vos questions sur AYNEHA avec les pages du site ; traduire un mot (« enfant en songhay »)"
+ },
+ {
+  "q": "tu parles songhay ?",
+  "att": "TATA",
+  "got": "TATA",
+  "ok": true,
+  "s": "",
+  "x": "Je comprends le français et l'anglais. Pour le songhay, je connais les mots du lexique du site : demandez par "
+ },
+ {
+  "q": "TATA ?",
+  "att": "TATA",
+  "got": "TATA",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "qui a cree ayneha",
+  "att": "apropos.html",
+  "got": "apropos.html",
+  "ok": true,
+  "s": "Le créateur",
+  "x": "AYNEHA a été conçu et créé par Mahamadou Issiaka MAIGA , dit MAIGUS , créateur de l'écriture AYNEHA, originair"
+ },
+ {
+  "q": "qui est maigus",
+  "att": "apropos.html",
+  "got": "apropos.html",
+  "ok": true,
+  "s": "Le créateur",
+  "x": "AYNEHA a été conçu et créé par Mahamadou Issiaka MAIGA , dit MAIGUS , créateur de l'écriture AYNEHA, originair"
  }
 ]
