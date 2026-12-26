@@ -33,6 +33,7 @@ import ouvertures as OUVERTURES  # noqa: E402
 import apercus as APERCUS  # noqa: E402
 import recherche as RECHERCHE  # noqa: E402
 import publications as PUBLICATIONS  # noqa: E402
+import windila as WINDILA  # noqa: E402
 
 SITE_URL = "https://ayneha.org"
 CONTACT = "contact@ayneha.org"
@@ -114,6 +115,9 @@ def macros(src, lang="fr"):
     src = src.replace("{{apps-accueil}}", rendu_apps_accueil())
     src = src.replace("{{portes}}", rendu_portes(lang == "en"))
     src = src.replace("{{publications}}", PUBLICATIONS.rendu(lang, ANNEE))
+    src = src.replace("{{windila-ouest}}", WINDILA.rendu(lang == "en"))
+    src = src.replace("{{windila-nombre}}", str(WINDILA.nombre()))
+    src = re.sub(r"\{\{windila:([a-z0-9-]+)\}\}", lambda m: f'<a class="lien-windila" href="{WINDILA.lien(m.group(1), lang == "en")}" rel="noopener">windila</a>', src)
     src = src.replace("{{nb-publications}}", str(PUBLICATIONS.nombre(lang)))
     src = src.replace("{{nb-apps}}", str(len(APPS.APPS)))
     src = src.replace("{{nb-outils}}", str(len(OUVERTURES.OUTILS)))
@@ -1139,6 +1143,7 @@ def ecrire_pwa(version):
 
 
 def main():
+    WINDILA.actualiser()
     alias_hors_du_site()
     OUVERTURES.outils_copies()
     OUVERTURES.liste_publique()

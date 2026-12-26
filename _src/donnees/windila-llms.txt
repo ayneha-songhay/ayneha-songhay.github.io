@@ -1,0 +1,155 @@
+# windila, les écritures d'Afrique
+
+> windila recense 108 écritures créées en Afrique ou par des Africains, anciennes ou récentes, encodées dans Unicode ou non : créateur, date, langues, type, sens d'écriture, inventaire des signes, polices libres, apprentissage, usage et sources. Site bilingue français / anglais, édité à Gao, Mali, par le créateur de l'écriture AYNEHA. Textes et données sous licence CC BY-SA 4.0.
+
+windila is a bilingual (French/English) census of 108 African writing systems, with sources, Unicode status and free fonts. Texts and data are licensed CC BY-SA 4.0.
+
+Chaque fiche indique son statut : d'où viennent ses informations (sources publiques ou formulaire) et si elle est confirmée par son créateur ou par un spécialiste. Les points non vérifiés sont signalés dans le texte, et les divergences entre sources sont conservées plutôt que lissées.
+
+## Licence et citation
+
+- Textes des fiches et fichiers de données : Creative Commons Attribution - Partage dans les mêmes conditions 4.0 (CC BY-SA 4.0), https://creativecommons.org/licenses/by-sa/4.0/
+- Attribution obligatoire : citer windila et l'adresse de la fiche utilisée.
+- Partage à l'identique : toute version modifiée doit rester sous CC BY-SA 4.0.
+- Non couverts par cette licence : les polices, les dessins de glyphes, les logos et les contenus de tiers. La licence de chaque police est indiquée sur sa fiche.
+- Forme de citation : windila, « N'Ko », recensement des écritures d'Afrique, fiche mise à jour le 6 novembre 2026, https://windila.org/fr/n-ko.html
+- La version française est la version de référence ; la version anglaise est une traduction.
+
+## Données
+
+- [ecritures.csv](https://windila.org/donnees/ecritures.csv) : les 108 fiches en français, 38 colonnes, séparateur point-virgule, UTF-8.
+- [ecritures-en.csv](https://windila.org/donnees/ecritures-en.csv) : les mêmes fiches en anglais, mêmes colonnes.
+- [llms-full.txt](https://windila.org/llms-full.txt) : le contenu des 108 fiches en clair, un bloc par écriture.
+- [sitemap.xml](https://windila.org/sitemap.xml) : les 378 adresses du site, français et anglais.
+
+Colonnes du CSV : slug;nom;createur;date;pays_region;langues;sens;type_ecriture;epoque;statut_unicode;detail_unicode;police;police_licence;police_fichier;clavier;outils;liens_outils;saisie_mobile;inventaire;glyphes;glyphes_image;ordre;accents;tons;principe;chiffres;apprentissage;usage;sources;contrib_nom;contrib_ville;contrib_pays;contrib_email;contrib_role;niveau_fiche;statut_fiche;a_la_une;score_calcule.
+
+## Comment lire les données
+
+- Une même fiche existe en français (/fr/) et en anglais (/en/) : remplacer /fr/ par /en/ dans l'adresse.
+- Le pourcentage indique le renseignement de la fiche (note sur 25 points), jamais la valeur d'une écriture. Il vaut toujours 4 fois les points : 21/25 = 84 %.
+- « Non encodé » signifie qu'aucune proposition Unicode n'a abouti à ce jour, pas que l'écriture n'existe pas.
+- Dans les champs de texte (principe, usage, sources...), un « ; » sépare en général des notes issues de sources différentes : ne pas les fusionner en une seule affirmation. Exception : dans une liste de lettres ou de signes (champs inventaire et ordre, par exemple l'ajami), le « ; » sépare simplement les éléments de la liste.
+- « Créateur individuel non identifié » est une mention d'affichage, pas un nom.
+
+## Fiches (108)
+
+- [N'Ko](https://windila.org/fr/n-ko.html) : Solomana Kanté · Guinée, Côte d'Ivoire, Mali · Alphabet · Encodé · 100 %
+- [Vai](https://windila.org/fr/vai.html) : Momolu Duwalu Bukele, de Jondu (comté de Grand Cape Mount, Libéria) · Libéria · Syllabaire · Encodé · 100 %
+- [Adlam](https://windila.org/fr/adlam.html) : Ibrahima et Abdoulaye Barry, 1989 · Guinée, Sénégal, Gambie · Alphabet · Encodé · 100 %
+- [Bamum](https://windila.org/fr/bamum.html) : Roi Ibrahim Njoya, 1896 - vers 1910 · Cameroun · Syllabaire · Encodé · 100 %
+- [Tifinagh Touareg](https://windila.org/fr/tifinagh-touareg.html) : Pas de créateur connu ; descend de l'alphabet saharien libyque, conservé par les Touaregs · Algérie, Mali, Niger, Burkina Faso · Abjad · Encodé · 96 %
+- [Néo-Tifinagh](https://windila.org/fr/neo-tifinagh.html) : Académie berbère (Paris), années 1970 selon Wikipédia ; version normalisée par l'IRCAM… · Maroc, Algérie · Alphabet · Encodé · 100 %
+- [Ge'ez (fidel)](https://windila.org/fr/ge-ez-fidel.html) : Royaume d'Aksoum, Ier-IVe s. · Éthiopie, Érythrée · Alphasyllabaire · Encodé · 100 %
+- [Osmanya](https://windila.org/fr/osmanya.html) : Osman Yusuf Kenadid, 1920-1922 · Somalie · Alphabet · Encodé · 96 %
+- [Mende Kikakui](https://windila.org/fr/mende-kikakui.html) : Mohamed Turay, vers 1917 ; Kisimi Kamara et ses frères ont ensuite ajouté plus de 150… · Sierra Leone · Syllabaire · Encodé · 100 %
+- [Bassa Vah](https://windila.org/fr/bassa-vah.html) : Créateur inconnu ; remise en usage par Thomas Flo Lewis au Libéria ; selon Slager (2008)… · Libéria · Alphabet · Encodé · 100 %
+- [Medefaidrin](https://windila.org/fr/medefaidrin.html) : Église Obɛri Ɔkaimɛ ; langue et écriture attribuées à Michael Ukpong et Akpan Akpan… · Nigeria · Alphabet · Encodé · 100 %
+- [Garay](https://windila.org/fr/garay.html) : Assane Faye, 1961 · Sénégal, Gambie · Alphabet · Encodé · 100 %
+- [Hiéroglyphes égyptiens](https://windila.org/fr/hieroglyphes-egyptiens.html) : Créateur individuel non identifié · Égypte · Logographique · Encodé · 88 %
+- [Alphabet copte](https://windila.org/fr/alphabet-copte.html) : Alphabet grec complété par 6 ou 7 lettres issues du démotique · Égypte · Alphabet · Encodé · 100 %
+- [Écriture méroïtique](https://windila.org/fr/ecriture-meroitique.html) : Créateur inconnu (écriture apparue au IIIe siècle av. J.-C.) · Soudan (Kush) · Alphasyllabaire · Encodé · 96 %
+- [Hiératique](https://windila.org/fr/hieratique.html) : Créateur individuel non identifié : écriture cursive issue des hiéroglyphes · Égypte · Logographique · Via écriture parente · 72 %
+- [Démotique égyptien](https://windila.org/fr/demotique-egyptien.html) : Créateur individuel non identifié : écriture cursive issue de l'écriture égyptienne · Égypte · Logographique · Non encodé · 72 %
+- [Libyco-berbere](https://windila.org/fr/libyco-berbere.html) : Créateur individuel non identifié · Afrique du Nord · Abjad · Non encodé · 80 %
+- [Punique](https://windila.org/fr/punique.html) : Créateur individuel non identifié : évolution de l'alphabet phénicien · Carthage, Afrique du Nord · Abjad · Via écriture parente · 80 %
+- [Nubien (copte onciale)](https://windila.org/fr/nubien-copte-onciale.html) : Créateur individuel non identifié : adaptation de l'alphabet copte · Nubie · Alphabet · Encodé · 76 %
+- [AYNEHA](https://windila.org/fr/ayneha.html) : Mahamadou Issiaka MAIGA (MAIGUS) · Mali · Alphabet · Non encodé · 100 %
+- [Nsibidi](https://windila.org/fr/nsibidi.html) : Ancien, vers 400-1400 apr. J.-C. · Nigeria (Calabar), Cameroun · Idéographique · Non encodé · 84 %
+- [Néo-Nsibidi](https://windila.org/fr/neo-nsibidi.html) : À confirmer · Nigeria, Cameroun · À confirmer · Non encodé · 88 %
+- [Mandombe](https://windila.org/fr/mandombe.html) : David Wabeladio Payi (1957-2013), 1978 · RD Congo · Alphasyllabaire · Non encodé · 92 %
+- [Masaba](https://windila.org/fr/masaba.html) : Woyo Couloubayi (vers 1910-1982) et deux autres personnes, 1930 (selon la proposition… · Mali · Syllabaire · Non encodé · 100 %
+- [N'Ti](https://windila.org/fr/n-ti.html) : Adama Konté, de Nioro du Sahel (Mali), selon la proposition Unicode L2/26-028R // L'Atlas… · Mali, Congo, Côte d'Ivoire · Alphabet · Non encodé · 96 %
+- [Dogon NÈNÈ](https://windila.org/fr/dogon-nene.html) : Yahya Sékou Sallah GUINDO // Maître coranique à Bankass · Mali : Bankass, région de Bandiagara (pays dogon) · Alphabet · Non encodé · 100 %
+- [Bété](https://windila.org/fr/bete.html) : Frédéric Bruly Bouabré (artiste ivoirien) · Côte d'Ivoire · Syllabaire · Non encodé · 92 %
+- [Loma](https://windila.org/fr/loma.html) : Wido Zobo (Widɔ Zoɓo), de Boneketa (Libéria) · Libéria, Guinée · Syllabaire · Non encodé · 92 %
+- [Kpelle](https://windila.org/fr/kpelle.html) : Chef Gbili de Sanoyie (Libéria) · Libéria, Guinée · Syllabaire · Non encodé · 88 %
+- [Gola](https://windila.org/fr/gola.html) : Pas de créateur identifié : un étudiant gola disait avoir appris l'écriture de son… · Libéria, Sierra Leone · Alphabet · Non encodé · 76 %
+- [Gbékoun](https://windila.org/fr/gbekoun.html) : Togbédji Adigbè, de Dangbo (locuteur du dialecte wémè du fon) · Bénin · Alphabet · Non encodé · 88 %
+- [Goulsse](https://windila.org/fr/goulsse.html) : Wenitte Apiou et Babaguioue Micareme Akouabou (Burkina Faso), avec d'autres personnes… · Burkina Faso, Afrique de l'Ouest · Alphabet · Non encodé · 92 %
+- [Minim Dag Noore](https://windila.org/fr/minim-dag-noore.html) : Mahamadi Ouédraogo, né en 1982 à Lamba (province du Tuy, Burkina Faso) · Burkina Faso · Alphabet · Non encodé · 92 %
+- [Fula Ba](https://windila.org/fr/fula-ba.html) : Adama Ba ; né au Mali vers le début des années 1920, de grands-parents (ou… · Mali · Alphabet · Non encodé · 72 %
+- [Fula Dita](https://windila.org/fr/fula-dita.html) : Oumar Dembélé ; né à Bamako en 1939, selon l'Atlas of Endangered Alphabets · Afrique de l'Ouest · Alphabet · Non encodé · 76 %
+- [Koré Sèbèli](https://windila.org/fr/kore-sebeli.html) : Mohamed Bentoura Bangoura, 2009 · Guinée, Sierra Leone · Alphabet · Non encodé · 88 %
+- [Ndébé](https://windila.org/fr/ndebe.html) : Lotanna Igwe-Odunze, 2009-2020 · Nigeria · Syllabaire · Non encodé · 76 %
+- [Nwagu Aneke](https://windila.org/fr/nwagu-aneke.html) : Nwagu Aneke, années 1950 ; propriétaire terrien prospère et devin d'Umuleri (Anambra… · Nigeria · Syllabaire · Non encodé · 76 %
+- [Odùduwà (Ohùn Odùduwà)](https://windila.org/fr/oduduwa-ohun-oduduwa.html) : Tolulasé Ogunosin, 2016-2017 · Nigeria, Bénin · Alphabet · Non encodé · 84 %
+- [Yoruba Holy Writing](https://windila.org/fr/yoruba-holy-writing.html) : Josiah Olunowo Oshitelu (1902-1966), catéchiste anglican né à Ogere, fondateur… · Nigeria, Bénin · À confirmer · Non encodé · 76 %
+- [Rainbow Oracle (Edo)](https://windila.org/fr/rainbow-oracle-edo.html) : Aba Ota, qui se faisait appeler « Oka of Ururu Esan » · Nigeria · Syllabaire · Non encodé · 72 %
+- [Eghap (Bagam)](https://windila.org/fr/eghap-bagam.html) : Roi Pufong des Bagam · Cameroun · Logographique · Non encodé · 84 %
+- [Lusona (Tusona)](https://windila.org/fr/lusona-tusona.html) : Créateur individuel non identifié : pratique traditionnelle · Angola, Zambie, RD Congo · Idéographique · Non encodé · 68 %
+- [Borama (Gadabuursi)](https://windila.org/fr/borama-gadabuursi.html) : Sheikh Abdurahman Sheikh Nuur ; enseignant coranique et fils du cadi (juge) de Borama… · Somalie · Alphabet · Non encodé · 84 %
+- [Kaddare](https://windila.org/fr/kaddare.html) : Hussein Sheikh Ahmed Kaddare, cheikh soufi du clan abgaal (Hawiye) · Somalie · Alphabet · Non encodé · 92 %
+- [Oromo (Sheikh Bakri Sapalo, Shaaldaa)](https://windila.org/fr/oromo-sheikh-bakri-sapalo.html) : Sheikh Bakri Sapalo, fin des années 1950 · Éthiopie · Alphasyllabaire · Non encodé · 92 %
+- [Meru](https://windila.org/fr/meru.html) : À confirmer · Kenya · Alphabet · Via écriture parente · 72 %
+- [Ndiko Jonam (Luo Lakeside)](https://windila.org/fr/ndiko-jonam.html) : Kefa Ombewa (lettres) // Paul Sidandi (chiffres) · Kenya · Alphabet · Non encodé · 100 %
+- [Njano](https://windila.org/fr/njano.html) : À confirmer · Kenya · Alphabet · Non encodé · 76 %
+- [Zaghawa (Beria)](https://windila.org/fr/zaghawa-beria.html) : Adam Tajir, années 1950 // Version adaptée par le vétérinaire Siddick Adam Issa en 2000… · Soudan (Darfour), Tchad · Alphabet · Encodé · 96 %
+- [Nilerian (New Muonjang)](https://windila.org/fr/nilerian-new-muonjang.html) : Aleu Majok Aleu, ingénieur et chercheur sud-soudanais ; co-directeur et analyste… · Soudan du Sud · Alphabet · Non encodé · 88 %
+- [Mwangwego](https://windila.org/fr/mwangwego.html) : Nolence Moses Mwangwego, linguiste · Malawi · Alphasyllabaire · Non encodé · 96 %
+- [Ditema tsa Dinoko (isiBheqe SoHlamvu)](https://windila.org/fr/ditema-tsa-dinoko-isibheqe-sohlamvu.html) : Collectif de linguistes, de programmeurs et de designers (selon une source citée… · Afrique du Sud, Afrique australe · Syllabaire · Non encodé · 88 %
+- [Umwero](https://windila.org/fr/umwero.html) : Kwizera Mugisha · Rwanda, Afrique de l’Est · Alphabet · Non encodé · 100 %
+- [Zou](https://windila.org/fr/zou.html) : Félix Olivier Mpélé Mvoutou, artiste-inventeur congolais · République du Congo · Alphabet · Non encodé · 80 %
+- [Adinkra Alphabet](https://windila.org/fr/adinkra-alphabet.html) : Charles Korankye, 2015 · Ghana, Côte d'Ivoire · Alphabet · Non encodé · 100 %
+- [Adinkra (symboles)](https://windila.org/fr/adinkra-symboles.html) : Créateur individuel non identifié : symboles traditionnels · Ghana, Côte d'Ivoire · Idéographique · Non encodé · 64 %
+- [Haoussa (Salifou Hausa, Gobiri)](https://windila.org/fr/haoussa-salifou-hausa.html) : Alphabet associé au nom d'Adaré Salifou, selon Rovenchak (2012). Le rôle exact de cette… · Niger · Alphabet · Non encodé · 76 %
+- [Haoussa (Raina Kama)](https://windila.org/fr/haoussa-raina-kama.html) : Cercle d'écrivains de romans d'amour (soyayya) du nord du Nigeria, nommé Raina Kama… · Nigeria · Alphabet · Non encodé · 76 %
+- [Haoussa (Tafi)](https://windila.org/fr/haoussa-tafi.html) : Musa D. Abdullahi · Nigeria · Alphabet · Non encodé · 96 %
+- [Ajami (arabe adapté)](https://windila.org/fr/ajami-arabe-adapte.html) : Pas d'inventeur unique · Sahel, Afrique subsaharienne · Abjad · Via écriture parente · 100 %
+- [Wolofal](https://windila.org/fr/wolofal.html) : À confirmer · Sénégal · Abjad · Via écriture parente · 84 %
+- [Wadaad (Somalie)](https://windila.org/fr/wadaad-somalie.html) : Créateur individuel non identifié : adaptation traditionnelle de l'alphabet arabe · Corne de l'Afrique · Abjad · Via écriture parente · 72 %
+- [Hausa Ajami](https://windila.org/fr/hausa-ajami.html) : Créateur individuel non identifié : adaptation traditionnelle de l'alphabet arabe · Nord du Nigeria, Niger · Abjad · Via écriture parente · 80 %
+- [Alphabet de référence africain (ARA)](https://windila.org/fr/alphabet-de-reference-africain-ara.html) : UNESCO, conférence de Niamey, 1978 // Révision de 1982 par Michael Mann et David Dalby · Afrique · Alphabet · Via écriture parente · 88 %
+- [Songhay (écriture de droite à gauche, 2019)](https://windila.org/fr/songhay-rtl-2019.html) : Ibn Achour Ousmane Touré · Mali · Alphabet · Non encodé · 84 %
+- [Biiriize Hanney (BI-H)](https://windila.org/fr/biiriize-hanney.html) : Dr Ibrahim Guéro M. // Désigné comme concepteur de l'alphabet dans le manuel… · Niger, Bénin, Burkina Faso, Mali, Nigeria · Alphabet · Non encodé · 100 %
+- [EpChos](https://windila.org/fr/epchos.html) : Mahouna Prumas Katakenon // Béninois · Bénin · Alphabet · Non encodé · 80 %
+- [Adinkra Nkyea](https://windila.org/fr/adinkra-nkyea.html) : Non identifié publiquement : selon le créateur de l'Adinkra Alphabet, le créateur… · Ghana · Syllabaire · Non encodé · 68 %
+- [Nsibidi moderne (KBI Type 2026)](https://windila.org/fr/nsibidi-moderne.html) : Jordan Williams (conception de la police, d'après la page KBI Type 2026) · Nigeria, Cameroun · Logographique · Non encodé · 80 %
+- [Zanan](https://windila.org/fr/zanan.html) : Non identifié · Niger · Alphabet · Non encodé · 88 %
+- [Salam](https://windila.org/fr/salam.html) : Samuel Kamau (selon la page Omniglot: https://www.omniglot.com/conscripts/salam.htm) · Afrique de l'Est · Alphabet · Non encodé · 80 %
+- [Kabas (alphabet zarma)](https://windila.org/fr/kabas.html) : Abdoul Karim Oumarou Issaka · Niger · Alphabet · Non encodé · 68 %
+- [Sigi](https://windila.org/fr/sigi.html) : Ambéré BANOU · Mali (Bandiagara) · Alphabet · Non encodé · 72 %
+- [Wolof Saaliw Wi (Saaliw-wi, « Wolof wi »)](https://windila.org/fr/wolof-saaliw-wi.html) : Saliou Mbaye · Sénégal · Alphabet · Non encodé · 80 %
+- [Caytu (Caytu Wolof)](https://windila.org/fr/caytu.html) : Cheikh Talibouya Seck · Sénégal · Alphabet · Non encodé · 80 %
+- [Soni (Soni Alphabet)](https://windila.org/fr/soni.html) : Kaa Bully Nimaga · Gambie · Alphabet · Non encodé · 72 %
+- [FaYé (Yoruba FaYe)](https://windila.org/fr/faye.html) : Remi-Niyi Alaran · Nigeria · Alphabet · Non encodé · 76 %
+- [Aka Umuagbara (Aka Uli, Aka Umuogbara)](https://windila.org/fr/aka-umuagbara.html) : Dr Ogonna Anaagudo-Agu · Nigeria (Calabar) · À confirmer · Non encodé · 68 %
+- [Walābū (écriture oromo Walābū)](https://windila.org/fr/walabu.html) : Cheikh Kemal Adem · Éthiopie (Bale) · Alphabet · Non encodé · 76 %
+- [Kenzi (alphabet nubien kenzi d'Omar Hassan Al-Daboodi)](https://windila.org/fr/kenzi.html) : Omar Hassan Al-Daboodi · Égypte, Soudan · Alphabet · Non encodé · 72 %
+- [Nouveau nubien (New Nubian alphabet d'El Tayeb Saeed)](https://windila.org/fr/nouveau-nubien.html) : El Tayeb Saeed (Tayeb Saeed) · Soudan · Alphabet · Non encodé · 76 %
+- [Écriture fulfulde de Moodibbo Bello (Daada Maaje)](https://windila.org/fr/moodibbo-bello.html) : Moodibbo Bello Aamadu Mohammadu · Cameroun (Nord) · Alphabet · Non encodé · 72 %
+- [Miriden (Miridén)](https://windila.org/fr/miriden.html) : Yacouba Diakité (Mata Yakouba Diakité, dit « Paracétamol ») · Guinée (Siguiri, Haute-Guinée) · Alphabet · Non encodé · 80 %
+- [Écriture dazaga (Dazaga-Gorane)](https://windila.org/fr/dazaga.html) : Youssouf Mahamat Kerim (communauté karra-gourane de Berlin-Brandebourg), avec Julian A… · Tchad · Alphabet · Non encodé · 88 %
+- [Asawansiguiru](https://windila.org/fr/asawansiguiru.html) : Bah Seega Xooren Magassa · Mali · À confirmer · Non encodé · 68 %
+- [Sorabe (sora-be, écriture arabico-malgache)](https://windila.org/fr/sorabe.html) : Créateur individuel non identifié : tradition antemoro (lettrés katibo) · Madagascar (Sud-Est, région de Vohipeno) · Abjad · Via écriture parente · 72 %
+- [Idéogrammes bambara](https://windila.org/fr/ideogrammes-bambara.html) : Créateur individuel non identifié : tradition collective bambara · Mali · Idéographique · Non encodé · 56 %
+- [Idéogrammes bozo](https://windila.org/fr/ideogrammes-bozo.html) : Créateur individuel non identifié : tradition collective bozo · Mali · Idéographique · Non encodé · 52 %
+- [Pictogrammes et idéogrammes dogon anciens](https://windila.org/fr/dogon-anciens.html) : Créateur individuel non identifié : tradition collective dogon · Mali (falaise de Bandiagara) · Idéographique · Non encodé · 56 %
+- [Ga Samai (symboles ga)](https://windila.org/fr/ga-samai.html) : Créateur individuel non identifié : symboles traditionnels des peuples ga et ga-dangme · Ghana (région d'Accra) · Idéographique · Non encodé · 56 %
+- [Gĩcandĩ (Gicandi)](https://windila.org/fr/gicandi.html) : Créateur individuel non identifié : tradition collective kikuyu (agĩkũyũ) · Kenya · Idéographique · Non encodé · 60 %
+- [Cosmogramme kongo (dikenga, croix yowa)](https://windila.org/fr/cosmogramme-kongo.html) : Créateur individuel non identifié : tradition collective du peuple bakongo · RD Congo, Congo, Angola, Gabon · Idéographique · Non encodé · 52 %
+- [Écritures secrètes harari (Suriyani, « alphabet d'Ibrahim »)](https://windila.org/fr/harari-secret.html) :  · Éthiopie (Harar) · À confirmer · Non encodé · 56 %
+- [Alphabet kru (Kru Alphabet)](https://windila.org/fr/kru.html) :  · Non indiquée par la source ; pays des langues citées… · À confirmer · Non encodé · 44 %
+- [Écriture cursive de Ménélik II (Menelik Cursive Script, « adisu fidel »)](https://windila.org/fr/menelik-cursive.html) : Attribuée à l'empereur Ménélik II · Éthiopie · Alphasyllabaire · Non encodé · 76 %
+- [Alphabet afar (Qafar Feera, « Dimis kee Redo »)](https://windila.org/fr/afar.html) : Dimis (Ahmed Abdallah Hamad) et Redo (Gamaladdin Abdulkadir) · Djibouti, Érythrée, Éthiopie · Alphabet · Via écriture parente · 92 %
+- [Chivabwe](https://windila.org/fr/chivabwe.html) : Duncan Junior Kutya · Afrique australe · Syllabaire · Non encodé · 92 %
+- [Néoméroïtique](https://windila.org/fr/neomeroitic.html) : Amundé Musango · Afrique et Guyane française · Alphabet · Non encodé · 88 %
+- [Proto-sinaïtique](https://windila.org/fr/proto-sinaitique.html) : Créateur individuel non identifié : des locuteurs d'une langue sémitique vivant en Égypte… · Égypte · Abjad · Non encodé · 64 %
+- [Lukasa](https://windila.org/fr/lukasa.html) : Créateur individuel non identifié : société Mbudye (Bambudye) des Luba, qui fabriquait… · RD Congo · Idéographique · Non encodé · 56 %
+- [Kii (écriture de Ngamga)](https://windila.org/fr/kii.html) : Romuald Franklin Ngamga, du Cameroun, et Hye Yeon Nam · Hors d'Afrique (créateur originaire du Cameroun) · Alphasyllabaire · Non encodé · 68 %
+- [Écriture oromo non déchiffrée](https://windila.org/fr/oromo-non-dechiffree.html) : Créateur individuel non identifié // Selon L2/23-203, elle a peut-être été utilisée… · Éthiopie · À confirmer · Non encodé · 44 %
+- [Anjẹmi (ajami yoruba)](https://windila.org/fr/anjemi.html) : Créateur individuel non identifié : pratique collective des lettrés musulmans yoruba //… · Nigeria (pays yoruba) · Abjad · Via écriture parente · 64 %
+- [Ajami swahili](https://windila.org/fr/ajami-swahili.html) : Créateur individuel non identifié : pratique collective // Le standard le plus reconnu… · Kenya, Tanzanie, Somalie · Abjad · Via écriture parente · 68 %
+- [Haoussa (alphabet de Yusuf Zakariya Alkanawi)](https://windila.org/fr/haoussa-alkanawi.html) : Yusuf Zakariya Alkanawi, élève d'une école coranique (Nigeria) · Nigeria · Alphabet · Non encodé · 68 %
+- [Nkoma](https://windila.org/fr/nkoma.html) : Paoli Mbongo, de Kinshasa (selon Omniglot) · République démocratique du Congo (Kinshasa) · Alphabet · Non encodé · 76 %
+
+## Pages du site
+
+- [Accueil](https://windila.org/) : chiffres clés et toutes les fiches.
+- [Atlas](https://windila.org/fr/atlas.html) : recherche et filtres par type, statut Unicode, région, époque, statut de fiche.
+- [Règles](https://windila.org/fr/regles.html) : ce qu'une fiche doit dire, et le calcul du score.
+- [Créateurs](https://windila.org/fr/createurs.html) : ajouter une écriture ou corriger une fiche.
+- [À propos](https://windila.org/fr/apropos.html) : le projet, la licence, l'éditeur.
+- [Polices](https://windila.org/fr/polices.html) : les polices libres de windila, à télécharger avec leur licence.
+- [Glossaire](https://windila.org/fr/glossaire.html) : les mots techniques des écritures, de la linguistique et du patrimoine, expliqués simplement.
+- [Mentions légales et confidentialité](https://windila.org/fr/mentions.html).

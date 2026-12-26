@@ -100,15 +100,23 @@
       for (var i = 0; i < termes.length; i++) if (!positions(e._n, termes[i], DEBUT).length) return;
       var occ = 0;
       termes.forEach(function (t) { occ += compter(e.t + " " + e.s + " " + e.x, t); });
-      var score = occ + (positions(norm(e.s), termes[0], DEBUT).length ? 8 : 0) + (positions(norm(e.t), termes[0], DEBUT).length ? 12 : 0);
-      if (/^(confidentialite|mentions-legales)/.test(e.p)) score *= 0.25; /* pages juridiques : après le reste */
-      if (!parPage[e.p]) { parPage[e.p] = { p: e.p, t: e.t, occ: 0, score: 0, sections: [] }; ordre.push(parPage[e.p]); }
+      var dansTitre = positions(norm(e.t), termes[0], DEBUT).length > 0, dansSection = positions(norm(e.s), termes[0], DEBUT).length > 0;
+      var score = occ + (dansSection ? 8 : 0) + (dansTitre ? 12 : 0);
+      var juri = /^(confidentialite|mentions-legales)/.test(e.p);
+      /* pages juridiques : seulement si le mot cherché est dans leur titre ou un titre de section
+         (« confidentialité », « données », « licence »...), sinon après le reste */
+      if (juri && !dansTitre && !dansSection) score *= 0.25;
+      if (!parPage[e.p]) { parPage[e.p] = { p: e.p, t: e.t, occ: 0, score: 0, sections: [], pertinent: false }; ordre.push(parPage[e.p]); }
       var g = parPage[e.p];
+      if (dansTitre || dansSection) g.pertinent = true;
+      /* « Confidentialité : Clavier » : seul « Confidentialité » dit le sujet de la page */
+      if (positions(norm(e.t.split(":")[0]), termes[0], DEBUT).length) g.sujet = true;
       g.occ += occ; g.score += score;
       g.sections.push({ s: e.s, a: e.a, x: e.x, occ: occ, score: score });
     });
     ordre.forEach(function (g) { g.sections.sort(function (a, b) { return b.score - a.score; }); });
-    var juridique = function (g) { return /^(confidentialite|mentions-legales)/.test(g.p) ? 1 : 0; };
+    /* pages juridiques après les autres, sauf quand on cherche leur sujet même (confidentialité, mentions légales) */
+    var juridique = function (g) { return /^(confidentialite|mentions-legales)/.test(g.p) && !g.sujet ? 1 : 0; };
     ordre.sort(function (a, b) { return juridique(a) - juridique(b) || b.score - a.score; });
     var mots = INDEX.mots.filter(function (m) {
       for (var i = 0; i < termes.length; i++) if (!positions(m._n, termes[i], DEBUT).length) return false;
@@ -181,10 +189,11 @@
       var res = chercher(q);
       if (!res) return;
       /* Moins de résultats, les meilleurs d'abord (retour de Maïgus, 26 déc. 2026) :
-         - les pages juridiques (confidentialité, mentions) seulement si rien d'autre n'est trouvé ;
+         - les pages juridiques (confidentialité, mentions) quand on cherche leur sujet (mot dans leur
+           titre ou un titre de section), sinon seulement si rien d'autre n'est trouvé ;
          - pour chaque page, le passage le plus utile seulement (les autres s'ouvrent d'un clic) ;
          - 6 pages et 4 mots du lexique d'abord, le reste derrière un bouton. */
-      var juri = function (g) { return /^(confidentialite|mentions-legales)/.test(g.p); };
+      var juri = function (g) { return /^(confidentialite|mentions-legales)/.test(g.p) && !g.pertinent; };
       var pages = res.pages.filter(function (g) { return !juri(g); });
       if (!pages.length) pages = res.pages;
       if (!pages.length && !res.mots.length) {
