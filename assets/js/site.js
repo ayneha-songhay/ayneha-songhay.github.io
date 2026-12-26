@@ -204,11 +204,10 @@
   /* Tout le site hors connexion dès la première visite : une fois le site ouvert, toutes les pages,
      les outils et ce qu'il faut pour les afficher (styles, scripts, polices, données) sont gardés sur
      l'appareil, en arrière-plan, images comprises. Seuls les fichiers à télécharger (applications, livres,
-     police) restent en ligne. Rien n'est fait si le téléphone demande d'économiser les données (mode
-     économie de données, réseau 2G), et c'est refait seulement quand le site change de version. */
+     police) restent en ligne. Le site se télécharge ainsi une bonne fois (environ 6 Mo), ce qui
+     économise les données ensuite ; seuls les fichiers modifiés sont repris quand le site change de version. */
   if ("serviceWorker" in navigator && window.fetch && (location.protocol === "https:" || location.hostname === "localhost")) {
-    var co = navigator.connection || {};
-    if (!co.saveData && !/(^|-)2g$/.test(co.effectiveType || "")) {
+    {
       var srcA = (document.currentScript && document.currentScript.src) || "";
       var baseA = srcA.indexOf("assets/js/site.js") > -1 ? srcA.split("assets/js/site.js")[0] : "";
       var lancerCopie = function () {
