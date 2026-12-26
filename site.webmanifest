@@ -1,0 +1,45 @@
+{
+ "name": "AYNEHA - l'écriture de la langue songhay",
+ "short_name": "AYNEHA",
+ "description": "L'alphabet AYNEHA, ses outils et ses ressources, même sans connexion.",
+ "lang": "fr",
+ "dir": "ltr",
+ "start_url": "./index.html?source=pwa",
+ "scope": "./",
+ "id": "./",
+ "display": "standalone",
+ "background_color": "#0E1A30",
+ "theme_color": "#0E1A30",
+ "icons": [
+  {
+   "src": "assets/img/icone-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "assets/img/icone-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Rechercher",
+   "url": "./index.html?rechercher=1"
+  },
+  {
+   "name": "L'alphabet",
+   "url": "./alphabet.html"
+  },
+  {
+   "name": "Transcripteur",
+   "url": "./convertisseur.html"
+  },
+  {
+   "name": "Quiz",
+   "url": "./quiz.html"
+  }
+ ]
+}

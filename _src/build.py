@@ -635,6 +635,17 @@ PORTES_EN = [
 ]
 
 
+def carte_installer(en=False):
+    """Carte « Installer AYNEHA » : cachée par défaut, montrée par site.js quand l'appareil le permet."""
+    if en:
+        return """<div class="installer" hidden><div><strong>Install AYNEHA on your device</strong><p>The whole site as an app, with its own icon, that also works offline.</p>
+      <p class="installer-ios" hidden>On iPhone: tap the Share button, then “Add to Home Screen”.</p></div>
+      <div class="boutons"><button type="button" class="btn btn-petit" data-installer hidden>Install</button><button type="button" class="btn btn-ligne btn-petit" data-tout-enregistrer hidden>Save the whole site for offline use</button></div></div>"""
+    return """<div class="installer" hidden><div><strong>Installez AYNEHA sur votre appareil</strong><p>Tout le site comme une application, avec son icône, qui marche aussi sans connexion.</p>
+      <p class="installer-ios" hidden>Sur iPhone : touchez le bouton Partager, puis « Sur l'écran d'accueil ».</p></div>
+      <div class="boutons"><button type="button" class="btn btn-petit" data-installer hidden>Installer</button><button type="button" class="btn btn-ligne btn-petit" data-tout-enregistrer hidden>Tout enregistrer pour l'utiliser sans connexion</button></div></div>"""
+
+
 def rendu_portes(en=False):
     cartes = []
     for cle, titre, sous, liens in (PORTES_EN if en else PORTES):
@@ -647,6 +658,7 @@ def rendu_portes(en=False):
     <h2 id="portes-titre" class="portes-titre">{titre}</h2>
     <p class="reprendre" hidden><span>{reprendre}</span> <a href="#"></a></p>
     <div class="portes">{"".join(cartes)}</div>
+    {carte_installer(en)}
   </div>
 </section>'''
 
@@ -871,6 +883,9 @@ def _page_brut(meta, corps, lang="fr"):
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AYNEHA">
 <link rel="preload" href="assets/fonts/ayneha-pro.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css?v={VERSION}">
@@ -1043,6 +1058,44 @@ def alias_hors_du_site():
                     print("alias remplacé :", os.path.relpath(chemin, RACINE))
 
 
+# ---------------------------------------------------------------- PWA (refonte 2026-12)
+# Le site entier s'installe comme une application (Android, iPhone, ordinateur) et reste lisible sans
+# connexion. site.webmanifest et sw.js ne sont pas dans manifest.json (celui de AYNEHA Home).
+ESSENTIEL = ["index.html", "en/index.html", "hors-ligne.html", "alphabet.html", "apprendre.html", "quiz.html",
+             "lexique.html", "en/alphabet.html", "site.webmanifest",
+             "assets/fonts/ayneha-pro.woff2", "assets/fonts/ayneha-pro-bold.woff2", "assets/fonts/jost-latin.woff2",
+             "assets/fonts/jost-latin-ext.woff2", "assets/img/favicon.svg", "assets/img/icone-192.png",
+             "assets/data/recherche-fr.json"]
+
+
+def ecrire_pwa(version):
+    man = {
+        "name": "AYNEHA - l'écriture de la langue songhay",
+        "short_name": "AYNEHA",
+        "description": "L'alphabet AYNEHA, ses outils et ses ressources, même sans connexion.",
+        "lang": "fr", "dir": "ltr",
+        "start_url": "./index.html?source=pwa", "scope": "./", "id": "./",
+        "display": "standalone", "background_color": "#0E1A30", "theme_color": "#0E1A30",
+        "icons": [{"src": "assets/img/icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+                  {"src": "assets/img/icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}],
+        "shortcuts": [
+            {"name": "Rechercher", "url": "./index.html?rechercher=1"},
+            {"name": "L'alphabet", "url": "./alphabet.html"},
+            {"name": "Transcripteur", "url": "./convertisseur.html"},
+            {"name": "Quiz", "url": "./quiz.html"}],
+    }
+    with open(os.path.join(RACINE, "site.webmanifest"), "w", encoding="utf-8") as fh:
+        json.dump(man, fh, ensure_ascii=False, indent=1)
+    essentiel = [f for f in ESSENTIEL if os.path.exists(os.path.join(RACINE, f))]
+    # styles et scripts communs, avec le même « ?v= » que dans les pages
+    # styles et scripts communs (sans « ?v= » : sw.js ne change ainsi qu'avec le contenu du site)
+    essentiel += ["assets/css/site.css", "assets/js/site.js", "assets/js/recherche.js", "assets/js/ayneha.js"]
+    src = open(os.path.join(ICI, "sw.src.js"), encoding="utf-8").read()
+    src = src.replace("/*@@VERSION@@*/", version).replace("/*@@ESSENTIEL@@*/[]", json.dumps(essentiel))
+    with open(os.path.join(RACINE, "sw.js"), "w", encoding="utf-8") as fh:
+        fh.write(src)
+
+
 def main():
     alias_hors_du_site()
     OUVERTURES.outils_copies()
@@ -1134,7 +1187,7 @@ def main():
     pages_site = sorted(
         os.path.relpath(os.path.join(d, n), RACINE).replace(os.sep, "/")
         for d, _, ns in os.walk(RACINE) for n in ns
-        if n.endswith(".html") and n != "404.html" and not os.path.relpath(d, RACINE).startswith((".git", "_src")))
+        if n.endswith(".html") and n not in ("404.html", "hors-ligne.html") and not os.path.relpath(d, RACINE).startswith((".git", "_src")))
     with open(os.path.join(RACINE, "sitemap.xml"), "w", encoding="utf-8") as fh:
         fh.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n')
         for pg in pages_site:
@@ -1188,7 +1241,7 @@ def main():
             chemin = os.path.normpath(os.path.join(rel, n)).replace(os.sep, "/")
             if chemin.startswith("./"):
                 chemin = chemin[2:]
-            if chemin in ("manifest.json", "version.txt", "mises-a-jour.json", "assets/data/telechargements.json", "assets/data/outils.json", "sitemap.xml", "robots.txt", "README.md", "LICENSE", ".gitignore", "_headers", "netlify.toml", "CNAME") or n.startswith("."):
+            if chemin in ("sw.js", "site.webmanifest", "manifest.json", "version.txt", "mises-a-jour.json", "assets/data/telechargements.json", "assets/data/outils.json", "sitemap.xml", "robots.txt", "README.md", "LICENSE", ".gitignore", "_headers", "netlify.toml", "CNAME") or n.startswith("."):
                 # CNAME : non servi par GitHub Pages (404) - sa présence bloquait la mise à jour de AYNEHA Home
                 continue
             if chemin.startswith("assets/telechargements/"):
@@ -1219,6 +1272,7 @@ def main():
         fh.write("\n")
     with open(os.path.join(RACINE, "version.txt"), "w", encoding="utf-8") as fh:
         fh.write(version_app + "\n")
+    ecrire_pwa(version_app)
     print("Pages :", ", ".join(produits))
     print("Version :", version_app, "-", len(fichiers), "fichiers dans manifest.json")
 

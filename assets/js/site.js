@@ -113,6 +113,106 @@
     });
   });
 
+  /* ---------- Application web (PWA) ---------- */
+  var baseSite = (function () {
+    var sc = document.querySelector('script[src*="assets/js/site.js"]');
+    return sc ? sc.getAttribute("src").split("assets/js/site.js")[0] : "";
+  })();
+  var enLigneSecure = location.protocol === "https:" || location.hostname === "localhost";
+  function toast(texte, action, fn) {
+    var t = document.createElement("div");
+    t.className = "toast"; t.setAttribute("role", "status");
+    t.innerHTML = "<span></span>";
+    t.firstChild.textContent = texte;
+    if (action) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "btn btn-petit"; b.textContent = action;
+      b.addEventListener("click", function () { fn(); t.remove(); }); t.appendChild(b);
+    }
+    var x = document.createElement("button"); x.type = "button"; x.className = "toast-fermer"; x.setAttribute("aria-label", EN_S ? "Close" : "Fermer"); x.textContent = "✕";
+    x.addEventListener("click", function () { t.remove(); }); t.appendChild(x);
+    document.body.appendChild(t);
+    return t;
+  }
+  if ("serviceWorker" in navigator && enLigneSecure) {
+    navigator.serviceWorker.register(baseSite + "sw.js", { scope: baseSite || "./" }).then(function (reg) {
+      var proposer = function (w) {
+        toast(EN_S ? "A new version of the site is available." : "Une nouvelle version du site est disponible.",
+              EN_S ? "Refresh" : "Actualiser", function () { w.postMessage({ type: "activer" }); });
+      };
+      if (reg.waiting && navigator.serviceWorker.controller) proposer(reg.waiting);
+      reg.addEventListener("updatefound", function () {
+        var w = reg.installing;
+        if (w) w.addEventListener("statechange", function () { if (w.state === "installed" && navigator.serviceWorker.controller) proposer(w); });
+      });
+    }).catch(function () { /* pas de mode hors ligne */ });
+    var rechargé = false;
+    navigator.serviceWorker.addEventListener("controllerchange", function () { if (!rechargé) { rechargé = true; location.reload(); } });
+  }
+
+  /* Carte « Installer AYNEHA » (accueil) : bouton d'installation, ou mode d'emploi sur iPhone */
+  var carteInst = document.querySelector(".installer");
+  var autonome = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  var invite = null;
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault(); invite = e;
+    if (carteInst && !autonome) { carteInst.hidden = false; carteInst.querySelector("[data-installer]").hidden = false; }
+  });
+  if (carteInst) {
+    var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+    if (ios && !autonome) { carteInst.hidden = false; carteInst.querySelector(".installer-ios").hidden = false; }
+    var bInst = carteInst.querySelector("[data-installer]");
+    if (bInst) bInst.addEventListener("click", function () {
+      if (!invite) return;
+      invite.prompt();
+      invite.userChoice.then(function () { invite = null; carteInst.hidden = true; });
+    });
+    /* « Tout enregistrer » : tout le site sur l'appareil, pour l'utiliser sans connexion */
+    var bTout = carteInst.querySelector("[data-tout-enregistrer]");
+    if (bTout && "serviceWorker" in navigator && enLigneSecure && window.MessageChannel) {
+      carteInst.hidden = false;
+      bTout.hidden = false;
+      bTout.addEventListener("click", function () {
+        bTout.disabled = true;
+        fetch(baseSite + "manifest.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (m) {
+          var fichiers = m.files.filter(function (f) { return !/^(dico|editeur)\//.test(f); }).map(function (f) { return baseSite + f; });
+          return navigator.serviceWorker.ready.then(function (reg) {
+            var canal = new MessageChannel();
+            canal.port1.onmessage = function (ev) {
+              var d = ev.data || {};
+              if (d.fini) { bTout.textContent = EN_S ? "Saved ✓ The whole site works offline" : "Enregistré ✓ Tout le site marche sans connexion"; try { localStorage.setItem("ayneha-tout", "1"); } catch (e) {} }
+              else bTout.textContent = (EN_S ? "Saving… " : "Enregistrement… ") + Math.round(100 * d.fait / d.total) + " %";
+            };
+            reg.active.postMessage({ type: "tout-enregistrer", fichiers: fichiers }, [canal.port2]);
+          });
+        }).catch(function () { bTout.disabled = false; });
+      });
+      try { if (localStorage.getItem("ayneha-tout")) bTout.textContent = EN_S ? "Update the offline copy" : "Mettre à jour la copie hors connexion"; } catch (e) {}
+    }
+  }
+
+  /* Page « hors connexion » : la liste des pages gardées sur l'appareil */
+  var listeHL = document.getElementById("hors-ligne-liste");
+  if (listeHL && window.caches) {
+    caches.keys().then(function (cles) {
+      return Promise.all(cles.filter(function (k) { return k.indexOf("ayneha-") === 0; }).map(function (k) {
+        return caches.open(k).then(function (c) { return c.keys(); });
+      }));
+    }).then(function (listes) {
+      var vus = {}, h = "";
+      [].concat.apply([], listes).forEach(function (r) {
+        var u = new URL(r.url);
+        if (!/\.html$/.test(u.pathname) || /hors-ligne|404/.test(u.pathname) || vus[u.pathname]) return;
+        vus[u.pathname] = 1;
+        var nom = decodeURIComponent(u.pathname.split("/").pop().replace(".html", "")).replace(/-/g, " ");
+        h += '<li><a href="' + u.pathname + '">' + (u.pathname.indexOf("/en/") > -1 ? "EN · " : "") + nom + "</a></li>";
+      });
+      if (h) listeHL.innerHTML = h;
+    }).catch(function () {});
+  }
+
+  /* Raccourci « Rechercher » de l'application installée (index.html?rechercher=1) */
+  if (/[?&]rechercher=1/.test(location.search)) setTimeout(function () { if (window.AYNEHA_RECHERCHE) window.AYNEHA_RECHERCHE.ouvrir(); }, 200);
+
   var haut = document.querySelector(".haut-page");
   if (haut) {
     var maj = function () { haut.classList.toggle("visible", window.scrollY > 600); };

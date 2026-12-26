@@ -994,3 +994,14 @@ main [id] { scroll-margin-top: 124px; }
 .frise-dates b { display: block; color: var(--sable); }
 .cote > * { min-width: 0; }
 .citation q, .ressources p { overflow-wrap: anywhere; }
+
+/* ---------- Application web : installation, mise à jour ---------- */
+.installer { margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 20px; padding: 14px 16px; border-radius: 16px; background: linear-gradient(120deg, rgba(240,124,34,.16), rgba(240,124,34,.04)); border: 1px solid rgba(240,124,34,.5); }
+.installer[hidden] { display: none; }
+.installer strong { color: var(--sable); }
+.installer p { margin: 2px 0 0; color: var(--texte-doux); font-size: .92rem; }
+.installer .boutons { gap: 8px; }
+.toast { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 160; display: flex; align-items: center; gap: 10px; background: var(--nuit-2); border: 1px solid var(--orange); border-radius: 16px; padding: 10px 10px 10px 16px; box-shadow: 0 10px 30px rgba(0,0,0,.45); max-width: calc(100% - 24px); font-size: .95rem; }
+.toast-fermer { background: none; border: 0; color: var(--texte-doux); font-size: 1rem; cursor: pointer; padding: 6px; }
+.hors-ligne-liste { columns: 2 220px; }
+.hors-ligne-liste li { text-transform: capitalize; }
