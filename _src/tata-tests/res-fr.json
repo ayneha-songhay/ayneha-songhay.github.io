@@ -170,10 +170,10 @@
  {
   "q": "quel songhay",
   "att": "apropos.html|faq.html",
-  "got": "index.html",
-  "ok": false,
-  "s": "",
-  "x": "Les livres « Apprendre AYNEHA » sont arrivés AYNEHA, l'écriture de la langue songhay Un alphabet né en 2026 po"
+  "got": "apropos.html",
+  "ok": true,
+  "s": "Quelle variété de songhay AYNEHA utilise-t-il ?",
+  "x": "Quelle variété de songhay AYNEHA utilise-t-il ? Le nom de la langue : en songhay, il se prononce et s'écrit sɔ"
  },
  {
   "q": "ayneha note t il les tons",
@@ -1310,5 +1310,141 @@
   "ok": true,
   "s": "Les 10 chiffres",
   "x": "AYNEHA a ses propres chiffres. Comme les lettres, un nombre se lit de droite à gauche : le premier chiffre est"
+ },
+ {
+  "q": "enfant en songhoy",
+  "att": "TRADUCTION",
+  "got": "TRADUCTION",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "enfant en sonrai",
+  "att": "TRADUCTION",
+  "got": "TRADUCTION",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "maison en sonrhaï",
+  "att": "TRADUCTION",
+  "got": "TRADUCTION",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "pere en songhai",
+  "att": "TRADUCTION",
+  "got": "TRADUCTION",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "eau en aineha",
+  "att": "TRADUCTION",
+  "got": "TRADUCTION",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "c koi aineha",
+  "att": "faq.html|index.html|apropos.html",
+  "got": "faq.html",
+  "ok": true,
+  "s": "Découvrir",
+  "x": "Qu'est-ce que AYNEHA ? Un système d'écriture original conçu pour le songhay par Mahamadou Issiaka MAIGA (MAIGU"
+ },
+ {
+  "q": "quel songhoy ayneha utilise",
+  "att": "apropos.html",
+  "got": "apropos.html",
+  "ok": true,
+  "s": "Quelle variété de songhay AYNEHA utilise-t-il ?",
+  "x": "Quelle variété de songhay AYNEHA utilise-t-il ? Le nom de la langue : en songhay, il se prononce et s'écrit sɔ"
+ },
+ {
+  "q": "le zarma",
+  "att": "apropos.html|faq.html|index.html|ecritures-afrique.html",
+  "got": "apropos.html",
+  "ok": true,
+  "s": "Un manque, et une réponse",
+  "x": "Le songhay, dont le zarma et le dendi sont des variantes régionales, est parlé par plusieurs millions de perso"
+ },
+ {
+  "q": "djerma",
+  "att": "TRADUCTION|apropos.html|faq.html|index.html|ecritures-afrique.html",
+  "got": "TRADUCTION",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "koyraboro senni",
+  "att": "apropos.html",
+  "got": "apropos.html",
+  "ok": true,
+  "s": "Quelle variété de songhay AYNEHA utilise-t-il ?",
+  "x": "Référence : le songhay parlé à Gao, le koyraboro senni. Les autres variétés : leurs locuteurs sont libres d'ut"
+ },
+ {
+  "q": "ayneh ??",
+  "att": "faq.html",
+  "got": "faq.html",
+  "ok": true,
+  "s": "Découvrir",
+  "x": "Qu'est-ce que AYNEHA ? Un système d'écriture original conçu pour le songhay par Mahamadou Issiaka MAIGA (MAIGU"
+ },
+ {
+  "q": "AY NE HA",
+  "att": "faq.html",
+  "got": "faq.html",
+  "ok": true,
+  "s": "Découvrir",
+  "x": "Qu'est-ce que AYNEHA ? Un système d'écriture original conçu pour le songhay par Mahamadou Issiaka MAIGA (MAIGU"
+ },
+ {
+  "q": "ayneha",
+  "att": "faq.html",
+  "got": "faq.html",
+  "ok": true,
+  "s": "Découvrir",
+  "x": "Qu'est-ce que AYNEHA ? Un système d'écriture original conçu pour le songhay par Mahamadou Issiaka MAIGA (MAIGU"
+ },
+ {
+  "q": "AYNEHA ?",
+  "att": "faq.html",
+  "got": "faq.html",
+  "ok": true,
+  "s": "Découvrir",
+  "x": "Qu'est-ce que AYNEHA ? Un système d'écriture original conçu pour le songhay par Mahamadou Issiaka MAIGA (MAIGU"
+ },
+ {
+  "q": "a-y-n-e-h-a",
+  "att": "faq.html",
+  "got": "faq.html",
+  "ok": true,
+  "s": "Découvrir",
+  "x": "Qu'est-ce que AYNEHA ? Un système d'écriture original conçu pour le songhay par Mahamadou Issiaka MAIGA (MAIGU"
+ },
+ {
+  "q": "song hay",
+  "att": "faq.html|index.html|apropos.html|TRADUCTION",
+  "got": "index.html",
+  "ok": true,
+  "s": "",
+  "x": "Les livres « Apprendre AYNEHA » sont arrivés AYNEHA, l'écriture de la langue songhay Un alphabet né en 2026 po"
+ },
+ {
+  "q": "aineha c koi",
+  "att": "faq.html",
+  "got": "faq.html",
+  "ok": true,
+  "s": "Découvrir",
+  "x": "Qu'est-ce que AYNEHA ? Un système d'écriture original conçu pour le songhay par Mahamadou Issiaka MAIGA (MAIGU"
  }
 ]

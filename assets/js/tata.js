@@ -73,7 +73,7 @@
     number: "digit|number", numbers: "digit|number", zero: "zero|digit", kid: "child", kids: "child", children: "child",
     network: "internet|connection|network|bluetooth", wifi: "internet|connection", secure: "secur|encrypt|trust|data", safe: "trust|secur|safe",
     news: "new|news|already done|update", soon: "soon|coming", photo: "photo|image|press kit", picture: "photo|image",
-    privacy: "privacy", data: "data|personal|collect", feedback: "feedback|opinion"
+    variety: "variety|dialect", dialect: "variety|dialect", privacy: "privacy", data: "data|personal|collect", feedback: "feedback|opinion"
   } : {
     cb: "combien", cbn: "combien", kan: "quand", kand: "quand", ya: "y", tjr: "toujours", pr: "pour", ds: "dans", tt: "tout",
     dictionnaire: "dico|dictionnaire", dictionaire: "dico|dictionnaire",
@@ -104,6 +104,7 @@
     autorisation: "autorisation|inconnu|permission", inconnues: "autorisation|inconnu|permission", permission: "autorisation|permission",
     signature: "sign", signatures: "sign", signer: "sign",
     coute: "gratuit", coutent: "gratuit", cout: "gratuit", prix: "gratuit", payant: "gratuit", payante: "gratuit", payer: "gratuit", gratuite: "gratuit",
+    variete: "variete|parler|dialecte", dialecte: "variete|parler|dialecte", parler: "variete|parler|dialecte", parlers: "variete|parler|dialecte",
     kel: "quel"
   };
   /* Racine d'un mot : « téléchargée », « téléchargés », « télécharger » donnent « telecharg ». */
@@ -125,7 +126,8 @@
        [/\bn ?'? ?ko\b/g, " n'ko "], [/\b(dans|sur|avec|sous) (word|libre ?office|writer|open ?office)\b/g, " libreoffice "],
        [/\b(mon|ton|son|votre|leur|un|le) (nom|prenom|pseudo)\b/g, " nom|prenom|pseudo "],
        [/\breseaux? sociaux\b|\b(sur|les) reseaux\b/g, " suivre|tiktok|facebook "], [/\b(installer|mettre|ajouter) (le|ce) site\b/g, " ecran|installer|home "],
-       [/\bsources? inconnues?\b/g, " autorisation|inconnu|permission|install "], [/\bquoi de neuf\b/g, " nouveau|nouveaute|deja fait "]];
+       [/\bsources? inconnues?\b/g, " autorisation|inconnu|permission|install "], [/\bquoi de neuf\b/g, " nouveau|nouveaute|deja fait "],
+       [/\b(quel|quelle|quels|lequel|laquelle|ke?l|kelle) (songhay|variete|parler|dialecte)\b/g, " variete|parler|dialecte "]];
   function termes(q) {
     PHRASES.forEach(function (ph) { q = norm(q).replace(ph[0], ph[1]); });
     if (!SANS_R) { SANS_R = {}; VIDES.forEach(function (m) { if (m.length > 4) SANS_R[racine(m)] = 1; }); }
@@ -196,6 +198,16 @@
     var ts = termes(q).map(function (t) { return corriger(t, d); });
     /* « c'est quoi AYNEHA ? » : le seul mot utile est AYNEHA lui-même */
     if (!ts.length && /ayneha/.test(nq)) ts = ["ayneha"];
+    if (ts.length === 1 && ts[0] === "ayneha") {
+      /* « AYNEHA ? », « ayneh ?? », « c'est quoi AYNEHA » : la présentation de la FAQ */
+      var pres = null;
+      d.pages.forEach(function (e) {
+        if (pres) return;
+        var ph = e.x.split(/(?<=[.!?…])\s+/);
+        ph.forEach(function (p, i) { if (!pres && /^(qu'est-ce que|what is) ayneha \?$/.test(norm(p).trim()) && ph[i + 1]) pres = { e: e, txt: p + " " + ph[i + 1] + (ph[i + 2] && !/\?$/.test(ph[i + 2]) ? " " + ph[i + 2] : "") }; });
+      });
+      if (pres) return { e: pres.e, extrait: nettoyer(pres.txt), terme: "AYNEHA", aussi: [], mot: null };
+    }
     if (!ts.length) return null;
     var N = d.pages.length, idf = {};
     ts.forEach(function (t) {
@@ -682,8 +694,42 @@
       if (m.r) bulle("elle", rendu(m.r));
     });
   }
+  /* Les noms qui s'écrivent de mille façons : on les ramène à la forme du site avant tout le reste. */
+  var NOMS = {
+    songhay: ["songhay", "songhai", "songhoy", "songhoi", "songoy", "songay", "songhaï", "sonrai", "sonray", "sonrhai", "sonrhay", "sonhrai", "sonhai", "sonray", "sonraï", "sonrhaï", "songhey", "songhei", "sonhgay", "sonhay", "soghay", "songhy"],
+    ayneha: ["ayneha", "aineha", "aynéha", "ayneah", "aynaha", "ayneeha", "aynea", "ayeneha", "aynehaa", "aynhea", "ayheha", "anyeha"],
+    zarma: ["zarma", "djerma", "zerma", "dyerma", "jerma", "zarmaci"],
+    tombouctou: ["tombouctou", "tomboctou", "tombouktou", "timbouctou", "timbuktu", "timbuctoo", "tumbutu"],
+    koyraboro: ["koyraboro", "koyra", "koroboro", "koyraboro senni"],
+    tata: ["tata", "tatta", "tataa"]
+  };
+  var NOMS_INV = {};
+  Object.keys(NOMS).forEach(function (k) { NOMS[k].forEach(function (v) { NOMS_INV[norm(v)] = k; }); });
+  function canon(q) {
+    var n = norm(q);
+    /* lettres ou syllabes séparées : « AY NE HA », « A-Y-N-E-H-A », « song hay » */
+    n = n.replace(/\b(?:[a-z]{1,4}[\s.\-_]+){1,5}[a-z]{1,4}\b/g, function (bloc) {
+      var colle = bloc.replace(/[\s.\-_]+/g, "");
+      for (var k in NOMS) {
+        if (k === "tata") continue;
+        if (NOMS[k].some(function (v) { v = norm(v).replace(/\s+/g, ""); return v === colle || (colle.length >= 5 && colle.charAt(0) === v.charAt(0) && Math.abs(v.length - colle.length) <= 1 && distance(v, colle) <= 1); })) return k;
+      }
+      return bloc;
+    });
+    return n.replace(/[a-z0-9]+/g, function (w) {
+      if (NOMS_INV[w]) return NOMS_INV[w];
+      /* une faute de plus : « songhoyy », « aynehaa »... */
+      if (w.length >= 5) for (var k in NOMS) {
+        if (k === "tata" || w.charAt(0) !== k.charAt(0)) continue;
+        if (NOMS[k].some(function (v) { v = norm(v); return Math.abs(v.length - w.length) <= 2 && distance(v, w) <= (v.length >= 7 ? 2 : 1); })) return k;
+      }
+      return w;
+    });
+  }
+
   /* Comprendre la question et préparer la réponse (sans toucher à la fenêtre). */
   function analyser(q) {
+    q = canon(q);
     var n = norm(q).replace(/[^a-z ]/g, " ").trim();
     /* Salutations et remerciements, même abrégés ou mal tapés (bjr, bjt, slt, mrc...). Une salutation
        suivie d'une question (« bonjour, combien de lettres ? ») : Tata répond à la question. */

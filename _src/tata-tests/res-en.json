@@ -414,5 +414,21 @@
   "ok": true,
   "s": "",
   "x": ""
+ },
+ {
+  "q": "ayneha?",
+  "att": "faq.html",
+  "got": "faq.html",
+  "ok": true,
+  "s": "Discover",
+  "x": "What is AYNEHA? An original writing system designed for Songhay by Mahamadou Issiaka MAIGA (MAIGUS), created o"
+ },
+ {
+  "q": "AY NE HA",
+  "att": "faq.html",
+  "got": "faq.html",
+  "ok": true,
+  "s": "Discover",
+  "x": "What is AYNEHA? An original writing system designed for Songhay by Mahamadou Issiaka MAIGA (MAIGUS), created o"
  }
 ]
