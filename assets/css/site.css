@@ -1110,3 +1110,5 @@ body.avec-tata .haut-page { bottom: 84px; }
 .tata-touches button:hover, .tata-touches button:focus-visible { background: rgba(240,124,34,.28); }
 .tata-saisie { border-top: 0; }
 @media (max-width: 600px) { .tata-touches { gap: 4px; padding: 8px 6px 0; flex-wrap: nowrap; } .tata-touches button { min-width: 0; flex: 1 1 0; padding: 0; height: 34px; } }
+.tata-touches { flex-wrap: nowrap; gap: 4px; padding: 8px 8px 0; }
+.tata-touches button { min-width: 0; flex: 1 1 0; padding: 0; }

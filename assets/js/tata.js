@@ -17,7 +17,7 @@
     bonjour: "Hello, I am Tata. Ask me a question about AYNEHA: I answer with what is written on the site.",
     idees: ["How many letters does AYNEHA have?", "How are tones written?", "Where can I download the keyboard?"],
     dapres: "From the page", lire: "Read on the page", aussi: "See also:",
-    rien: "I did not find the answer on the site. You can write to contact@ayneha.org.",
+    rien: "I did not find the answer on the site. Tell us your question on the “Your feedback” page, or write to contact@ayneha.org.", avis: "Give my feedback",
     salut: "Hello! Ask me your question about AYNEHA.",
     merci: "You are welcome.",
     vabien: "I am fine, thank you! Ask me your question about AYNEHA.",
@@ -32,7 +32,7 @@
     bonjour: "Bonjour, je suis Tata. Posez-moi une question sur AYNEHA : je vous réponds avec ce qui est écrit sur le site.",
     idees: ["Combien de lettres a AYNEHA ?", "Comment écrire les tons ?", "Où télécharger le clavier ?"],
     dapres: "D'après la page", lire: "Lire sur la page", aussi: "Voir aussi :",
-    rien: "Je n'ai pas trouvé la réponse sur le site. Vous pouvez écrire à contact@ayneha.org.",
+    rien: "Je n'ai pas trouvé la réponse sur le site. Dites-nous votre question sur la page « Votre avis », ou écrivez à contact@ayneha.org.", avis: "Donner mon avis",
     salut: "Bonjour ! Posez-moi votre question sur AYNEHA.",
     merci: "Avec plaisir.",
     vabien: "Je vais bien, merci ! Posez-moi votre question sur AYNEHA.",
@@ -748,6 +748,8 @@
     return { e: { p: e.p, t: e.t, s: e.s, a: e.a }, extrait: ph.slice(0, 3).join(" "), terme: "MAIGUS", aussi: [], mot: null };
   }
 
+  /* Pas de réponse : le visiteur peut poser sa question sur la page « Votre avis » */
+  function pasTrouve() { return "<p>" + esc(T.rien) + "</p>" + '<a class="tata-lien" href="' + esc(BASE + "avis.html") + '">→ ' + esc(T.avis) + "</a>"; }
   function lien(e, terme) {
     return BASE + e.p + (terme ? "?trouver=" + encodeURIComponent(terme) : "") + (e.a ? "#" + e.a : "");
   }
@@ -952,11 +954,11 @@
         var ms = norm(q).split(/\s+/).filter(Boolean);
         if (ms.length <= 3 && ms.every(function (w) { return /^[a-z'-]{2,}$/.test(w) && !SANS[w]; }) && !/\d/.test(q)) {
           return repondreTranscrire({ texte: q.trim(), sens: "latin" }).then(function (rt) {
-            if (!rt) return { texte: T.rien, type: "rien" };
+            if (!rt) return { html: pasTrouve(), type: "rien" };
             return { html: "<p>" + esc(EN ? "I did not find this word on the site. If it is Songhay, here is how it is written in AYNEHA:" : "Je n'ai pas trouvé ce mot sur le site. Si c'est du songhay, voici comment il s'écrit en AYNEHA :") + "</p>" + rt.html, type: "rien" };
           });
         }
-        return { texte: T.rien, type: "rien" };
+        return { html: pasTrouve(), type: "rien" };
       }
       return { e: r.e ? { p: r.e.p, t: r.e.t, s: r.e.s, a: r.e.a } : null, extrait: r.extrait, terme: r.terme,
         aussi: r.aussi.map(function (e) { return { p: e.p, t: e.t, s: e.s, a: e.a }; }), mot: r.mot ? { m: r.mot.m, s: r.mot.s } : null };
