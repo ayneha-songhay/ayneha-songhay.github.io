@@ -767,12 +767,28 @@
     '<button type="button" class="tata-effacer" aria-label="' + esc(T.effacer) + '" title="' + esc(T.effacer) + '">↺</button>' +
     '<button type="button" class="tata-fermer" aria-label="' + esc(T.fermer) + '">✕</button></header>' +
     '<div class="tata-fil" aria-live="polite"></div>' +
+    '<div class="tata-touches" role="group" aria-label="' + esc(EN ? "Letters that are hard to type" : "Lettres difficiles à taper") + '"></div>' +
     '<form class="tata-saisie"><input type="text" maxlength="200" autocomplete="off" aria-label="' + esc(T.ph) + '" placeholder="' + esc(T.ph) + '">' +
     '<button type="submit" aria-label="' + esc(T.envoyer) + '"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>';
   document.body.appendChild(fen);
   document.body.appendChild(bouton);
   document.body.classList.add("avec-tata");
   var fil = fen.querySelector(".tata-fil"), champ = fen.querySelector("input");
+  /* Lettres difficiles à taper, fixées au-dessus du champ : la liste vient du transcripteur (tata.json) */
+  var zoneTouches = fen.querySelector(".tata-touches");
+  function dessinerTouches(liste) {
+    zoneTouches.innerHTML = liste.map(function (c) { return '<button type="button" data-tata-c="' + esc(c) + '" aria-label="' + esc(c) + '">' + esc(c) + "</button>"; }).join("");
+  }
+  dessinerTouches(["ŋ", "ɲ", "š", "ɛ", "ɔ", "ã", "ẽ", "ĩ", "õ", "ũ"]);
+  fetch(BASE + "assets/data/tata.json").then(function (r) { return r.json(); }).then(function (d) { if (d.touches && d.touches.length) dessinerTouches(d.touches); }).catch(function () {});
+  /* le clavier du téléphone ne se ferme pas : on garde le champ actif */
+  zoneTouches.addEventListener("mousedown", function (e) { if (e.target.closest("[data-tata-c]")) e.preventDefault(); });
+  zoneTouches.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-tata-c]"); if (!b) return;
+    var c = b.getAttribute("data-tata-c"), d0 = champ.selectionStart != null ? champ.selectionStart : champ.value.length, f0 = champ.selectionEnd != null ? champ.selectionEnd : d0;
+    champ.value = champ.value.slice(0, d0) + c + champ.value.slice(f0);
+    champ.focus(); try { champ.setSelectionRange(d0 + c.length, d0 + c.length); } catch (er) {}
+  });
 
   /* La conversation suit le visiteur d'une page à l'autre pendant sa visite. */
   var HIST = [];

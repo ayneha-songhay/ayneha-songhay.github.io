@@ -1085,6 +1085,10 @@ def ecrire_tata():
         "livres": [{"id": l["id"], "fr": l["titre"], "en": l["titre_en"]} for l in LIVRES.LIVRES],
         "outils": [{"id": o, "page": page.replace("/index.html", ".html")} for o, (_, page) in OUVERTURES.OUTILS.items()],
     }
+    # Lettres difficiles à taper : les mêmes que les touches rapides du transcripteur (rien à recopier)
+    conv = os.path.join(RACINE, "_src", "pages", "convertisseur.html")
+    if os.path.isfile(conv):
+        donnees["touches"] = re.findall(r'data-c="([^"]+)"', re.search(r'id="tr-touches".*?</div>', open(conv, encoding="utf-8").read(), re.S).group(0))
     # Pétition : adresse du compteur de signatures et objectif, lus dans petition.html (rien à tenir à la main)
     chemin = os.path.join(RACINE, "petition.html")
     if os.path.isfile(chemin):

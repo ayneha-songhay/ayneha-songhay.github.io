@@ -1105,3 +1105,8 @@ body.avec-tata .haut-page { bottom: 84px; }
 .tata-nombres li .nb-dogon { font-size: 1.7rem; }
 .tata-lettres b { display: block; color: var(--sable); }
 .tata-lettres .ay { display: block; direction: rtl; text-align: right; font-size: 1.5rem; color: var(--orange-clair); }
+.tata-touches { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; padding: 8px 10px 0; background: var(--nuit); border-top: 1px solid var(--trait); }
+.tata-touches button { min-width: 32px; height: 32px; padding: 0 6px; border-radius: 9px; border: 1px solid rgba(240,124,34,.7); background: rgba(240,124,34,.1); color: var(--sable); font: inherit; font-size: 1.02rem; cursor: pointer; }
+.tata-touches button:hover, .tata-touches button:focus-visible { background: rgba(240,124,34,.28); }
+.tata-saisie { border-top: 0; }
+@media (max-width: 600px) { .tata-touches { gap: 4px; padding: 8px 6px 0; flex-wrap: nowrap; } .tata-touches button { min-width: 0; flex: 1 1 0; padding: 0; height: 34px; } }
