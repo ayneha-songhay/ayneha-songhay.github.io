@@ -469,9 +469,24 @@
     bulle("vous", esc(q));
     var att = bulle("elle", '<span class="tata-attente" aria-label="…"><i></i><i></i><i></i></span>');
     var n = norm(q).replace(/[^a-z ]/g, " ").trim();
+    /* Salutations et remerciements, même abrégés ou mal tapés (bjr, bjt, slt, mrc...). Une salutation
+       suivie d'une question (« bonjour, combien de lettres ? ») : Tata répond à la question. */
+    var SALUT = ["bonjour", "bonsoir", "salut", "coucou", "bjr", "bsr", "slt", "cc", "hello", "hi", "hey", "salam", "salamalekoum", "good", "morning", "evening", "afternoon", "yo"];
+    var MERCI = ["merci", "mrc", "mci", "thanks", "thank", "thx", "ty"];
+    var RESTE = ["tata", "beaucoup", "bcp", "you", "a", "toi", "vous", "madame", "maman", "much", "lot", "so", "very", "et", "and"];
+    var reconnait = function (w, liste) {
+      return liste.some(function (x) { return w === x || (x.length >= 3 && w.length >= 3 && w.charAt(0) === x.charAt(0) && distance(w, x) <= (x.length >= 6 ? 2 : 1)); });
+    };
+    var mots = n.split(/\s+/).filter(Boolean), salut = false, merci = false, k = 0;
+    while (k < mots.length) {
+      if (reconnait(mots[k], SALUT)) salut = true;
+      else if (reconnait(mots[k], MERCI)) merci = true;
+      else if (RESTE.indexOf(mots[k]) < 0 && !(mots[k].length === 4 && distance(mots[k], "tata") <= 1 && /^t/.test(mots[k]))) break;
+      k++;
+    }
     var simple = null;
-    if (/^(bonjour|bonsoir|salut|coucou|hello|hi|hey|good morning|good evening)( tata)?$/.test(n)) simple = { texte: T.salut };
-    else if (/^(merci|merci beaucoup|merci tata|thanks|thank you|thank you tata)$/.test(n)) simple = { texte: T.merci };
+    if (k === mots.length && (salut || merci)) simple = { texte: merci ? T.merci : T.salut };
+    else if (k > 0 && k < mots.length) q = q.split(/\s+/).slice(k).join(" ");
     var fini = function (r) {
       att.innerHTML = rendu(r);
       HIST.push({ q: q, r: r }); garder();
