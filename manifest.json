@@ -1,5 +1,5 @@
 {
-  "version": "20261227140303",
+  "version": "20261227154718",
   "files": [
     "404.html",
     "alphabet.html",
@@ -345,8 +345,8 @@
     "assets/css/site.css": "997febcf7cc3fcfb3d00",
     "assets/data/du-jour.json": "b8778fc9e9bd66f47595",
     "assets/data/mots-fr-en.json": "2fdf0145b780ae586594",
-    "assets/data/recherche-en.json": "34780f90a43b1eb87402",
-    "assets/data/recherche-fr.json": "835b842cb64d72b8f7cc",
+    "assets/data/recherche-en.json": "d07781232c63fbc13773",
+    "assets/data/recherche-fr.json": "c38375b24b9484b05b08",
     "assets/data/tata.json": "6a1b873b129c61fa3742",
     "assets/fonts/OFL-Jost.txt": "536533cad95838e13777",
     "assets/fonts/OFL-NotoSansAdlam.txt": "67bfd448fa01b76112d3",
@@ -653,7 +653,7 @@
     "en/outils.html": "cca579619869fdb77125",
     "en/presse.html": "300786ad6f1baa351256",
     "en/quiz.html": "f82235f5340860789d05",
-    "en/ressources.html": "2c35ea685359415de9f6",
+    "en/ressources.html": "ff4d3238c88a87c26583",
     "faq.html": "3298e65d9292416bca44",
     "galerie.html": "deb4f5fb72ac381bacad",
     "googleb399a0d051fb7554.html": "0485380481fa2cfbe944",
@@ -668,6 +668,6 @@
     "petition.html": "ec49bcbc75a38db8ff28",
     "presse.html": "9cd9c0910b43d06e20e3",
     "quiz.html": "ab2fee3c3aea543574d6",
-    "ressources.html": "0fe0e9f9b6a70f1ac791"
+    "ressources.html": "92824948d5019b5cf06e"
   }
 }
