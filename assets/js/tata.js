@@ -852,7 +852,7 @@
     }
     return null;
   }
-  function estAyneha(w) { w = norm(w).replace(/\s+/g, ""); return w === "ayneha" || (w.length >= 4 && w.length <= 7 && distance(w, "ayneha") <= 2 && /^a/.test(w)); }
+  function estAyneha(w) { w = norm(w).replace(/[\s'.-]+/g, ""); return w === "ayneha" || (w.length >= 4 && w.length <= 8 && distance(w, "ayneha") <= 2 && /^[ae]/.test(w)); }
   /* Le sens du nom AYNEHA : la question de la FAQ qui en parle, sinon ce que le site dit de AYNEHA */
   function repondreSensAyneha(d) {
     var rep = null, quoi = null;
