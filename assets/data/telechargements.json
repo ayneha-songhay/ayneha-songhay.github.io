@@ -1,6 +1,6 @@
 {
   "maj": "2026-12-27",
-  "total": 239,
+  "total": 241,
   "applications": {
     "ayneha-school": {
       "total": 40,
@@ -59,7 +59,7 @@
       }
     },
     "ayneha-editor": {
-      "total": 5,
+      "total": 7,
       "depuis": "2026-12-24",
       "version": "1.2.1",
       "lien": "https://github.com/maigus223/ayneha-editor/releases/download/v1.2.1/AYNEHA-Editor-1.2.1.apk",
@@ -163,7 +163,7 @@
       }
     },
     "mon-imagier-ayneha-mahamadou-issiaka-maiga": {
-      "total": 6,
+      "total": 10,
       "fichiers": {
         "Mon-imagier-AYNEHA-Mahamadou-Issiaka-MAIGA.pdf": {
           "lien": "https://github.com/ayneha-songhay/ayneha-songhay.github.io/releases/download/livres-20261223-174715/Mon-imagier-AYNEHA-Mahamadou-Issiaka-MAIGA.pdf",
