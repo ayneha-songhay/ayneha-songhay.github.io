@@ -54,6 +54,8 @@
   };
   var src = (document.currentScript && document.currentScript.src) || "";
   var BASE = src.indexOf("assets/js/tata.js") > -1 ? src.split("assets/js/tata.js")[0] : "";
+  /* les pages du site : en anglais, celles du dossier en/ (la pétition n'existe qu'en français) */
+  function PAGE(p) { return BASE + (EN && !/^petition\.html/.test(p) ? "en/" : "") + p; }
   var CLE = "ayneha-tata-" + (EN ? "en" : "fr");
 
   /* Mots trop courants pour aider à trouver une réponse. */
@@ -534,7 +536,7 @@
       return "<li" + (vise && x.k === vise.k ? ' class="tata-ici"' : "") + "><span>" + esc(x.nom) + "</span><b>" + esc(fois(x.n)) + "</b>" +
         (x.depuis ? "<small>" + esc(EN ? "since " + dateTexte(x.depuis) : "depuis le " + dateTexte(x.depuis)) + "</small>" : "") + "</li>";
     }).join("") + "</ol>" +
-      '<a class="tata-lien" href="' + esc(BASE + page) + '">→ ' + esc(T.lire + " " + titrePageLien) + "</a>";
+      '<a class="tata-lien" href="' + esc(PAGE(page)) + '">→ ' + esc(T.lire + " " + titrePageLien) + "</a>";
     return h;
   }
 
@@ -638,7 +640,7 @@
       h += '<ul class="tata-mots">' + autres.slice(0, 8).map(function (x) { return ligne(x, false); }).join("") + "</ul>";
       if (autres.length > 8) h += '<small class="tata-aussi">' + esc((EN ? "and " : "et ") + (autres.length - 8) + (EN ? " more in the glossary" : " autres dans le lexique")) + "</small>";
     }
-    h += '<a class="tata-lien" href="' + esc(BASE + "lexique.html?q=" + encodeURIComponent(t.sens === "songhay" ? t.mot : t.mot)) + '">→ ' + esc(EN ? "See in the glossary" : "Voir dans le lexique") + "</a>";
+    h += '<a class="tata-lien" href="' + esc(PAGE("lexique.html?q=" + encodeURIComponent(t.sens === "songhay" ? t.mot : t.mot))) + '">→ ' + esc(EN ? "See in the glossary" : "Voir dans le lexique") + "</a>";
     return { html: h, type: "traduction" };
   }
 
@@ -692,7 +694,7 @@
   function chargerNombres() {
     return chargerAlphabet().then(function () { return chargerScript("nombres.js", function () { return !!window.AynehaNombres; }); });
   }
-  function continuer(page, txt) { return '<a class="tata-lien" href="' + esc(BASE + page) + '">→ ' + esc(txt) + "</a>"; }
+  function continuer(page, txt) { return '<a class="tata-lien" href="' + esc(PAGE(page)) + '">→ ' + esc(txt) + "</a>"; }
   var PUA = /[\u{F0000}-\u{FFFFD}]/u;
 
   /* Transcrire : « transcris en AYNEHA : hantum », « écris hantum en ayneha », « ayneha: bonjour », un texte AYNEHA collé */
@@ -801,7 +803,7 @@
     return /(combien|cb|nombre|nbre|nb|total|objectif|ou en est|how many|how much|count|signatures?|signataires?|signe|signed)/.test(n) && !/(comment signer|how to sign|ou signer|signer la)/.test(n);
   }
   function repondrePetition(d) {
-    var lien = '<a class="tata-lien" href="' + esc(BASE + "petition.html") + '">→ ' + esc(T.lire + " " + (titreDe("petition.html", d) || (EN ? "Petition" : "Pétition"))) + "</a>";
+    var lien = '<a class="tata-lien" href="' + esc(PAGE("petition.html")) + '">→ ' + esc(T.lire + " " + (titreDe("petition.html", d) || (EN ? "Petition" : "Pétition"))) + "</a>";
     return fetch(BASE + "assets/data/tata.json").then(function (r) { return r.json(); }).then(function (cfg) {
       var p = cfg.petition;
       if (!p || !p.url) throw new Error("sans adresse");
@@ -842,9 +844,9 @@
   /* « que veut dire X ? », « X ça veut dire quoi ? », « what does X mean? » : le mot dont on demande le sens */
   function questionSens(q) {
     var n = norm(q).replace(/[?!.,;:«»"']/g, " ").replace(/\s+/g, " ").trim(), m;
-    if ((m = n.match(/^(?:que|qu est ce que|ca|sa|kesk|ke) (?:veut|veu|veux) dire (?:le mot |le nom |the word )?(.+)$/))
+    if ((m = n.match(/^(?:que|qu est ce que|ca|sa|kesk|ke|keu|kes|k|q) (?:veut|veu|veux|ve|vx|vt) (?:dire|dir|dir|dire) (?:le mot |le nom |the word )?(.+)$/))
       || (m = n.match(/^(?:que signifie|ce que signifie|signification (?:de|du)|sens (?:de|du)|definition (?:de|du)|c est quoi le sens (?:de|du)|what does|what s the meaning of|what is the meaning of|meaning of)\s+(?:le mot |le nom |nom |mot |the word |the name |name |word |l |le |la )?(.+?)(?:\s+means?)?$/))
-      || (m = n.match(/^(?:le mot |le nom |the word |the name )?(.+?)\s+(?:ca |sa )?(?:veut dire quoi|veut dire|signifie quoi|signifie|means what|mean|means|meaning)$/))) {
+      || (m = n.match(/^(?:le mot |le nom |the word |the name )?(.+?)\s+(?:ca |sa )?(?:(?:veut|veu|veux|ve|vx|vt) (?:dire|dir) (?:quoi|koi|kwa)|(?:veut|veu|veux|ve|vx|vt) (?:dire|dir)|signifie quoi|signifie|means what|mean|means|meaning)$/))) {
       var mot = m[1].replace(/\s+(?:en|in) (?:songhay|francais|french|anglais|english)$/, "").trim();
       if (mot && mot.split(" ").length <= 4) return mot;
     }
@@ -858,7 +860,8 @@
       var ph = e.x.split(/(?<=[.!?…])\s+/);
       ph.forEach(function (p, i) {
         var np = norm(p).trim();
-        if (!rep && /^(que veut dire|que signifie|d ou vient|what does|what is the meaning of|where does) (le nom |the name )?ayneha( mean| come from)? ?\?$/.test(np) && ph[i + 1]) rep = { e: e, q: p, r: ph[i + 1] };
+        var mq = !rep && ph[i + 1] && np.match(/(que veut dire|que signifie|d'ou vient|what does|what is the meaning of|where does) (le nom |the name )?ayneha( mean| come from)? ?\?$/);
+        if (mq) { var rr = [], j = i + 1; while (j < ph.length && rr.length < 4 && !/\?$/.test(ph[j].trim())) rr.push(ph[j++]); rep = { e: e, q: p.slice(mq.index), r: rr.join(" ") }; }
         if (!quoi && /^(qu'est-ce que|what is) ayneha ?\?$/.test(np) && ph[i + 1]) quoi = { e: e, r: ph[i + 1] };
       });
     });
@@ -891,9 +894,9 @@
   }
 
   /* Pas de réponse : le visiteur peut poser sa question sur la page « Votre avis » */
-  function pasTrouve() { return "<p>" + esc(T.rien) + "</p>" + '<a class="tata-lien" href="' + esc(BASE + "avis.html") + '">→ ' + esc(T.avis) + "</a>"; }
+  function pasTrouve() { return "<p>" + esc(T.rien) + "</p>" + '<a class="tata-lien" href="' + esc(PAGE("avis.html")) + '">→ ' + esc(T.avis) + "</a>"; }
   function lien(e, terme) {
-    return BASE + e.p + (terme ? "?trouver=" + encodeURIComponent(terme) : "") + (e.a ? "#" + e.a : "");
+    return PAGE(e.p) + (terme ? "?trouver=" + encodeURIComponent(terme) : "") + (e.a ? "#" + e.a : "");
   }
   function titrePage(e) { return e.s && e.s !== e.t ? e.t + " - " + e.s : e.t; }
 
@@ -966,7 +969,7 @@
         r.aussi.map(function (e) { return '<a href="' + esc(lien(e, r.terme)) + '">' + esc(titrePage(e)) + "</a>"; }).join(" · ") + "</small>";
     }
     if (r.mot) h += (h ? "<hr>" : "") + '<small class="tata-source">' + esc(T.lexique) + "</small><strong>" + esc(r.mot.m) + "</strong> - " + esc(r.mot.s) +
-      '<a class="tata-lien" href="' + esc(BASE + "lexique.html?q=" + encodeURIComponent(r.mot.m)) + '">→ ' + esc(T.lire) + (EN ? " Glossary" : " Lexique") + "</a>";
+      '<a class="tata-lien" href="' + esc(PAGE("lexique.html?q=" + encodeURIComponent(r.mot.m))) + '">→ ' + esc(T.lire) + (EN ? " Glossary" : " Lexique") + "</a>";
     return h;
   }
   function afficherHist() {
@@ -1105,14 +1108,14 @@
         if (proches.length) return repondreTraduction({ mot: proches[0].m, sens: "songhay", explicite: true }, d);
         if (!/\b(en|in) ayneha\b/.test(norm(q))) {
           return chargerMots().then(function () {
-            var lienP = '<a class="tata-lien" href="' + esc(BASE + "lexique.html#proposer-un-mot") + '">→ ' + esc(EN ? "Suggest a word for the glossary" : "Proposer un mot au lexique") + "</a>";
+            var lienP = '<a class="tata-lien" href="' + esc(PAGE("lexique.html#proposer-un-mot")) + '">→ ' + esc(EN ? "Suggest a word for the glossary" : "Proposer un mot au lexique") + "</a>";
             var mots = norm(tr.mot).split(/\s+/), langs = mots.map(function (w) { return langueMot(w, d); });
             if (langs.every(function (l) { return l === "fr" || l === "en"; })) {
               var lg = langs.indexOf("en") > -1 && langs.indexOf("fr") < 0 ? (EN ? "English" : "anglais") : (EN ? "French" : "français");
               return { html: "<p>" + esc(EN ? "“" + tr.mot + "” is an " + lg + " word that is not yet in the site's Songhay glossary." : "« " + tr.mot + " » est un mot " + lg + " qui n'est pas encore dans le lexique songhay du site.") + "</p>" + lienP, type: "traduction" };
             }
             return repondreTranscrire({ texte: tr.mot, sens: "latin" }).then(function (rt2) {
-            var lienProp = '<a class="tata-lien" href="' + esc(BASE + "lexique.html#proposer-un-mot") + '">→ ' + esc(EN ? "Suggest a word for the glossary" : "Proposer un mot au lexique") + "</a>";
+            var lienProp = '<a class="tata-lien" href="' + esc(PAGE("lexique.html#proposer-un-mot")) + '">→ ' + esc(EN ? "Suggest a word for the glossary" : "Proposer un mot au lexique") + "</a>";
             return { html: "<p>" + esc(EN ? "“" + tr.mot + "” is not yet in the site's Songhay glossary. If it is a Songhay word, here is how it is written in AYNEHA:" : "« " + tr.mot + " » n'est pas encore dans le lexique songhay du site. Si c'est un mot songhay, voici comment il s'écrit en AYNEHA :") + "</p>" + (rt2 ? rt2.html : "") + lienProp, type: "traduction" };
           });
           });
