@@ -850,11 +850,13 @@
       var mot = m[1].replace(/\s+(?:en|in) (?:songhay|francais|french|anglais|english)$/, "").trim();
       /* lettres séparées par des points ou des espaces : « A.Y.N.E.H.A », « a y n e h a » */
       if (/^([a-z] )+[a-z]$/.test(mot)) mot = mot.replace(/ /g, "");
+      var compact = mot.replace(/[\s.\-_'’*]+/g, "");
+      if (estAyneha(compact)) mot = compact;
       if (mot && mot.split(" ").length <= 4) return mot;
     }
     return null;
   }
-  function estAyneha(w) { w = norm(w).replace(/[\s'.-]+/g, ""); return w === "ayneha" || (w.length >= 4 && w.length <= 8 && distance(w, "ayneha") <= 2 && /^[ae]/.test(w)); }
+  function estAyneha(w) { w = norm(w).replace(/[\s'’.\-_*]+/g, ""); return w === "ayneha" || (w.length >= 4 && w.length <= 8 && distance(w, "ayneha") <= 2 && /^[ae]/.test(w)); }
   /* Le sens du nom AYNEHA : la question de la FAQ qui en parle, sinon ce que le site dit de AYNEHA */
   function repondreSensAyneha(d) {
     var rep = null, quoi = null;
