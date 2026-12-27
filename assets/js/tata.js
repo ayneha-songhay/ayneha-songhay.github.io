@@ -848,6 +848,8 @@
       || (m = n.match(/^(?:que signifie|ce que signifie|signification (?:de|du)|sens (?:de|du)|definition (?:de|du)|c est quoi le sens (?:de|du)|what does|what s the meaning of|what is the meaning of|meaning of)\s+(?:le mot |le nom |nom |mot |the word |the name |name |word |l |le |la )?(.+?)(?:\s+means?)?$/))
       || (m = n.match(/^(?:le mot |le nom |the word |the name )?(.+?)\s+(?:ca |sa )?(?:(?:veut|veu|veux|ve|vx|vt) (?:dire|dir) (?:quoi|koi|kwa)|(?:veut|veu|veux|ve|vx|vt) (?:dire|dir)|signifie quoi|signifie|means what|mean|means|meaning)$/))) {
       var mot = m[1].replace(/\s+(?:en|in) (?:songhay|francais|french|anglais|english)$/, "").trim();
+      /* lettres séparées par des points ou des espaces : « A.Y.N.E.H.A », « a y n e h a » */
+      if (/^([a-z] )+[a-z]$/.test(mot)) mot = mot.replace(/ /g, "");
       if (mot && mot.split(" ").length <= 4) return mot;
     }
     return null;
