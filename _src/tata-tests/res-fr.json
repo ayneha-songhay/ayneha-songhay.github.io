@@ -1958,5 +1958,45 @@
   "ok": true,
   "s": "L'accent nasalisé",
   "x": "Deux points couchés au-dessus de la voyelle. Il donne ã, ẽ, ĩ, õ, ũ : la voyelle passe par le nez."
+ },
+ {
+  "q": "que veut dire AYNEHA",
+  "att": "TATA",
+  "got": "TATA",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "ayneha ça veut dire quoi ?",
+  "att": "TATA",
+  "got": "TATA",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "que signifie aynha",
+  "att": "TATA",
+  "got": "TATA",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "c'est quoi le sens du nom AYNEHA",
+  "att": "TATA",
+  "got": "TATA",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "que veut dire baaba",
+  "att": "TRADUCTION",
+  "got": "TRADUCTION",
+  "ok": true,
+  "s": "",
+  "x": ""
  }
 ]

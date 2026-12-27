@@ -526,5 +526,21 @@
   "ok": true,
   "s": "",
   "x": "I understand French and English. For Songhay, I know the words of the site's glossary: ask for example “child "
+ },
+ {
+  "q": "what does AYNEHA mean",
+  "att": "TATA",
+  "got": "TATA",
+  "ok": true,
+  "s": "",
+  "x": ""
+ },
+ {
+  "q": "meaning of ayneha",
+  "att": "TATA",
+  "got": "TATA",
+  "ok": true,
+  "s": "",
+  "x": ""
  }
 ]

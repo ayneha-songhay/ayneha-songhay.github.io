@@ -25,7 +25,7 @@
     revoir: "Goodbye, and see you soon on AYNEHA!",
     court: "Ask me a question with at least one word, for example: “How are tones written?”",
     lexique: "In the glossary:", charge: "TATA could not read the site index. Please try again.",
-    pourquoi: "Why AYNEHA?", lirePourquoi: "Read more",
+    pourquoi: "Why AYNEHA?", lirePourquoi: "Read more", sensNon: "The site does not explain the meaning of the name AYNEHA yet. Here is what it says about AYNEHA:",
     capacites: "I can: answer your questions about AYNEHA with the pages of the site; translate a word (“child in Songhay”); write a text in AYNEHA (“write in AYNEHA: …”); convert a number (“2026 in N'Ko”); calculate (“12 + 5”); give the time in AYNEHA; give the download figures and the number of petition signatures.",
     robot: "I am a small program of the AYNEHA website, not a person. I am not connected to any artificial intelligence: I look for my answers in the pages of the site, even offline.",
     origine: "I am part of the AYNEHA website, created by Mahamadou Issiaka MAIGA (MAIGUS). My name, TATA, is his mother's nickname: it pays tribute to her.",
@@ -45,7 +45,7 @@
     revoir: "Au revoir, et à bientôt sur AYNEHA !",
     court: "Posez-moi une question avec au moins un mot, par exemple : « Comment écrire les tons ? »",
     lexique: "Dans le lexique :", charge: "TATA n'a pas pu lire l'index du site. Réessayez.",
-    pourquoi: "Pourquoi AYNEHA ?", lirePourquoi: "En savoir plus",
+    pourquoi: "Pourquoi AYNEHA ?", lirePourquoi: "En savoir plus", sensNon: "Le site n'explique pas encore le sens du nom AYNEHA. Voici ce qu'il en dit :",
     capacites: "Je peux : répondre à vos questions sur AYNEHA avec les pages du site ; traduire un mot (« enfant en songhay ») ; écrire un texte en AYNEHA (« transcris en AYNEHA : … ») ; convertir un nombre (« 2026 en nko ») ; calculer (« 12 + 5 ») ; donner l'heure en AYNEHA ; donner les chiffres des téléchargements et le nombre de signatures de la pétition.",
     robot: "Je suis un petit programme du site AYNEHA, pas une personne. Je ne suis reliée à aucune intelligence artificielle : je cherche mes réponses dans les pages du site, même sans connexion.",
     origine: "Je fais partie du site AYNEHA, créé par Mahamadou Issiaka MAIGA (MAIGUS). Mon nom, TATA, est le surnom de sa mère : il lui rend hommage.",
@@ -242,7 +242,7 @@
       d.pages.forEach(function (e) {
         if (pres) return;
         var ph = e.x.split(/(?<=[.!?…])\s+/);
-        ph.forEach(function (p, i) { if (!pres && /^(qu'est-ce que|what is) ayneha \?$/.test(norm(p).trim()) && ph[i + 1]) pres = { e: e, txt: p + " " + ph[i + 1] + (ph[i + 2] && !/\?$/.test(ph[i + 2]) ? " " + ph[i + 2] : "") }; });
+        ph.forEach(function (p, i) { if (!pres && /^(qu'est-ce que|what is) ayneha ?\?$/.test(norm(p).trim()) && ph[i + 1]) pres = { e: e, txt: p + " " + ph[i + 1] + (ph[i + 2] && !/\?$/.test(ph[i + 2]) ? " " + ph[i + 2] : "") }; });
       });
       if (pres) return { e: pres.e, extrait: nettoyer(pres.txt), terme: "AYNEHA", aussi: [], mot: null };
     }
@@ -320,7 +320,7 @@
     /* « comment dit-on père en songhay ? » : on cherche le sens dans le lexique */
     if (!mot && (/\b(dit|dire|dis|appelle|appelle t on|say|said|called|translate|traduire|traduction)\b/.test(nq) || /\b(mot|word) (pour|for|de)\b/.test(nq))) {
       ts.forEach(function (t) {
-        if (mot || t === "songhay" || t === "dit") return;
+        if (mot || /^(songhay|dit|dire|veut|vouloir|want|mean|means|signifie)$/.test(t)) return;
         d.mots.forEach(function (m) { if (!mot && norm(m.s).split(/[^a-z0-9]+/).indexOf(t) > -1) mot = m; });
         if (!mot) d.mots.forEach(function (m) { if (!mot && norm(m.s).split(/[^a-z0-9]+/).some(function (w) { return w.indexOf(t) === 0 && w.length - t.length <= 2; })) mot = m; });
       });
@@ -839,12 +839,39 @@
       || /\b(qui|ki|who)\b.*\b(cree|creer|invente|concu|fait|created|invented|made|designed)\b/.test(n)) return "createur";
     return null;
   }
+  /* « que veut dire X ? », « X ça veut dire quoi ? », « what does X mean? » : le mot dont on demande le sens */
+  function questionSens(q) {
+    var n = norm(q).replace(/[?!.,;:«»"']/g, " ").replace(/\s+/g, " ").trim(), m;
+    if ((m = n.match(/^(?:que|qu est ce que|ca|sa|kesk|ke) (?:veut|veu|veux) dire (?:le mot |le nom |the word )?(.+)$/))
+      || (m = n.match(/^(?:que signifie|ce que signifie|signification (?:de|du)|sens (?:de|du)|definition (?:de|du)|c est quoi le sens (?:de|du)|what does|what s the meaning of|what is the meaning of|meaning of)\s+(?:le mot |le nom |nom |mot |the word |the name |name |word |l |le |la )?(.+?)(?:\s+means?)?$/))
+      || (m = n.match(/^(?:le mot |le nom |the word |the name )?(.+?)\s+(?:ca |sa )?(?:veut dire quoi|veut dire|signifie quoi|signifie|means what|mean|means|meaning)$/))) {
+      var mot = m[1].replace(/\s+(?:en|in) (?:songhay|francais|french|anglais|english)$/, "").trim();
+      if (mot && mot.split(" ").length <= 4) return mot;
+    }
+    return null;
+  }
+  function estAyneha(w) { w = norm(w).replace(/\s+/g, ""); return w === "ayneha" || (w.length >= 4 && w.length <= 7 && distance(w, "ayneha") <= 2 && /^a/.test(w)); }
+  /* Le sens du nom AYNEHA : la question de la FAQ qui en parle, sinon ce que le site dit de AYNEHA */
+  function repondreSensAyneha(d) {
+    var rep = null, quoi = null;
+    d.pages.forEach(function (e) {
+      var ph = e.x.split(/(?<=[.!?…])\s+/);
+      ph.forEach(function (p, i) {
+        var np = norm(p).trim();
+        if (!rep && /^(que veut dire|que signifie|d ou vient|what does|what is the meaning of|where does) (le nom |the name )?ayneha( mean| come from)? ?\?$/.test(np) && ph[i + 1]) rep = { e: e, q: p, r: ph[i + 1] };
+        if (!quoi && /^(qu'est-ce que|what is) ayneha ?\?$/.test(np) && ph[i + 1]) quoi = { e: e, r: ph[i + 1] };
+      });
+    });
+    if (rep) return { html: '<small class="tata-source">' + esc(rep.q) + "</small><p>" + esc(rep.r) + "</p>" + '<a class="tata-lien" href="' + esc(lien(rep.e, "AYNEHA")) + '">→ ' + esc(T.lire + " " + rep.e.t) + "</a>", type: "tata" };
+    if (quoi) return { html: "<p>" + esc(T.sensNon) + "</p><q>" + esc(quoi.r) + "</q>" + '<a class="tata-lien" href="' + esc(lien(quoi.e, "AYNEHA")) + '">→ ' + esc(T.lire + " " + quoi.e.t) + "</a>", type: "tata" };
+    return null;
+  }
   /* « Qui es-tu ? » : TATA se présente, puis présente AYNEHA et pourquoi il existe (textes du site) */
   function presentation(d) {
     var h = "<p>" + esc(T.moi) + "</p>";
     var faq = null, pq = null;
     d.pages.forEach(function (e) {
-      if (!faq) { var ph = e.x.split(/(?<=[.!?…])\s+/); ph.forEach(function (p, i) { if (!faq && /^(qu'est-ce que|what is) ayneha \?$/.test(norm(p).trim()) && ph[i + 1]) faq = ph[i + 1]; }); }
+      if (!faq) { var ph = e.x.split(/(?<=[.!?…])\s+/); ph.forEach(function (p, i) { if (!faq && /^(qu'est-ce que|what is) ayneha ?\?$/.test(norm(p).trim()) && ph[i + 1]) faq = ph[i + 1]; }); }
       if (!pq && e.p === "index.html" && /^(pourquoi une ecriture|why a writing)/.test(e._s)) pq = e;
     });
     if (faq) h += '<small class="tata-source">AYNEHA</small><p>' + esc(faq) + "</p>";
@@ -886,7 +913,7 @@
     '<div class="tata-fil" aria-live="polite"></div>' +
     '<div class="tata-touches" role="group" aria-label="' + esc(EN ? "Letters that are hard to type" : "Lettres difficiles à taper") + '"></div>' +
     '<form class="tata-saisie"><input type="text" maxlength="200" autocomplete="off" aria-label="' + esc(T.ph) + '" placeholder="' + esc(T.ph) + '">' +
-    '<button type="submit" aria-label="' + esc(T.envoyer) + '"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>';
+    '<button type="submit" aria-label="' + esc(T.envoyer) + '"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg></button></form>';
   document.body.appendChild(fen);
   document.body.appendChild(bouton);
   document.body.classList.add("avec-tata");
@@ -1016,7 +1043,8 @@
     var MERCI = ["merci", "mrc", "mci", "thanks", "thank", "thx", "ty"];
     var RESTE = ["ok", "okay", "oki", "dac", "daccord", "tata", "beaucoup", "bcp", "you", "a", "toi", "vous", "madame", "maman", "much", "lot", "so", "very", "et", "and"];
     var reconnait = function (w, liste) {
-      return liste.some(function (x) { return w === x || (x.length >= 3 && w.length >= 3 && w.charAt(0) === x.charAt(0) && distance(w, x) <= (x.length >= 6 ? 2 : 1)); });
+      /* « morning », « evening »... seulement bien écrits : sinon « meaning » serait pris pour « morning » */
+      return liste.some(function (x) { return w === x || (x.length >= 3 && w.length >= 3 && !/^(good|morning|evening|afternoon)$/.test(x) && w.charAt(0) === x.charAt(0) && distance(w, x) <= (x.length >= 6 ? 2 : 1)); });
     };
     var mots = n.split(/\s+/).filter(Boolean), salut = false, merci = false, k = 0;
     /* « bonjour en songhay » : c'est une demande de traduction, pas une salutation */
@@ -1046,6 +1074,12 @@
     return charger().then(function (d) {
       if (qui === "createur") { var rc = repondreCreateur(d); if (rc) return rc; }
       if (questionPetition(q)) return repondrePetition(d);
+      var sx = questionSens(q);
+      if (sx && estAyneha(sx)) { var ra = repondreSensAyneha(d); if (ra) return ra; }
+      if (sx) {
+        var nsx = norm(sx);
+        if (d.mots.some(function (x) { return x._m === nsx; })) return chargerAlphabet().then(function () { return repondreTraduction({ mot: nsx, sens: "songhay", explicite: true }, d); });
+      }
       var tr = questionTraduction(q, d);
       /* « les chiffres en AYNEHA », « comment écrire les accents » : une question sur l'écriture elle-même
          (titres des pages L'alphabet et Commencer ici), pas une traduction */
