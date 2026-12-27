@@ -1,9 +1,9 @@
 {
   "maj": "2026-12-27",
-  "total": 241,
+  "total": 245,
   "applications": {
     "ayneha-school": {
-      "total": 40,
+      "total": 41,
       "depuis": "2026-10-19",
       "version": "1.4.2",
       "lien": "https://github.com/maigus223/ayneha-school/releases/download/v1.4.2/AYNEHA-School-1.4.2.apk",
@@ -17,7 +17,7 @@
       }
     },
     "ayneha-words": {
-      "total": 5,
+      "total": 6,
       "depuis": "2026-11-10",
       "version": "1.1.0",
       "lien": "https://github.com/maigus223/ayneha-words/releases/download/v1.1.0/AYNEHA-Words-1.1.0.apk",
@@ -31,7 +31,7 @@
       }
     },
     "ayneha-home": {
-      "total": 20,
+      "total": 21,
       "depuis": "2026-10-19",
       "version": "2.1.0",
       "lien": "https://github.com/maigus223/ayneha-home/releases/download/v2.1.0/AYNEHA-Home-2.1.0.apk",
@@ -129,7 +129,7 @@
       }
     },
     "ayneha-margey": {
-      "total": 33,
+      "total": 34,
       "depuis": "2026-11-02",
       "version": "1.3.0",
       "lien": "https://github.com/maigus223/ayneha-margey/releases/download/v1.3.0/Margey-1.3.0.apk",
@@ -154,7 +154,7 @@
       }
     },
     "livre-enfants": {
-      "total": 5,
+      "total": 6,
       "fichiers": {
         "Apprendre-AYNEHA-Enfants-Mahamadou-Issiaka-MAIGA.pdf": {
           "lien": "https://github.com/ayneha-songhay/ayneha-songhay.github.io/releases/download/livres-20261223-115006/Apprendre-AYNEHA-Enfants-Mahamadou-Issiaka-MAIGA.pdf",
@@ -228,12 +228,12 @@
   "outils": {
     "transcripteur": 1,
     "editeur": 0,
-    "dico": 1,
+    "dico": 2,
     "clavier": 1,
     "calculatrice": 2,
     "nombres": 0,
     "horloge": 1,
     "quiz": 2,
-    "carte": 1
+    "carte": 2
   }
 }
