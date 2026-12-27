@@ -47,13 +47,13 @@ Colonnes du CSV : slug;nom;createur;date;pays_region;langues;sens;type_ecriture;
 - [Medefaidrin](https://windila.org/fr/medefaidrin.html) : Église Obɛri Ɔkaimɛ ; langue et écriture attribuées à Michael Ukpong et Akpan Akpan… · Nigeria · Alphabet · Encodé · 100 %
 - [Garay](https://windila.org/fr/garay.html) : Assane Faye, 1961 · Sénégal, Gambie · Alphabet · Encodé · 100 %
 - [Hiéroglyphes égyptiens](https://windila.org/fr/hieroglyphes-egyptiens.html) : Créateur individuel non identifié · Égypte · Logographique · Encodé · 88 %
-- [Alphabet copte](https://windila.org/fr/alphabet-copte.html) : Alphabet grec complété par 6 ou 7 lettres issues du démotique · Égypte · Alphabet · Encodé · 100 %
+- [Alphabet copte](https://windila.org/fr/alphabet-copte.html) : Alphabet grec complété par 6 ou 7 lettres issues du Démotique · Égypte · Alphabet · Encodé · 100 %
 - [Écriture méroïtique](https://windila.org/fr/ecriture-meroitique.html) : Créateur inconnu (écriture apparue au IIIe siècle av. J.-C.) · Soudan (Kush) · Alphasyllabaire · Encodé · 96 %
-- [Hiératique](https://windila.org/fr/hieratique.html) : Créateur individuel non identifié : écriture cursive issue des hiéroglyphes · Égypte · Logographique · Via écriture parente · 72 %
+- [Hiératique](https://windila.org/fr/hieratique.html) : Créateur individuel non identifié : écriture cursive issue des Hiéroglyphes · Égypte · Logographique · Via écriture parente · 72 %
 - [Démotique égyptien](https://windila.org/fr/demotique-egyptien.html) : Créateur individuel non identifié : écriture cursive issue de l'écriture égyptienne · Égypte · Logographique · Non encodé · 72 %
 - [Libyco-berbere](https://windila.org/fr/libyco-berbere.html) : Créateur individuel non identifié · Afrique du Nord · Abjad · Non encodé · 80 %
 - [Punique](https://windila.org/fr/punique.html) : Créateur individuel non identifié : évolution de l'alphabet phénicien · Carthage, Afrique du Nord · Abjad · Via écriture parente · 80 %
-- [Nubien (copte onciale)](https://windila.org/fr/nubien-copte-onciale.html) : Créateur individuel non identifié : adaptation de l'alphabet copte · Nubie · Alphabet · Encodé · 76 %
+- [Nubien (Copte onciale)](https://windila.org/fr/nubien-copte-onciale.html) : Créateur individuel non identifié : adaptation de l'alphabet copte · Nubie · Alphabet · Encodé · 76 %
 - [AYNEHA](https://windila.org/fr/ayneha.html) : Mahamadou Issiaka MAIGA (MAIGUS) · Mali · Alphabet · Non encodé · 100 %
 - [Nsibidi](https://windila.org/fr/nsibidi.html) : Ancien, vers 400-1400 apr. J.-C. · Nigeria (Calabar), Cameroun · Idéographique · Non encodé · 84 %
 - [Néo-Nsibidi](https://windila.org/fr/neo-nsibidi.html) : À confirmer · Nigeria, Cameroun · À confirmer · Non encodé · 88 %
@@ -115,7 +115,7 @@ Colonnes du CSV : slug;nom;createur;date;pays_region;langues;sens;type_ecriture;
 - [FaYé (Yoruba FaYe)](https://windila.org/fr/faye.html) : Remi-Niyi Alaran · Nigeria · Alphabet · Non encodé · 76 %
 - [Aka Umuagbara (Aka Uli, Aka Umuogbara)](https://windila.org/fr/aka-umuagbara.html) : Dr Ogonna Anaagudo-Agu · Nigeria (Calabar) · À confirmer · Non encodé · 68 %
 - [Walābū (écriture oromo Walābū)](https://windila.org/fr/walabu.html) : Cheikh Kemal Adem · Éthiopie (Bale) · Alphabet · Non encodé · 76 %
-- [Kenzi (alphabet nubien kenzi d'Omar Hassan Al-Daboodi)](https://windila.org/fr/kenzi.html) : Omar Hassan Al-Daboodi · Égypte, Soudan · Alphabet · Non encodé · 72 %
+- [Kenzi (alphabet nubien Kenzi d'Omar Hassan Al-Daboodi)](https://windila.org/fr/kenzi.html) : Omar Hassan Al-Daboodi · Égypte, Soudan · Alphabet · Non encodé · 72 %
 - [Nouveau nubien (New Nubian alphabet d'El Tayeb Saeed)](https://windila.org/fr/nouveau-nubien.html) : El Tayeb Saeed (Tayeb Saeed) · Soudan · Alphabet · Non encodé · 76 %
 - [Écriture fulfulde de Moodibbo Bello (Daada Maaje)](https://windila.org/fr/moodibbo-bello.html) : Moodibbo Bello Aamadu Mohammadu · Cameroun (Nord) · Alphabet · Non encodé · 72 %
 - [Miriden (Miridén)](https://windila.org/fr/miriden.html) : Yacouba Diakité (Mata Yakouba Diakité, dit « Paracétamol ») · Guinée (Siguiri, Haute-Guinée) · Alphabet · Non encodé · 80 %
@@ -138,7 +138,7 @@ Colonnes du CSV : slug;nom;createur;date;pays_region;langues;sens;type_ecriture;
 - [Lukasa](https://windila.org/fr/lukasa.html) : Créateur individuel non identifié : société Mbudye (Bambudye) des Luba, qui fabriquait… · RD Congo · Idéographique · Non encodé · 56 %
 - [Kii (écriture de Ngamga)](https://windila.org/fr/kii.html) : Romuald Franklin Ngamga, du Cameroun, et Hye Yeon Nam · Hors d'Afrique (créateur originaire du Cameroun) · Alphasyllabaire · Non encodé · 68 %
 - [Écriture oromo non déchiffrée](https://windila.org/fr/oromo-non-dechiffree.html) : Créateur individuel non identifié // Selon L2/23-203, elle a peut-être été utilisée… · Éthiopie · À confirmer · Non encodé · 44 %
-- [Anjẹmi (ajami yoruba)](https://windila.org/fr/anjemi.html) : Créateur individuel non identifié : pratique collective des lettrés musulmans yoruba //… · Nigeria (pays yoruba) · Abjad · Via écriture parente · 64 %
+- [Anjẹmi (Ajami yoruba)](https://windila.org/fr/anjemi.html) : Créateur individuel non identifié : pratique collective des lettrés musulmans yoruba //… · Nigeria (pays yoruba) · Abjad · Via écriture parente · 64 %
 - [Ajami swahili](https://windila.org/fr/ajami-swahili.html) : Créateur individuel non identifié : pratique collective // Le standard le plus reconnu… · Kenya, Tanzanie, Somalie · Abjad · Via écriture parente · 68 %
 - [Haoussa (alphabet de Yusuf Zakariya Alkanawi)](https://windila.org/fr/haoussa-alkanawi.html) : Yusuf Zakariya Alkanawi, élève d'une école coranique (Nigeria) · Nigeria · Alphabet · Non encodé · 68 %
 - [Nkoma](https://windila.org/fr/nkoma.html) : Paoli Mbongo, de Kinshasa (selon Omniglot) · République démocratique du Congo (Kinshasa) · Alphabet · Non encodé · 76 %

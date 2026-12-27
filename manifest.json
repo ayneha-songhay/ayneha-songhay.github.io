@@ -1,5 +1,5 @@
 {
-  "version": "20261226145335",
+  "version": "20261227122050",
   "files": [
     "404.html",
     "alphabet.html",
@@ -346,7 +346,7 @@
     "assets/data/du-jour.json": "b8778fc9e9bd66f47595",
     "assets/data/mots-fr-en.json": "2fdf0145b780ae586594",
     "assets/data/recherche-en.json": "bb892b14861f11f55806",
-    "assets/data/recherche-fr.json": "fd6374544ff7c67a54f3",
+    "assets/data/recherche-fr.json": "c7772ace0de16793375e",
     "assets/data/tata.json": "6a1b873b129c61fa3742",
     "assets/fonts/OFL-Jost.txt": "536533cad95838e13777",
     "assets/fonts/OFL-NotoSansAdlam.txt": "67bfd448fa01b76112d3",
@@ -525,7 +525,7 @@
     "assets/js/quiz.js": "d4d211128d07db235d0c",
     "assets/js/recherche.js": "a3b6a645ed7ccb21c12a",
     "assets/js/site.js": "02fe82b74ed241775da5",
-    "assets/js/tata.js": "16a48c14aa647d24dc35",
+    "assets/js/tata.js": "4e820be080039539b604",
     "assets/js/transcripteur.js": "4d9345e46312c947601b",
     "assets/petition-partage.png": "473c04efd1435fade436",
     "assets/petition-qr.png": "fb804b0af049e6d44806",
@@ -583,7 +583,7 @@
     "dico/manifest.json": "ce02633d8fde5a39b78f",
     "dico/sw.js": "f163a0fc9caa6fa825c6",
     "dico/version.txt": "1575e1af4a95f12f70b4",
-    "ecritures-afrique.html": "ff77197fb97bea97acae",
+    "ecritures-afrique.html": "d08c78983eca21f4fbb5",
     "editeur.html": "1a27da01fcdb25b69900",
     "editeur/LICENSE": "3972dc9744f6499f0f9b",
     "editeur/LICENSE-html-to-image.txt": "9fe73723f7a9e91057f7",
