@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pétitions - Résultats | AYNEHA</title>
+<meta name="description" content="Résultats des pétitions portées par le projet AYNEHA pour les langues, les écritures et le patrimoine culturel.">
+<meta property="og:title" content="Pétitions AYNEHA - Résultats">
+<meta property="og:description" content="Résultats des pétitions portées par le projet AYNEHA.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ayneha.org/petition-resultats.html">
+<meta property="og:image" content="https://ayneha.org/assets/petition-partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ayneha.org/assets/petition-partage.png">
+<style>
+  :root{
+    --nuit:#0f1b3d;
+    --nuit-2:#18285a;
+    --nuit-3:#24386f;
+    --orange:#f28c28;
+    --orange-fonce:#d9731a;
+    --creme:#fdf6ec;
+    --blanc:#ffffff;
+    --texte:#1c2240;
+    --gris:#5b6383;
+    --ligne:#e3e6f0;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--texte);background:var(--creme);line-height:1.6}
+  a{color:var(--orange-fonce)}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+
+  /* En-tête */
+  header.top{background:var(--nuit);color:var(--blanc)}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+  .marque{font-weight:800;letter-spacing:3px;font-size:20px;color:var(--blanc);text-decoration:none}
+  .marque span{color:var(--orange)}
+  nav a{color:#cfd6f2;text-decoration:none;margin-left:18px;font-size:15px}
+  nav a:hover{color:var(--orange)}
+  nav.principal{display:flex;gap:10px}
+  nav.principal a{margin-left:0;padding:7px 16px;border-radius:8px;border:2px solid var(--orange);color:#fff;font-weight:700}
+  nav.principal a:hover{background:rgba(242,140,40,.16);color:#fff}
+  nav.principal a.actif{background:var(--orange);color:var(--nuit)}
+  .sous-menu{background:var(--nuit-2);border-top:1px solid rgba(255,255,255,.08)}
+  .sous-menu .wrap{display:flex;flex-wrap:wrap;gap:6px 24px;padding-top:9px;padding-bottom:9px}
+  .sous-menu a{color:#cfd6f2;text-decoration:none;font-size:14.5px}
+  .sous-menu a:hover{color:var(--orange)}
+
+  /* Bandeau */
+  .hero{background:linear-gradient(160deg,var(--nuit) 0%,var(--nuit-2) 60%,var(--nuit-3) 100%);color:var(--blanc);padding:40px 0 56px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;right:-230px;top:-150px;width:380px;height:380px;border-radius:50%;border:40px solid rgba(242,140,40,.15)}
+  .hero .wrap{position:relative;z-index:1}
+  .etiquette{display:inline-block;background:var(--orange);color:var(--nuit);font-weight:700;font-size:13px;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border-radius:20px}
+  .hero h1{font-size:clamp(28px,5vw,44px);line-height:1.15;margin:18px 0 14px;max-width:760px}
+  .hero p.chapeau{font-size:18px;color:#d7ddf5;max-width:700px;margin:0 0 28px}
+  .compteur{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+  .compteur .nombre{font-size:42px;font-weight:800;color:var(--orange);line-height:1}
+  .compteur .legende{font-size:15px;color:#d7ddf5}
+  .barre{flex:1;min-width:220px;max-width:480px}
+  .barre .piste{position:relative}
+  .barre .fond{height:16px;background:rgba(255,255,255,.15);border-radius:10px;overflow:hidden}
+  .barre .jalon{position:absolute;top:0;height:16px;width:2px;margin-left:-1px;background:rgba(255,255,255,.35)}
+  .barre .jalon.atteint{background:var(--nuit)}
+  .barre .reperes{position:relative;height:18px;margin-top:4px}
+  .barre .reperes span{position:absolute;transform:translateX(-50%);font-size:12px;color:#aab3d9;white-space:nowrap}
+  .barre .reperes span.fin{transform:translateX(-100%)}
+  .barre .reperes.haut{margin:0 0 4px}
+  .barre .reperes span.cache{visibility:hidden}
+  .barre .reperes span.atteint{color:var(--orange);font-weight:700}
+  .barre .fond{position:relative}
+  .barre .seg{position:absolute;top:0;height:100%;width:0;transition:width .8s}
+  .barre .seg.vert{background:#14B53A}.barre .seg.or{background:#FCD116}.barre .seg.rouge{background:#CE1126}
+  .barre small{display:block;color:#aab3d9;margin-top:6px}
+  .barre .prochaine{margin-top:6px;font-size:14.5px;font-weight:700;color:#ffd9b0}
+  .barre .pourcent{color:#fff;font-weight:800;font-size:1.15em;margin-left:10px}
+  .btn{display:inline-block;background:var(--orange);color:var(--nuit);font-weight:700;text-decoration:none;padding:14px 26px;border-radius:8px;border:none;font-size:16px;cursor:pointer}
+  .btn:hover{background:var(--orange-fonce);color:var(--blanc)}
+  .hero .btn{margin-top:28px}
+  .infos{display:flex;flex-wrap:wrap;gap:10px;margin:-10px 0 26px}
+  .infos span{background:rgba(242,140,40,.16);border:1px solid rgba(242,140,40,.45);color:#ffd9b0;border-radius:20px;padding:5px 14px;font-size:14.5px;font-weight:600}
+  details.outils{margin-top:18px;background:var(--blanc);border:1px solid var(--ligne);border-radius:8px;padding:0 18px}
+  details.outils > summary{font-size:17px}
+  details.outils > summary{display:flex;flex-wrap:wrap;align-items:baseline}
+  details.outils > summary .noms{order:-1;flex-basis:100%;font-size:15px;font-weight:800;color:var(--orange-fonce);letter-spacing:.3px;margin-bottom:6px}
+
+  /* Sections */
+  section{padding:52px 0}
+  section h2{font-size:28px;color:var(--nuit);margin:0 0 18px;position:relative;padding-bottom:10px}
+  section h2::after{content:"";position:absolute;left:0;bottom:0;width:60px;height:4px;background:var(--orange);border-radius:2px}
+  .blanc{background:var(--blanc)}
+  #ecritures{padding-top:0}
+
+  .lettre{background:var(--blanc);border-left:6px solid var(--orange);border-radius:8px;padding:28px 30px;box-shadow:0 2px 14px rgba(15,27,61,.06)}
+  .lettre .dest{font-weight:700;color:var(--nuit);margin-bottom:16px}
+  .lettre p{margin:0 0 14px}
+
+  .demandes{counter-reset:d;list-style:none;padding:0;margin:20px 0 0;display:grid;gap:14px}
+  .demandes li{counter-increment:d;background:var(--creme);border-radius:8px;padding:16px 18px 16px 64px;position:relative}
+  .demandes li::before{content:counter(d);position:absolute;left:16px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--nuit);color:var(--orange);font-weight:800;display:flex;align-items:center;justify-content:center}
+  .demandes strong{color:var(--nuit)}
+
+  /* Écritures */
+  .intro-liste{color:var(--gris);max-width:760px}
+  .grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;margin-top:24px}
+  .carte{background:var(--blanc);border:1px solid var(--ligne);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+  .carte .tete{background:var(--nuit);color:var(--blanc);padding:14px 18px}
+  .carte .tete h3{margin:0;font-size:20px}
+  .carte .tete .langue{color:var(--orange);font-size:14px;font-weight:600}
+  .carte ul{list-style:none;margin:0;padding:12px 18px 16px}
+  .carte li{padding:8px 0;border-bottom:1px dashed var(--ligne);font-size:14.5px}
+  .carte li:last-child{border-bottom:none}
+  .carte li a{font-weight:600;text-decoration:none}
+  .carte li a:hover{text-decoration:underline}
+  .carte li .quoi{display:block;color:var(--gris);font-size:13.5px}
+  .carte .pied{margin-top:auto;background:var(--creme);padding:8px 18px;font-size:12.5px;color:var(--gris)}
+  .note{font-size:13.5px;color:var(--gris);margin-top:18px}
+
+  /* Formulaire */
+  form{background:var(--blanc);border-radius:10px;padding:28px;box-shadow:0 2px 14px rgba(15,27,61,.06);display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+  .plein-l{grid-column:1/-1}
+  label{display:block;font-weight:600;color:var(--nuit);font-size:14.5px;margin-bottom:5px}
+  label .opt{font-weight:400;color:var(--gris)}
+  input[type=text],input[type=email],select,textarea{width:100%;padding:11px 12px;border:1px solid #c9cee0;border-radius:6px;font:inherit;font-size:15px;background:#fbfcff}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--orange);border-color:var(--orange)}
+  textarea{min-height:90px;resize:vertical}
+  .aide{font-size:12.5px;color:var(--gris);margin-top:4px}
+  .case{display:flex;gap:10px;align-items:flex-start;font-weight:400;color:var(--texte)}
+  .case input{margin-top:5px;accent-color:var(--orange);width:18px;height:18px;flex:none}
+  .message-envoi{display:none;grid-column:1/-1;background:#e9f7ee;border:1px solid #b9e2c6;color:#1d5b33;padding:14px;border-radius:6px}
+  .message-attente{display:none;grid-column:1/-1;background:#fff4e5;border:1px solid #f5c58a;color:#7a4300;padding:14px;border-radius:6px}
+  .message-erreur{display:none;grid-column:1/-1;background:#fdecea;border:1px solid #f3b8b1;color:#8a2a1f;padding:14px;border-radius:6px}
+  .piege{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
+
+  /* Partage */
+  .partage{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+  .partage a,.partage button{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;padding:11px 18px;border-radius:8px;border:2px solid var(--nuit);color:var(--nuit);background:var(--blanc);font:inherit;font-size:15px;cursor:pointer}
+  .partage a:hover,.partage button:hover{background:var(--nuit);color:var(--blanc)}
+  .partage #p-whatsapp{background:#128c7e;border-color:#128c7e;color:#fff}
+  .partage #p-facebook{background:#1877f2;border-color:#1877f2;color:#fff}
+  .partage #p-x{background:#000;border-color:#000;color:#fff}
+  .partage #p-reddit{background:#d93a00;border-color:#d93a00;color:#fff}
+  .partage a[id^=p-]:hover{filter:brightness(.88)}
+  .partage .btn-copier{transition:background-color .6s ease,color .6s ease,border-color .6s ease}
+  .partage .btn-copier.copie-ok{background:var(--orange);border-color:var(--orange);color:var(--nuit)}
+
+  /* Signatures */
+  .signatures{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(380px,1fr))}
+  .signatures li{background:var(--blanc);border-radius:8px;padding:12px 16px;border-left:4px solid var(--orange);box-shadow:0 1px 8px rgba(15,27,61,.06);position:relative}
+  .signatures li[data-initiales]{padding-left:68px}
+  .signatures li[data-initiales]::before{content:attr(data-initiales);position:absolute;left:16px;top:13px;width:38px;height:38px;border-radius:50%;background:var(--orange);color:var(--nuit);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+  .signatures li.vide{grid-column:1/-1;background:none;box-shadow:none;border-left:none;padding-left:0}
+  .signatures.replie .en-plus{display:none}
+  .voir-tous{margin-top:20px;background:var(--blanc);border:2px solid var(--nuit);color:var(--nuit);font:inherit;font-weight:700;font-size:15px;padding:11px 20px;border-radius:8px;cursor:pointer}
+  .voir-tous:hover{background:var(--nuit);color:var(--blanc)}
+  .signatures .qui{font-weight:700;color:var(--nuit)}
+  .signatures .ou{color:var(--gris);font-size:13.5px}
+  .vide{color:var(--gris);font-style:italic}
+
+  .confid{font-size:14px;color:var(--gris)}
+  .confid h3{color:var(--nuit);font-size:17px;margin:0 0 8px}
+
+  .regions{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px}
+  .regions .r{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#e6eaf8;border-radius:20px;padding:5px 12px;font-size:14px;font:inherit;font-size:14px;cursor:pointer;transition:background .2s,border-color .2s}
+  .regions .r:hover{border-color:var(--orange)}
+  .regions .r.actif{background:var(--orange);border-color:var(--orange);color:var(--nuit)}
+  .regions .r.actif b{color:var(--nuit)}
+  .onglets{display:flex;justify-content:space-between;gap:8px;margin:0 0 26px}
+  .onglets a{margin-left:0;flex:0 0 auto;min-width:150px;text-align:center;text-decoration:none;font-weight:700;font-size:15px;padding:10px 22px;border-radius:8px;border:2px solid var(--orange);color:#fff}
+  .onglets a:hover{background:rgba(242,140,40,.16);color:#fff}
+  .onglets a.actif{background:var(--orange);border-color:var(--orange);color:var(--nuit)}
+  .filtre-info{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 18px;padding:12px 16px;background:var(--creme);border-left:4px solid var(--orange);border-radius:0;font-weight:600;color:var(--nuit)}
+  .filtre-info button{background:var(--blanc);border:2px solid var(--nuit);color:var(--nuit);font:inherit;font-weight:700;font-size:14px;padding:6px 14px;border-radius:8px;cursor:pointer}
+  .regions .r b{color:var(--orange);margin-left:6px}
+  .regions .titre{width:100%;font-size:13px;color:#aab3d9;text-transform:uppercase;letter-spacing:1px}
+  .etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:18px}
+  .etapes div{background:var(--creme);border-radius:10px;padding:18px;border-top:4px solid var(--orange)}
+  .etapes b{display:block;color:var(--nuit);font-size:17px;margin-bottom:4px}
+  details{background:var(--blanc);border:1px solid var(--ligne);border-radius:8px;padding:0 18px;margin-top:10px}
+  details summary{cursor:pointer;font-weight:700;color:var(--nuit);padding:14px 0;list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary::before{content:"+";color:var(--orange);font-weight:800;margin-right:10px}
+  details[open] summary::before{content:"-"}
+  details p{margin:0 0 14px}
+  .qr{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-top:26px;background:var(--blanc);border-radius:10px;padding:18px}
+  .qr img{width:150px;height:auto;border-radius:6px;background:#fff}
+  .liste-ecr{margin-top:24px;display:grid;gap:14px}
+  .ecr{background:var(--blanc);border:1px solid var(--ligne);border-left:5px solid var(--nuit);border-radius:8px;padding:14px 18px}
+  .ecr h3{margin:0 0 8px;font-size:19px;color:var(--nuit)}
+  .ecr h3 span{color:var(--orange-fonce);font-size:15px;font-weight:600}
+  .ecr .liens{line-height:2}
+  .ecr .liens a{font-weight:600;text-decoration:none;font-size:15px;white-space:nowrap}
+  .ecr .liens a:hover{text-decoration:underline}
+  .ecr .liens a:not(:last-child)::after{content:"·";color:var(--gris);font-weight:400;margin:0 9px;display:inline-block}
+  footer{background:var(--nuit);color:#aab3d9;font-size:14px;padding:26px 0;text-align:center}
+  footer a{color:var(--orange)}
+
+  @media(max-width:640px){
+    nav:not(.principal){display:none}
+    nav.principal a{padding:6px 10px;font-size:14px}
+    form{grid-template-columns:1fr;padding:20px}
+    .lettre{padding:20px}
+    section{padding:40px 0}
+    .signatures{grid-template-columns:1fr}
+    .hero::after{width:220px;height:220px;right:-140px;top:-130px;border-width:28px}
+  }
+  /* Espaces resserrés */
+  .hero{padding:14px 0 30px}
+  .hero h1{margin:0 0 8px}
+  .hero p.chapeau{margin:0 0 14px}
+  .infos{margin:0 0 14px}
+  .regions{margin-top:14px}
+  .hero .btn{margin-top:16px}
+  section{padding:22px 0 16px}
+  details.outils{margin-top:8px}
+  section h2{font-size:25px;margin:0 0 12px;padding-bottom:8px}
+  section p{margin:0 0 10px}
+  .lettre{padding:20px 24px}
+  .lettre .dest{margin-bottom:10px}
+  .lettre p{margin:0 0 10px}
+  .demandes{margin:12px 0 0;gap:10px}
+  .grille{margin-top:14px;gap:12px}
+  .note{margin-top:10px}
+  form{padding:20px;gap:12px 16px}
+  .signatures{margin:12px 0 0;gap:10px}
+  .etapes{margin-top:12px;gap:12px}
+  .qr{margin-top:14px}
+  .liste-ecr{margin-top:14px;gap:10px}
+  details{margin-top:6px}
+  details summary{padding:10px 0}
+  details p{margin:0 0 10px}
+  footer{padding:18px 0}
+  @media(max-width:640px){section{padding:22px 0}.lettre{padding:16px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="marque" href="https://ayneha.org">AYNE<span>HA</span></a>
+    <nav class="principal"><a href="petition.html">Pétition en cours</a><a class="actif" href="petition-resultats.html" aria-current="page">Résultats</a></nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>Les pétitions terminées</h1>
+    <p class="chapeau">Ici se trouvent les pétitions closes portées par le projet AYNEHA : le nombre final de signatures, la date de clôture, à qui elles ont été remises et la suite donnée.</p>
+  </div>
+</div>
+
+<section id="resultats">
+  <div class="wrap">
+    <h2>Résultats</h2>
+    <p class="vide">Aucune pétition terminée pour le moment. La première, « Pour la reconnaissance des écritures de nos langues nationales », se clôt le 14 janvier 2027.</p>
+    <p><a class="btn" href="petition.html">Voir la pétition en cours</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Pétition portée par le projet <a href="https://ayneha.org">AYNEHA</a> - Mahamadou Issiaka MAIGA, Gao (Mali)<br>
+    Contact : <a href="mailto:contact@ayneha.org">contact@ayneha.org</a>
+  </div>
+</footer>
+
+</body>
+</html>

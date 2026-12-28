@@ -40,9 +40,17 @@
   .marque span{color:var(--orange)}
   nav a{color:#cfd6f2;text-decoration:none;margin-left:18px;font-size:15px}
   nav a:hover{color:var(--orange)}
+  nav.principal{display:flex;gap:10px}
+  nav.principal a{margin-left:0;padding:7px 16px;border-radius:8px;border:2px solid var(--orange);color:#fff;font-weight:700}
+  nav.principal a:hover{background:rgba(242,140,40,.16);color:#fff}
+  nav.principal a.actif{background:var(--orange);color:var(--nuit)}
+  .sous-menu{background:var(--nuit-2);border-top:1px solid rgba(255,255,255,.08)}
+  .sous-menu .wrap{display:flex;flex-wrap:wrap;gap:6px 24px;padding-top:9px;padding-bottom:9px}
+  .sous-menu a{color:#cfd6f2;text-decoration:none;font-size:14.5px}
+  .sous-menu a:hover{color:var(--orange)}
 
   /* Bandeau */
-  .hero{background:linear-gradient(160deg,var(--nuit) 0%,var(--nuit-2) 60%,var(--nuit-3) 100%);color:var(--blanc);padding:56px 0 64px;position:relative;overflow:hidden}
+  .hero{background:linear-gradient(160deg,var(--nuit) 0%,var(--nuit-2) 60%,var(--nuit-3) 100%);color:var(--blanc);padding:40px 0 56px;position:relative;overflow:hidden}
   .hero::after{content:"";position:absolute;right:-230px;top:-150px;width:380px;height:380px;border-radius:50%;border:40px solid rgba(242,140,40,.15)}
   .hero .wrap{position:relative;z-index:1}
   .etiquette{display:inline-block;background:var(--orange);color:var(--nuit);font-weight:700;font-size:13px;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border-radius:20px}
@@ -56,13 +64,17 @@
   .barre .fond{height:16px;background:rgba(255,255,255,.15);border-radius:10px;overflow:hidden}
   .barre .jalon{position:absolute;top:0;height:16px;width:2px;margin-left:-1px;background:rgba(255,255,255,.35)}
   .barre .jalon.atteint{background:var(--nuit)}
-  .barre .jalon:last-child{display:none}
   .barre .reperes{position:relative;height:18px;margin-top:4px}
   .barre .reperes span{position:absolute;transform:translateX(-50%);font-size:12px;color:#aab3d9;white-space:nowrap}
-  .barre .reperes span:last-child{transform:translateX(-100%)}
+  .barre .reperes span.fin{transform:translateX(-100%)}
+  .barre .reperes.haut{margin:0 0 4px}
+  .barre .reperes span.cache{visibility:hidden}
   .barre .reperes span.atteint{color:var(--orange);font-weight:700}
-  .barre .plein{height:100%;width:0;background:var(--orange);border-radius:10px;transition:width .8s}
+  .barre .fond{position:relative}
+  .barre .seg{position:absolute;top:0;height:100%;width:0;transition:width .8s}
+  .barre .seg.vert{background:#14B53A}.barre .seg.or{background:#FCD116}.barre .seg.rouge{background:#CE1126}
   .barre small{display:block;color:#aab3d9;margin-top:6px}
+  .barre .prochaine{margin-top:6px;font-size:14.5px;font-weight:700;color:#ffd9b0}
   .barre .pourcent{color:#fff;font-weight:800;font-size:1.15em;margin-left:10px}
   .btn{display:inline-block;background:var(--orange);color:var(--nuit);font-weight:700;text-decoration:none;padding:14px 26px;border-radius:8px;border:none;font-size:16px;cursor:pointer}
   .btn:hover{background:var(--orange-fonce);color:var(--blanc)}
@@ -151,7 +163,16 @@
   .confid h3{color:var(--nuit);font-size:17px;margin:0 0 8px}
 
   .regions{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px}
-  .regions .r{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#e6eaf8;border-radius:20px;padding:5px 12px;font-size:14px}
+  .regions .r{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#e6eaf8;border-radius:20px;padding:5px 12px;font-size:14px;font:inherit;font-size:14px;cursor:pointer;transition:background .2s,border-color .2s}
+  .regions .r:hover{border-color:var(--orange)}
+  .regions .r.actif{background:var(--orange);border-color:var(--orange);color:var(--nuit)}
+  .regions .r.actif b{color:var(--nuit)}
+  .onglets{display:flex;justify-content:space-between;gap:8px;margin:0 0 26px}
+  .onglets a{margin-left:0;flex:0 0 auto;min-width:150px;text-align:center;text-decoration:none;font-weight:700;font-size:15px;padding:10px 22px;border-radius:8px;border:2px solid var(--orange);color:#fff}
+  .onglets a:hover{background:rgba(242,140,40,.16);color:#fff}
+  .onglets a.actif{background:var(--orange);border-color:var(--orange);color:var(--nuit)}
+  .filtre-info{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 18px;padding:12px 16px;background:var(--creme);border-left:4px solid var(--orange);border-radius:0;font-weight:600;color:var(--nuit)}
+  .filtre-info button{background:var(--blanc);border:2px solid var(--nuit);color:var(--nuit);font:inherit;font-weight:700;font-size:14px;padding:6px 14px;border-radius:8px;cursor:pointer}
   .regions .r b{color:var(--orange);margin-left:6px}
   .regions .titre{width:100%;font-size:13px;color:#aab3d9;text-transform:uppercase;letter-spacing:1px}
   .etapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:18px}
@@ -177,13 +198,41 @@
   footer a{color:var(--orange)}
 
   @media(max-width:640px){
-    nav{display:none}
+    nav:not(.principal){display:none}
+    nav.principal a{padding:6px 10px;font-size:14px}
     form{grid-template-columns:1fr;padding:20px}
     .lettre{padding:20px}
     section{padding:40px 0}
     .signatures{grid-template-columns:1fr}
     .hero::after{width:220px;height:220px;right:-140px;top:-130px;border-width:28px}
   }
+  /* Espaces resserrés */
+  .hero{padding:14px 0 30px}
+  .hero h1{margin:0 0 8px}
+  .hero p.chapeau{margin:0 0 14px}
+  .infos{margin:0 0 14px}
+  .regions{margin-top:14px}
+  .hero .btn{margin-top:16px}
+  section{padding:22px 0 16px}
+  details.outils{margin-top:8px}
+  section h2{font-size:25px;margin:0 0 12px;padding-bottom:8px}
+  section p{margin:0 0 10px}
+  .lettre{padding:20px 24px}
+  .lettre .dest{margin-bottom:10px}
+  .lettre p{margin:0 0 10px}
+  .demandes{margin:12px 0 0;gap:10px}
+  .grille{margin-top:14px;gap:12px}
+  .note{margin-top:10px}
+  form{padding:20px;gap:12px 16px}
+  .signatures{margin:12px 0 0;gap:10px}
+  .etapes{margin-top:12px;gap:12px}
+  .qr{margin-top:14px}
+  .liste-ecr{margin-top:14px;gap:10px}
+  details{margin-top:6px}
+  details summary{padding:10px 0}
+  details p{margin:0 0 10px}
+  footer{padding:18px 0}
+  @media(max-width:640px){section{padding:22px 0}.lettre{padding:16px}}
 </style>
 </head>
 <body>
@@ -191,18 +240,13 @@
 <header class="top">
   <div class="wrap">
     <a class="marque" href="https://ayneha.org">AYNE<span>HA</span></a>
-    <nav>
-      <a href="#lettre">La pétition</a>
-      <a href="#ecritures">Les écritures</a>
-      <a href="#signer">Signer</a>
-      <a href="#signataires">Signataires</a>
-    </nav>
+    <nav class="principal"><a class="actif" href="petition.html" aria-current="page">Pétition en cours</a><a href="petition-resultats.html">Résultats</a></nav>
   </div>
 </header>
+<div class="sous-menu"><div class="wrap"><a href="#lettre">La pétition</a><a href="#ecritures">Les écritures</a><a href="#signer">Signer</a><a href="#signataires">Signataires</a></div></div>
 
 <div class="hero">
   <div class="wrap">
-    <span class="etiquette">Pétition</span>
     <h1>Pour la reconnaissance des écritures de nos langues nationales</h1>
     <p class="chapeau">Nos langues nationales sont devenues langues officielles. Les écritures africaines qui les écrivent ont déjà leurs claviers et leurs applications, construits sans aucune aide. Demandons à l'État de les regarder.</p>
     <div class="infos"><span>⏱ Lecture : 2 minutes</span><span id="duree">Pétition ouverte pendant 30 jours</span></div>
@@ -212,9 +256,10 @@
         <div class="legende">signatures</div>
       </div>
       <div class="barre">
-        <div class="piste"><div class="fond"><div class="plein" id="barre-plein"></div></div><div id="jalons"></div></div>
+        <div class="reperes haut" id="reperes-haut"></div><div class="piste"><div class="fond"><div class="seg vert" id="seg-vert"></div><div class="seg or" id="seg-or"></div><div class="seg rouge" id="seg-rouge"></div></div><div id="jalons"></div></div>
         <div class="reperes" id="reperes"></div>
         <small>Objectif : <span id="objectif">1&nbsp;500</span> signatures <span class="pourcent" id="pourcent">0,00&nbsp;%</span></small>
+        <div class="prochaine" id="prochaine"></div>
       </div>
     </div>
     <div class="regions" id="regions"></div>
@@ -239,7 +284,7 @@
         <li><strong>L'accès aux appuis publics</strong> (formation, édition, numérique) pour les écritures retenues.</li>
       </ol>
 
-      <p style="margin-top:20px"><strong>Ces quatre demandes sont complémentaires</strong> : chacune prépare et renforce la suivante.</p>
+      <p style="margin-top:12px"><strong>Ces quatre demandes sont complémentaires</strong> : chacune prépare et renforce la suivante.</p>
 
       <p>Avec l'appui de l'État, ces écritures iront plus loin, au service de l'éducation et de nos langues.</p>
     </div>
@@ -418,6 +463,7 @@
 <section id="signataires" class="blanc">
   <div class="wrap">
     <h2>Ils ont signé</h2>
+    <div class="filtre-info" id="filtre-info" hidden></div>
     <ul class="signatures" id="liste-signatures">
       <li class="vide">Les premières signatures apparaîtront ici.</li>
     </ul>
@@ -487,6 +533,30 @@
   majRegionChamp();
 
   var parLieu = {};
+  // Filtre au clic sur une pastille (affichage seulement).
+  var filtre = '', derniereListe = [], dernierTotal = 0;
+  function lieuDe(p){ return String(p.ou || '').replace(/, Mali$/, ''); }
+  var parLieuListe = {};
+  function choisirLieu(k){
+    filtre = (filtre === k) ? '' : k;
+    listeOuverte = false;
+    majRegions();
+    majListe(derniereListe, dernierTotal);
+    if (filtre) document.getElementById('signataires').scrollIntoView({behavior:'smooth', block:'start'});
+    // Demande au serveur tous les noms publics de ce lieu (sinon, on garde les 300 derniers).
+    if (filtre && SIGNER_URL){
+      var demande = filtre;
+      fetch(SIGNER_URL + '?lieu=' + encodeURIComponent(demande), {cache: 'no-store'})
+        .then(function(r){ return r.json(); })
+        .then(function(d){
+          if (d && d.ok && d.lieu === demande && Array.isArray(d.liste)){
+            parLieuListe[demande] = d.liste;
+            if (filtre === demande) majListe(derniereListe, dernierTotal);
+          }
+        })
+        .catch(function(){});
+    }
+  }
   function majRegions(){
     var box = document.getElementById('regions');
     // D'abord les régions du Mali, puis les pays étrangers ; dans chaque zone, du plus grand nombre au plus petit.
@@ -500,14 +570,28 @@
     if (!cles.length) return;
     var t = document.createElement('div'); t.className = 'titre'; t.textContent = 'Signatures par région et par pays'; box.appendChild(t);
     cles.forEach(function(k){
-      var s = document.createElement('span'); s.className = 'r';
+      var s = document.createElement('button'); s.type = 'button'; s.className = 'r' + (filtre === k ? ' actif' : '');
+      s.setAttribute('aria-pressed', filtre === k ? 'true' : 'false');
       s.textContent = k; var b = document.createElement('b'); b.textContent = parLieu[k]; s.appendChild(b);
+      s.onclick = function(){ choisirLieu(k); };
       box.appendChild(s);
     });
   }
 
   // Liste publique des signataires (seulement ceux qui ont coché la case).
   function majListe(liste, listeTotal){
+    derniereListe = liste || []; dernierTotal = listeTotal || 0;
+    var info = document.getElementById('filtre-info');
+    if (filtre){
+      liste = parLieuListe[filtre] || derniereListe.filter(function(p){ return lieuDe(p) === filtre; });
+      info.innerHTML = '';
+      var txt = document.createElement('span');
+      txt.textContent = filtre + ' : ' + liste.length.toLocaleString('fr-FR') + (liste.length > 1 ? ' signataires affichés' : ' signataire affiché') + ' sur ' + (parLieu[filtre] || 0).toLocaleString('fr-FR') + ' signatures';
+      var tout = document.createElement('button'); tout.type = 'button'; tout.textContent = 'Voir tout le monde';
+      tout.onclick = function(){ choisirLieu(filtre); };
+      info.appendChild(txt); info.appendChild(tout); info.hidden = false;
+      listeTotal = liste.length;
+    } else { info.hidden = true; }
     var ul = document.getElementById('liste-signatures');
     ul.innerHTML = '';
     if (!liste || !liste.length){
@@ -579,26 +663,62 @@
 
   function majCompteur(n){
     document.getElementById('nb-signatures').textContent = n.toLocaleString('fr-FR');
-    var pct = Math.min(100, (n / OBJECTIF) * 100);
-    document.getElementById('barre-plein').style.width = pct + '%';
+    // La barre s'arrête net à l'objectif ; au-delà, seuls le nombre et le pourcentage montent.
+    var t = Math.min(n, OBJECTIF);
+    function seg(id, de, a){ var w = Math.max(0, Math.min(t, a) - de) / OBJECTIF * 100; var el = document.getElementById(id); el.style.left = (de / OBJECTIF * 100) + '%'; el.style.width = w + '%'; }
+    seg('seg-vert', 0, COULEURS[0]); seg('seg-or', COULEURS[0], COULEURS[1]); seg('seg-rouge', COULEURS[1], OBJECTIF);
     var vrai = (n / OBJECTIF) * 100;
     document.getElementById('pourcent').textContent = vrai.toLocaleString('fr-FR', {minimumFractionDigits:2, maximumFractionDigits:2}) + '\u00a0%';
     majJalons(n);
+    majProchaine(n);
+  }
+  // Prochaine étape en clair, sous la barre (se met à jour toute seule).
+  function majProchaine(n){
+    var el = document.getElementById('prochaine');
+    var etapes = JALONS.concat([OBJECTIF]);
+    var cible = null;
+    for (var i = 0; i < etapes.length; i++){ if (n < etapes[i]){ cible = etapes[i]; break; } }
+    if (cible === null){ el.textContent = 'Objectif atteint ! Chaque signature en plus compte encore.'; return; }
+    var manque = cible - n;
+    el.textContent = (manque > 1 ? 'Plus que ' + manque.toLocaleString('fr-FR') + ' signatures' : 'Plus qu’une signature') + ' pour atteindre ' + cible.toLocaleString('fr-FR');
   }
 
   // Étapes de la barre (affichage seulement).
-  var JALONS = [250, 500, 1000, 1500];
+  // Écarts courts au début, les plus grands au milieu, puis courts à la fin. Pas de trait à l'objectif.
+  var JALONS = [100, 250, 450, 750, 1050, 1250, 1400];
+  // Couleurs du drapeau malien : vert jusqu'à 450, jaune or jusqu'à 1050, rouge jusqu'à l'objectif.
+  var COULEURS = [450, 1050];
   function majJalons(n){
     var traits = document.getElementById('jalons'), noms = document.getElementById('reperes');
-    traits.innerHTML = ''; noms.innerHTML = '';
-    JALONS.forEach(function(v){
+    var haut = document.getElementById('reperes-haut');
+    traits.innerHTML = ''; noms.innerHTML = ''; haut.innerHTML = '';
+    JALONS.forEach(function(v, i){
       var pos = Math.min(100, v / OBJECTIF * 100) + '%';
       var t = document.createElement('div'); t.className = 'jalon' + (n >= v ? ' atteint' : ''); t.style.left = pos; traits.appendChild(t);
-      var s = document.createElement('span'); s.textContent = v.toLocaleString('fr-FR'); s.style.left = pos; if (n >= v) s.className = 'atteint'; noms.appendChild(s);
+      // Un chiffre en haut, le suivant en bas, et ainsi de suite (100 en haut).
+      var s = document.createElement('span'); s.textContent = v.toLocaleString('fr-FR'); s.style.left = pos; if (n >= v) s.className = 'atteint';
+      (i % 2 === 0 ? haut : noms).appendChild(s);
+    });
+    var fin = document.createElement('span'); fin.textContent = OBJECTIF.toLocaleString('fr-FR'); fin.style.left = '100%'; fin.className = 'fin' + (n >= OBJECTIF ? ' atteint' : '');
+    (JALONS.length % 2 === 0 ? haut : noms).appendChild(fin);
+    eviterChevauchement();
+  }
+  // Sur un petit écran, un chiffre qui toucherait le suivant est masqué (1 500 reste toujours visible).
+  function eviterChevauchement(){
+    ['#reperes-haut span', '#reperes span'].forEach(function(sel){
+    var s = Array.prototype.slice.call(document.querySelectorAll(sel));
+    s.forEach(function(x){ x.classList.remove('cache'); });
+    for (var i = s.length - 2; i >= 0; i--){
+      var suivant = null;
+      for (var j = i + 1; j < s.length; j++){ if (!s[j].classList.contains('cache')){ suivant = s[j]; break; } }
+      var a = s[i].getBoundingClientRect(), b = suivant ? suivant.getBoundingClientRect() : null;
+      if (b && a.width > 0 && b.width > 0 && a.right + 4 > b.left) s[i].classList.add('cache');
+    }
     });
   }
   majCompteur(signatures);
   chargerSignatures();
+  window.addEventListener('resize', eviterChevauchement);
 
   function dateFr(d){ return d.toLocaleDateString('fr-FR', {day:'numeric', month:'long', year:'numeric'}); }
   var petitionClose = false;
