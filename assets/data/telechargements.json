@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-27",
+  "maj": "2026-12-28",
   "total": 245,
   "applications": {
     "ayneha-school": {
@@ -226,7 +226,7 @@
     }
   },
   "outils": {
-    "transcripteur": 1,
+    "transcripteur": 2,
     "editeur": 0,
     "dico": 2,
     "clavier": 1,
