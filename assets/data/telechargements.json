@@ -1,9 +1,9 @@
 {
-  "maj": "2026-12-28",
-  "total": 245,
+  "maj": "2026-12-29",
+  "total": 251,
   "applications": {
     "ayneha-school": {
-      "total": 41,
+      "total": 43,
       "depuis": "2026-10-19",
       "version": "1.4.2",
       "lien": "https://github.com/maigus223/ayneha-school/releases/download/v1.4.2/AYNEHA-School-1.4.2.apk",
@@ -31,7 +31,7 @@
       }
     },
     "ayneha-home": {
-      "total": 21,
+      "total": 22,
       "depuis": "2026-10-19",
       "version": "2.1.0",
       "lien": "https://github.com/maigus223/ayneha-home/releases/download/v2.1.0/AYNEHA-Home-2.1.0.apk",
@@ -45,7 +45,7 @@
       }
     },
     "ayneha-keyboard": {
-      "total": 40,
+      "total": 41,
       "depuis": "2026-10-19",
       "version": "2.6.0",
       "lien": "https://github.com/maigus223/ayneha-keyboard/releases/download/v2.6.0/AYNEHA-Keyboard-2.6.0.apk",
@@ -87,7 +87,7 @@
       }
     },
     "ayneha-horloge": {
-      "total": 20,
+      "total": 21,
       "depuis": "2026-10-19",
       "version": "2.2.3",
       "lien": "https://github.com/maigus223/ayneha-horloge/releases/download/v2.2.3/AYNEHA-Horloge-2.2.3.apk",
@@ -129,7 +129,7 @@
       }
     },
     "ayneha-margey": {
-      "total": 34,
+      "total": 35,
       "depuis": "2026-11-02",
       "version": "1.3.0",
       "lien": "https://github.com/maigus223/ayneha-margey/releases/download/v1.3.0/Margey-1.3.0.apk",
@@ -145,7 +145,7 @@
   },
   "livres": {
     "livre-adultes": {
-      "total": 6,
+      "total": 7,
       "fichiers": {
         "Apprendre-AYNEHA-Adultes-Mahamadou-Issiaka-MAIGA.pdf": {
           "lien": "https://github.com/ayneha-songhay/ayneha-songhay.github.io/releases/download/livres-20261223-115006/Apprendre-AYNEHA-Adultes-Mahamadou-Issiaka-MAIGA.pdf",
@@ -154,7 +154,7 @@
       }
     },
     "livre-enfants": {
-      "total": 6,
+      "total": 7,
       "fichiers": {
         "Apprendre-AYNEHA-Enfants-Mahamadou-Issiaka-MAIGA.pdf": {
           "lien": "https://github.com/ayneha-songhay/ayneha-songhay.github.io/releases/download/livres-20261223-115006/Apprendre-AYNEHA-Enfants-Mahamadou-Issiaka-MAIGA.pdf",
@@ -228,7 +228,7 @@
   "outils": {
     "transcripteur": 2,
     "editeur": 0,
-    "dico": 2,
+    "dico": 3,
     "clavier": 1,
     "calculatrice": 2,
     "nombres": 0,
