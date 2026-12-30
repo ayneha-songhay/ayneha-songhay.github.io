@@ -448,22 +448,17 @@
   });
 })();
 
-/* L'année en cours, toute seule (décision de Maïgus, 30 déc. 2026) : les exemples de nombres prennent
-   l'année du jour, et le bas de page devient « © 2026-<année> » dès le 1er janvier 2027.
-   Les dates des faits (création le 2 août 2026, frise, livres) ne changent pas. */
+/* L'année en cours, toute seule (décision de Maïgus, 30 déc. 2026) : la case « Tapez un nombre » de la page Alphabet
+   prend l'année du jour, et le bas de page devient « © 2026-<année> » dès le 1er janvier 2027.
+   Rien d'autre ne change : les dates des faits et les exemples du texte restent 2026. */
 (function () {
   "use strict";
   var a = new Date().getFullYear();
   /* essai : page.html?annee=2027 montre la page comme elle sera cette année-là */
   var m = /[?&]annee=(\d{4})/.exec(location.search); if (m) a = +m[1];
   var t = String(a); window.AYNEHA_ANNEE = a;
-  var CH = [0x10ff7c, 0x10ff7d, 0x10ff7e, 0x10ff7f, 0x10ff80, 0x10ff81, 0x10ff82, 0x10ff83, 0x10ff84, 0x10ff85];
   function q(s, f) { var l = document.querySelectorAll(s); for (var i = 0; i < l.length; i++) f(l[i]); }
   if (a > 2026) q("[data-annee-fin]", function (e) { e.textContent = "-" + t; });
   if (a === 2026) return;
-  q("[data-annee]", function (e) { e.textContent = t; });
-  q("[data-annee-millier]", function (e) { e.textContent = t.charAt(0); });
-  q("[data-annee-unite]", function (e) { e.textContent = t.charAt(t.length - 1); });
-  q(".annee-ay", function (e) { e.textContent = t.split("").map(function (c) { return String.fromCodePoint(CH[+c]); }).join(""); e.setAttribute("aria-label", t); });
   q("[data-annee-ph]", function (e) { e.placeholder = e.getAttribute("data-annee-ph").replace("{a}", t); });
 })();

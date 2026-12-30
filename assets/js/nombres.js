@@ -155,7 +155,7 @@
     else if (e.key === "Backspace") { e.preventDefault(); touche("efface"); }
     else if (e.key === "Escape" || e.key === "Delete") { e.preventDefault(); touche("tout"); }
   });
-  valeur = String(window.AYNEHA_ANNEE || new Date().getFullYear());
+  valeur = "2026";
   /* nombres.html?n=1234 : le nombre demandé (lien de Tata, par exemple) */
   try { var nq = (new URLSearchParams(location.search).get("n") || "").replace(/\D/g, "").replace(/^0+(?=\d)/, ""); if (nq) valeur = nq.slice(0, MAX); } catch (e) { /* rien */ }
   dessinerPave();
