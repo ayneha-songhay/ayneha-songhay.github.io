@@ -1,7 +1,7 @@
 title: L'alphabet AYNEHA - lettres, accents et chiffres
 description: Les 27 lettres de AYNEHA dans l'ordre alphabétique, leurs variantes, les 4 accents, les 10 chiffres et les règles d'écriture, dessinés avec la police officielle.
 nav: alphabet
-scripts: assets/js/ayneha.js assets/js/alphabet-data.js assets/js/alphabet.js
+scripts: assets/js/ayneha.js assets/js/sons.js assets/js/alphabet-data.js assets/js/alphabet.js
 ---
 <section class="page-tete">
   <div class="wrap">
@@ -40,7 +40,7 @@ scripts: assets/js/ayneha.js assets/js/alphabet-data.js assets/js/alphabet.js
 <section class="section-serree" id="lettres">
   <div class="wrap">
     <h2>Les 27 lettres</h2>
-    <p class="doux serre">Voici l'ordre alphabétique de AYNEHA, de droite à gauche : les voyelles d'abord, puis les consonnes. Touchez une lettre pour voir sa prononciation, son épellation et toutes ses variantes.</p>
+    <p class="doux serre">Voici l'ordre alphabétique de AYNEHA, de droite à gauche : les voyelles d'abord, puis les consonnes. Touchez une lettre pour l'entendre et voir sa prononciation, son épellation et toutes ses variantes.</p>
 
     <div class="groupe-titre"><h3>Les voyelles</h3><span class="doux">5 lettres</span></div>
     <div class="grille-lettres" data-groupe="voyelle"></div>
@@ -53,6 +53,7 @@ scripts: assets/js/ayneha.js assets/js/alphabet-data.js assets/js/alphabet.js
         <p class="ay fiche-glyphe" data-f="glyphe"></p>
         <div>
           <h3 data-f="titre"></h3>
+          <button type="button" class="ecouter" data-f="ecouter"><span aria-hidden="true">▶</span> Écouter</button>
           <dl>
             <dt>Se prononce</dt><dd data-f="son"></dd>
             <dt>S'épelle</dt><dd data-f="epel"></dd>
@@ -125,6 +126,7 @@ scripts: assets/js/ayneha.js assets/js/alphabet-data.js assets/js/alphabet.js
       <h2>Les 10 chiffres</h2>
       <p>AYNEHA a ses propres chiffres. Comme les lettres, un nombre se lit de droite à gauche : le premier chiffre est à droite. Par exemple, 2026 s'écrit {{ay:D2 D0 D2 D6|ay-inline|2026}} : le 2 des milliers est tout à droite, le 6 des unités tout à gauche.</p>
       <p>Trois chiffres reprennent l'allure des chiffres latins, redessinés à angles droits : 0 (un rectangle), 3 et 9.</p>
+      <p><strong>Touchez un chiffre pour l'entendre.</strong></p>
       <p>Pour les nombres décimaux, la virgule AYNEHA se place en bas. Pour un ordinal (premier, deuxième...), on place un petit « i » en haut, juste après le nombre.</p>
       <label for="nombre-champ" style="display:block;font-weight:600;margin-top:24px;color:var(--sable)">Tapez un nombre</label>
       <input class="champ" id="nombre-champ" type="text" inputmode="decimal" autocomplete="off" maxlength="24" placeholder="Par exemple : 2026" style="max-width:320px">
@@ -132,16 +134,16 @@ scripts: assets/js/ayneha.js assets/js/alphabet-data.js assets/js/alphabet.js
     <div>
       <div class="tablette">
         <div class="chiffres">
-          <div class="chiffre">{{ay:D0}}<small>0</small></div>
-          <div class="chiffre">{{ay:D1}}<small>1</small></div>
-          <div class="chiffre">{{ay:D2}}<small>2</small></div>
-          <div class="chiffre">{{ay:D3}}<small>3</small></div>
-          <div class="chiffre">{{ay:D4}}<small>4</small></div>
-          <div class="chiffre">{{ay:D5}}<small>5</small></div>
-          <div class="chiffre">{{ay:D6}}<small>6</small></div>
-          <div class="chiffre">{{ay:D7}}<small>7</small></div>
-          <div class="chiffre">{{ay:D8}}<small>8</small></div>
-          <div class="chiffre">{{ay:D9}}<small>9</small></div>
+          <button type="button" class="chiffre" data-chiffre="0" aria-label="Écouter le chiffre 0, yaada">{{ay:D0|lettre|}}<small>0</small></button>
+          <button type="button" class="chiffre" data-chiffre="1" aria-label="Écouter le chiffre 1, affo">{{ay:D1|lettre|}}<small>1</small></button>
+          <button type="button" class="chiffre" data-chiffre="2" aria-label="Écouter le chiffre 2, ihĩka">{{ay:D2|lettre|}}<small>2</small></button>
+          <button type="button" class="chiffre" data-chiffre="3" aria-label="Écouter le chiffre 3, ihĩza">{{ay:D3|lettre|}}<small>3</small></button>
+          <button type="button" class="chiffre" data-chiffre="4" aria-label="Écouter le chiffre 4, itaaci">{{ay:D4|lettre|}}<small>4</small></button>
+          <button type="button" class="chiffre" data-chiffre="5" aria-label="Écouter le chiffre 5, iggu">{{ay:D5|lettre|}}<small>5</small></button>
+          <button type="button" class="chiffre" data-chiffre="6" aria-label="Écouter le chiffre 6, iddu">{{ay:D6|lettre|}}<small>6</small></button>
+          <button type="button" class="chiffre" data-chiffre="7" aria-label="Écouter le chiffre 7, iyye">{{ay:D7|lettre|}}<small>7</small></button>
+          <button type="button" class="chiffre" data-chiffre="8" aria-label="Écouter le chiffre 8, yaaha">{{ay:D8|lettre|}}<small>8</small></button>
+          <button type="button" class="chiffre" data-chiffre="9" aria-label="Écouter le chiffre 9, yagga">{{ay:D9|lettre|}}<small>9</small></button>
         </div>
         <div class="ordinaux" aria-label="Exemples d'ordinaux">
           <div class="chiffre"><span class="ay ordinal" role="img" aria-label="1er">{{ay:D1|lettre|}}<sup>{{ay:I|lettre|}}</sup></span><small>1er</small></div>

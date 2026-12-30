@@ -29,7 +29,7 @@
 <meta name="apple-mobile-web-app-title" content="AYNEHA">
 <link rel="preload" href="assets/fonts/ayneha-pro.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=20261227154718">
+<link rel="stylesheet" href="assets/css/site.css?v=20261230101752">
 
 </head>
 <body>
@@ -92,7 +92,7 @@
 <section class="section-serree" id="lettres">
   <div class="wrap">
     <h2 id="les-27-lettres">Les 27 lettres</h2>
-    <p class="doux serre">Voici l'ordre alphabétique de AYNEHA, de droite à gauche : les voyelles d'abord, puis les consonnes. Touchez une lettre pour voir sa prononciation, son épellation et toutes ses variantes.</p>
+    <p class="doux serre">Voici l'ordre alphabétique de AYNEHA, de droite à gauche : les voyelles d'abord, puis les consonnes. Touchez une lettre pour l'entendre et voir sa prononciation, son épellation et toutes ses variantes.</p>
 
     <div class="groupe-titre"><h3 id="les-voyelles">Les voyelles</h3><span class="doux">5 lettres</span></div>
     <div class="grille-lettres" data-groupe="voyelle"></div>
@@ -105,6 +105,7 @@
         <p class="ay fiche-glyphe" data-f="glyphe"></p>
         <div>
           <h3 data-f="titre" id="section"></h3>
+          <button type="button" class="ecouter" data-f="ecouter"><span aria-hidden="true">▶</span> Écouter</button>
           <dl>
             <dt>Se prononce</dt><dd data-f="son"></dd>
             <dt>S'épelle</dt><dd data-f="epel"></dd>
@@ -177,6 +178,7 @@
       <h2 id="les-10-chiffres">Les 10 chiffres</h2>
       <p>AYNEHA a ses propres chiffres. Comme les lettres, un nombre se lit de droite à gauche : le premier chiffre est à droite. Par exemple, 2026 s'écrit <span class="ay ay-inline" role="img" aria-label="2026">􏽾􏽼􏽾􏾂</span> : le 2 des milliers est tout à droite, le 6 des unités tout à gauche.</p>
       <p>Trois chiffres reprennent l'allure des chiffres latins, redessinés à angles droits : 0 (un rectangle), 3 et 9.</p>
+      <p><strong>Touchez un chiffre pour l'entendre.</strong></p>
       <p>Pour les nombres décimaux, la virgule AYNEHA se place en bas. Pour un ordinal (premier, deuxième...), on place un petit « i » en haut, juste après le nombre.</p>
       <label for="nombre-champ" style="display:block;font-weight:600;margin-top:24px;color:var(--sable)">Tapez un nombre</label>
       <input class="champ" id="nombre-champ" type="text" inputmode="decimal" autocomplete="off" maxlength="24" placeholder="Par exemple : 2026" style="max-width:320px">
@@ -184,16 +186,16 @@
     <div>
       <div class="tablette">
         <div class="chiffres">
-          <div class="chiffre"><span class="ay" role="img" aria-label="0">􏽼</span><small>0</small></div>
-          <div class="chiffre"><span class="ay" role="img" aria-label="1">􏽽</span><small>1</small></div>
-          <div class="chiffre"><span class="ay" role="img" aria-label="2">􏽾</span><small>2</small></div>
-          <div class="chiffre"><span class="ay" role="img" aria-label="3">􏽿</span><small>3</small></div>
-          <div class="chiffre"><span class="ay" role="img" aria-label="4">􏾀</span><small>4</small></div>
-          <div class="chiffre"><span class="ay" role="img" aria-label="5">􏾁</span><small>5</small></div>
-          <div class="chiffre"><span class="ay" role="img" aria-label="6">􏾂</span><small>6</small></div>
-          <div class="chiffre"><span class="ay" role="img" aria-label="7">􏾃</span><small>7</small></div>
-          <div class="chiffre"><span class="ay" role="img" aria-label="8">􏾄</span><small>8</small></div>
-          <div class="chiffre"><span class="ay" role="img" aria-label="9">􏾅</span><small>9</small></div>
+          <button type="button" class="chiffre" data-chiffre="0" aria-label="Écouter le chiffre 0, yaada"><span class="ay lettre" aria-hidden="true">􏽼</span><small>0</small></button>
+          <button type="button" class="chiffre" data-chiffre="1" aria-label="Écouter le chiffre 1, affo"><span class="ay lettre" aria-hidden="true">􏽽</span><small>1</small></button>
+          <button type="button" class="chiffre" data-chiffre="2" aria-label="Écouter le chiffre 2, ihĩka"><span class="ay lettre" aria-hidden="true">􏽾</span><small>2</small></button>
+          <button type="button" class="chiffre" data-chiffre="3" aria-label="Écouter le chiffre 3, ihĩza"><span class="ay lettre" aria-hidden="true">􏽿</span><small>3</small></button>
+          <button type="button" class="chiffre" data-chiffre="4" aria-label="Écouter le chiffre 4, itaaci"><span class="ay lettre" aria-hidden="true">􏾀</span><small>4</small></button>
+          <button type="button" class="chiffre" data-chiffre="5" aria-label="Écouter le chiffre 5, iggu"><span class="ay lettre" aria-hidden="true">􏾁</span><small>5</small></button>
+          <button type="button" class="chiffre" data-chiffre="6" aria-label="Écouter le chiffre 6, iddu"><span class="ay lettre" aria-hidden="true">􏾂</span><small>6</small></button>
+          <button type="button" class="chiffre" data-chiffre="7" aria-label="Écouter le chiffre 7, iyye"><span class="ay lettre" aria-hidden="true">􏾃</span><small>7</small></button>
+          <button type="button" class="chiffre" data-chiffre="8" aria-label="Écouter le chiffre 8, yaaha"><span class="ay lettre" aria-hidden="true">􏾄</span><small>8</small></button>
+          <button type="button" class="chiffre" data-chiffre="9" aria-label="Écouter le chiffre 9, yagga"><span class="ay lettre" aria-hidden="true">􏾅</span><small>9</small></button>
         </div>
         <div class="ordinaux" aria-label="Exemples d'ordinaux">
           <div class="chiffre"><span class="ay ordinal" role="img" aria-label="1er"><span class="ay lettre" aria-hidden="true">􏽽</span><sup><span class="ay lettre" aria-hidden="true">􏾞</span></sup></span><small>1er</small></div>
@@ -327,11 +329,12 @@
   </div>
 </footer>
 <button class="haut-page" type="button" aria-label="Revenir en haut de la page">&#8593;</button>
-<script src="assets/js/site.js?v=20261227154718"></script>
-<script src="assets/js/recherche.js?v=20261227154718"></script>
-<script src="assets/js/tata.js?v=20261227154718"></script>
-<script src="assets/js/ayneha.js"></script>
-<script src="assets/js/alphabet-data.js"></script>
-<script src="assets/js/alphabet.js"></script>
+<script src="assets/js/site.js?v=20261230101752"></script>
+<script src="assets/js/recherche.js?v=20261230101752"></script>
+<script src="assets/js/tata.js?v=20261230101752"></script>
+<script src="assets/js/ayneha.js?v=20261230101752"></script>
+<script src="assets/js/sons.js?v=20261230101752"></script>
+<script src="assets/js/alphabet-data.js?v=20261230101752"></script>
+<script src="assets/js/alphabet.js?v=20261230101752"></script>
 </body>
 </html>

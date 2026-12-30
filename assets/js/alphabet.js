@@ -11,6 +11,18 @@
   if (!fiche || !L.length) return;
   function f(k) { return fiche.querySelector("[data-f='" + k + "']"); }
   var cartes = {};
+
+  /* Les sons (voix de Maïgus). Le petit haut-parleur se pose tout seul sur ce qui a un son. */
+  var SONS = window.AYNEHA_SONS || {}, HP = window.AynehaSon.HP;
+  function jouer(cle, bouton) { window.AynehaSon.jouer(SONS[cle], bouton); }
+  function hautParleur(bouton, cle) {
+    if (!SONS[cle]) return;
+    var h = document.createElement("span");
+    h.className = "hp";
+    h.setAttribute("aria-hidden", "true");
+    h.innerHTML = HP;
+    bouton.appendChild(h);
+  }
   var actuel = -1;
 
   L.forEach(function (lettre, i) {
@@ -26,7 +38,8 @@
     b.querySelector("b").textContent = lettre.nom;
     b.querySelector(".son").textContent = lettre.epel;
     b.setAttribute("aria-label", (EN ? "Letter " + lettre.nom + ", said " : "Lettre " + lettre.nom + ", se dit ") + lettre.epel);
-    b.addEventListener("click", function () { ouvrir(i, true); });
+    b.addEventListener("click", function () { ouvrir(i, true); jouer(lettre.id, f("ecouter")); });
+    hautParleur(b, lettre.id);
     grille.appendChild(b);
     cartes[lettre.id] = b;
   });
@@ -38,6 +51,8 @@
     actuel = i;
     cartes[lettre.id].setAttribute("aria-expanded", "true");
     f("glyphe").textContent = lettre.glyphe;
+    f("ecouter").hidden = !SONS[lettre.id];
+    f("ecouter").setAttribute("aria-label", (EN ? "Listen to letter " : "Écouter la lettre ") + lettre.nom);
     f("titre").textContent = (EN ? (lettre.type === "voyelle" ? "The vowel " : "The consonant ") : (lettre.type === "voyelle" ? "La voyelle " : "La consonne ")) + lettre.nom;
     f("son").textContent = EN ? (lettre.son_en || lettre.son) : lettre.son;
     f("epel").textContent = EN ? "“" + lettre.epel + "”" : "« " + lettre.epel + " »";
@@ -45,12 +60,20 @@
     var v = f("variantes");
     v.innerHTML = "";
     lettre.variantes.forEach(function (va) {
-      var d = document.createElement("div");
+      /* Les formes des voyelles se disent seules ; celles des consonnes, non. */
+      var cle = lettre.type !== "voyelle" ? "" : va.lat === lettre.epel ? lettre.id : va.lat;
+      var d = document.createElement(SONS[cle] ? "button" : "div");
       d.className = "variante";
       d.innerHTML = '<span class="ay" aria-hidden="true"></span><small></small>';
       d.querySelector(".ay").textContent = va.g;
       d.querySelector("small").textContent = (EN ? (FORME_EN[va.nom] || va.nom) + ": " : va.nom + " : ") + va.lat;
       d.title = va.cp;
+      if (SONS[cle]) {
+        d.type = "button";
+        d.setAttribute("aria-label", (EN ? "Listen: " : "Écouter : ") + d.querySelector("small").textContent);
+        hautParleur(d, cle);
+        d.addEventListener("click", function () { jouer(cle, d); });
+      }
       v.appendChild(d);
     });
     var note = "";
@@ -69,8 +92,14 @@
       fiche.focus({ preventScroll: true });
     }
   }
-  f("prec").addEventListener("click", function () { ouvrir(actuel - 1, false); });
-  f("suiv").addEventListener("click", function () { ouvrir(actuel + 1, false); });
+  f("prec").addEventListener("click", function () { ouvrir(actuel - 1, false); jouer(L[actuel].id, f("ecouter")); });
+  f("suiv").addEventListener("click", function () { ouvrir(actuel + 1, false); jouer(L[actuel].id, f("ecouter")); });
+  f("ecouter").querySelector("span").innerHTML = HP;
+  f("ecouter").addEventListener("click", function () { jouer(L[actuel].id, this); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-chiffre]"), function (b) {
+    hautParleur(b, b.getAttribute("data-chiffre"));
+    b.addEventListener("click", function () { jouer(b.getAttribute("data-chiffre"), b); });
+  });
 
   var m = location.hash.match(/^#lettre-([A-Z]+)$/);
   if (m) {

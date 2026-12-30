@@ -875,7 +875,7 @@ def _page_brut(meta, corps, lang="fr"):
         alternates = (f'\n<link rel="alternate" hreflang="fr" href="{url_fr}">'
                       f'\n<link rel="alternate" hreflang="en" href="{url_en}">'
                       f'\n<link rel="alternate" hreflang="x-default" href="{url_fr}">')
-    scripts = "".join(f'\n<script src="{s}"></script>' for s in meta.get("scripts", "").split() if s)
+    scripts = "".join(f'\n<script src="{s}?v={VERSION}"></script>' for s in meta.get("scripts", "").split() if s)
     extra_head = meta.get("head", "")
     robots = '\n<meta name="robots" content="noindex">' if meta.get("noindex") else ""
     return f"""<!doctype html>
@@ -965,7 +965,43 @@ def alphabet_data():
             "glyphe": chr(G.CP[L]), "cp": G.cp_hex(L),
             "variantes": [{"g": chr(G.CP[n]), "nom": lab, "lat": G.latin(n), "cp": G.cp_hex(n)} for n, lab in G.variants(L)],
         })
-    return "window.AYNEHA_LETTRES = " + json.dumps(out, ensure_ascii=False) + ";\n"
+    return ("window.AYNEHA_LETTRES = " + json.dumps(out, ensure_ascii=False) + ";\n"
+            + "window.AYNEHA_SONS = " + json.dumps(sons_alphabet(), ensure_ascii=False) + ";\n")
+
+
+def adresse_son(nom):
+    """Adresse d'un son, ou None s'il n'existe pas. L'empreinte évite de garder l'ancien en mémoire."""
+    import hashlib
+    chemin = os.path.join(RACINE, "assets", "sons", nom)
+    if not os.path.isfile(chemin):
+        return None
+    with open(chemin, "rb") as fh:
+        return f"assets/sons/{nom}?v={hashlib.md5(fh.read()).hexdigest()[:8]}"
+
+
+def sons_alphabet():
+    """Voix de Maïgus : lettre-a.mp3, forme-a-n.mp3 (nasalisée), chiffre-0.mp3... Un son ajouté ou
+    remplacé dans assets/sons/ est repris tout seul."""
+    noms = [(L, f"lettre-{L.lower()}.mp3") for L in G.LETTERS] + [(str(n), f"chiffre-{n}.mp3") for n in range(10)]
+    noms += [(G.latin(n), f"forme-{n.lower().replace(':', '-')}.mp3") for v in G.VOWELS for n, _ in G.variants(v) if ":" in n]
+    return {cle: adresse_son(nom) for cle, nom in noms if adresse_son(nom)}
+
+
+def sons_mots(LEXIQUE):
+    """Sons du lexique et de l'horloge (jours, mois), rangés par _src/importer_sons.py."""
+    import importer_sons as IS
+    with open(IS.INDEX, encoding="utf-8") as fh:
+        adresses = {k: adresse_son(v) for k, v in json.load(fh).items()}
+    lex = {}
+    for m in LEXIQUE.MOTS:
+        formes = [IS.cle(m[0])] if adresses.get(IS.cle(m[0])) else IS.formes(m[0])
+        if all(adresses.get(f) for f in formes):      # toutes les formes du mot, ou rien
+            lex[m[0]] = [adresses[f] for f in formes]
+    horloge = {"jours": [[j, adresses.get(j)] for j in IS.JOURS], "mois": [[m, adresses.get(m)] for m in IS.MOIS]}
+    for nom, var, data in (("sons-lexique-data", "AYNEHA_SONS_LEXIQUE", lex), ("sons-horloge-data", "AYNEHA_SONS_HORLOGE", horloge)):
+        with open(os.path.join(RACINE, "assets", "js", nom + ".js"), "w", encoding="utf-8") as fh:
+            fh.write("/* Généré par _src/build.py - ne pas modifier à la main. */\n"
+                     f"window.{var} = " + json.dumps(data, ensure_ascii=False) + ";\n")
 
 
 # ---------------------------------------------------------------- construction
@@ -1255,6 +1291,7 @@ def main():
         fh.write("/* Généré par _src/build.py depuis _src/lexique.py - ne pas modifier à la main. */\n"
                  "window.AYNEHA_LEXIQUE = " + json.dumps(mots, ensure_ascii=False) + ";\n"
                  "window.AYNEHA_LEXIQUE_CAT = " + json.dumps(cats, ensure_ascii=False) + ";\n")
+    sons_mots(LEXIQUE)
     ecrire_dico(LEXIQUE)
     with open(os.path.join(RACINE, "assets", "js", "cartes-data.js"), "w", encoding="utf-8") as fh:
         fh.write("/* Généré par _src/build.py depuis _src/cartes.py - ne pas modifier à la main. */\n"

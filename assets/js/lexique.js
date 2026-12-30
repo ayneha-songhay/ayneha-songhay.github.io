@@ -10,8 +10,15 @@
   var recherche = document.getElementById("lex-recherche");
   var compte = document.getElementById("lex-compte");
   if (!A || !liste) return;
+  var SON = window.AynehaSon, SONS = (SON && window.AYNEHA_SONS_LEXIQUE) || {};
   var filtre = "tout";
   var zoneFiltres = document.getElementById("lex-filtres");
+  if (Object.keys(SONS).length) {
+    var bs = document.createElement("button");
+    bs.type = "button"; bs.setAttribute("data-v", "son"); bs.setAttribute("aria-pressed", "false");
+    bs.innerHTML = SON.HP; bs.appendChild(document.createTextNode(T(" Avec le son", " With sound")));
+    zoneFiltres.appendChild(bs);
+  }
   CATS.forEach(function (c) {
     if (!MOTS.some(function (m) { return m.cat === c.id; })) return;
     var b = document.createElement("button");
@@ -36,13 +43,22 @@
     li.appendChild(ay); li.appendChild(lat); li.appendChild(sens);
     var note = EN ? m.note_en : m.note;
     if (note) { var n = document.createElement("small"); n.className = "doux petit"; n.textContent = note; li.appendChild(n); }
+    var sons = SONS[m.latin];
+    if (sons) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "hp-bouton lex-hp"; b.innerHTML = SON.HP;
+      b.setAttribute("aria-label", T("Écouter ", "Listen to ") + m.latin);
+      b.addEventListener("click", function () { SON.jouer(sons, b); });
+      li.setAttribute("data-son", "");
+      li.appendChild(b);
+    }
     liste.appendChild(li);
   });
 
   function appliquer() {
     var q = sansAccents((recherche.value || "").trim()), n = 0;
     liste.querySelectorAll(".lex-mot").forEach(function (li) {
-      var ok = (filtre === "tout" || li.getAttribute("data-cat") === filtre) && (!q || li.getAttribute("data-cle").indexOf(q) >= 0);
+      var ok = (filtre === "tout" || (filtre === "son" ? li.hasAttribute("data-son") : li.getAttribute("data-cat") === filtre)) && (!q || li.getAttribute("data-cle").indexOf(q) >= 0);
       li.hidden = !ok; if (ok) n++;
     });
     compte.textContent = n + " " + (n > 1 ? T("mots", "words") : T("mot", "word"));

@@ -160,6 +160,18 @@ const DICO = {
   lune: '<svg viewBox="0 0 24 24"><path d="M16 4.5A8 8 0 1 0 16 19.5A6.5 6.5 0 0 1 16 4.5z"/></svg>'
 };
 function dico(k){ const e = document.createElement('span'); e.className = 'hz-dico hz-dico-' + k; e.innerHTML = DICO[k]; e.setAttribute('aria-hidden', 'true'); return e; }
+// Petit haut-parleur après un jour ou un mois (voix de Maïgus) : sons.js et sons-horloge-data.js.
+const SON = window.AynehaSon, SONS = (SON && window.AYNEHA_SONS_HORLOGE) || {jours: [], mois: []};
+function hp(adresse, nom){
+  if (!adresse) return '';
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'hp-bouton hz-hp'; b.innerHTML = SON.HP;
+  b.setAttribute('aria-label', ((document.documentElement.lang || '').startsWith('en') ? 'Listen to ' : 'Écouter ') + nom);
+  b.addEventListener('click', e => { e.stopPropagation(); SON.jouer(adresse, b); });
+  return b;
+}
+const hpJour = dow => hp((SONS.jours[dow] || [])[1], (SONS.jours[dow] || [])[0]);
+const hpMois = m => hp((SONS.mois[m-1] || [])[1], (SONS.mois[m-1] || [])[0]);
 const num = n => String(n).split('').map(c => DIG[+c]).join('');
 const num2 = n => num(String(n).padStart(2,'0'));
 
@@ -432,9 +444,9 @@ function tick(){
   if ($('night').classList.contains('hz-open')) renderNight(now, lun);
 }
 function renderToday(now, lun){
-  put($('dayName'), DAYS_FULL[now.getDay()]);
+  $('dayName').replaceChildren(ay(DAYS_FULL[now.getDay()]), hpJour(now.getDay()));
   drawMoon($('moonToday'), now);
-  $('lunarDate').replaceChildren(dico('lune'), ay(LUNAR_MONTHS[lun.m-1]), ay(num(lun.d)));
+  $('lunarDate').replaceChildren(dico('lune'), ay(LUNAR_MONTHS[lun.m-1]), ay(num(lun.d)), hpMois(lun.m));
   put($('lunarYear'), num(lun.y));
   $('gregDate').replaceChildren(dico('sol'), ay(gregText(now.getFullYear(), now.getMonth()+1, now.getDate())));
   renderRamadan(now);
@@ -464,7 +476,7 @@ function renderCalendar(){
   $('btnToday').classList.toggle('hz-idle', t.y === viewY && t.m === viewM && !selectedKey);
 
   // Titre : le mois lunaire songhay et son jiiri.
-  $('calGreg').replaceChildren(dico('lune'), ay(LUNAR_MONTHS[viewM-1]), ay(' ' + num(viewY + LUNAR_YEAR_OFFSET)));
+  $('calGreg').replaceChildren(dico('lune'), ay(LUNAR_MONTHS[viewM-1]), ay(' ' + num(viewY + LUNAR_YEAR_OFFSET)), hpMois(viewM));
 
   // Sous-titre : les mois grégoriens qui chevauchent ce mois lunaire.
   const g0 = jdToGreg(span.start), g1 = jdToGreg(span.start + span.len - 1);
@@ -550,8 +562,8 @@ function openDay(y, m, d){
   renderCalendar();
   const date = new Date(y, m, d, 12);
   const lun = lunarOf(y, m+1, d);
-  put($('dsDayName'), dayNumText(date.getDay(), lun.d));
-  $('dsLunar').replaceChildren(dico('lune'), ay(LUNAR_MONTHS[lun.m-1]));
+  $('dsDayName').replaceChildren(ay(dayNumText(date.getDay(), lun.d)), hpJour(date.getDay()));
+  $('dsLunar').replaceChildren(dico('lune'), ay(LUNAR_MONTHS[lun.m-1]), hpMois(lun.m));
   put($('dsYear'), num(lun.y));
   drawMoon($('dsMoon'), date);
   $('dsGreg').replaceChildren(dico('sol'), ay(gregText(y, m+1, d)));

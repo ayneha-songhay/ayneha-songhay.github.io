@@ -340,6 +340,29 @@ td .ay { font-size: 2rem; color: var(--sable); }
 .chiffre { display: flex; flex-direction: column; align-items: center; min-width: 64px; }
 .chiffre .ay { font-size: 2.8rem; line-height: 1.3; }
 .chiffre small { color: #5A6378; font-weight: 600; }
+button.chiffre { background: none; border: 2px solid rgba(24, 33, 58, .18); border-radius: 12px; padding: 4px 6px 6px; font: inherit; color: inherit; cursor: pointer; }
+button.chiffre:hover { border-color: var(--orange); }
+.ecouter { background: var(--orange); color: var(--encre); border: 0; border-radius: 999px; min-height: 44px; padding: 8px 20px; margin: 0 0 16px; font: inherit; font-weight: 600; cursor: pointer; }
+.ecouter[hidden] { display: none; }
+.ecouter.joue { box-shadow: 0 0 0 4px rgba(240, 124, 34, .35); }
+.carte-lettre, button.chiffre { position: relative; }
+.hp { position: absolute; top: 6px; right: 6px; width: 18px; height: 18px; color: #A34A00; pointer-events: none; }
+.hp svg { display: block; width: 100%; height: 100%; }
+button.chiffre .hp { top: 3px; right: 3px; width: 15px; height: 15px; }
+button.variante { position: relative; border: 0; font: inherit; color: inherit; cursor: pointer; }
+button.variante:hover { box-shadow: inset 0 0 0 2px var(--orange); }
+button.variante.joue { box-shadow: inset 0 0 0 2px var(--orange); background: #FBE3CC; }
+.variante .hp { top: 5px; right: 5px; width: 15px; height: 15px; }
+.hp-bouton { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: rgba(240, 124, 34, .16); color: var(--orange-clair); cursor: pointer; }
+.hp-bouton svg { width: 20px; height: 20px; }
+.hp-bouton:hover, .hp-bouton.joue { background: var(--orange); color: var(--encre); }
+.lex-mot { position: relative; }
+.lex-hp { position: absolute; top: 12px; left: 12px; }
+.lex-mot[data-son] .lex-ay { padding-left: 46px; }
+#lex-filtres svg { width: 17px; height: 17px; vertical-align: -3px; }
+.ecouter svg { width: 20px; height: 20px; vertical-align: -4px; margin-right: 2px; }
+@media (max-width: 640px) { .carte-lettre .hp { top: 4px; right: 4px; width: 15px; height: 15px; } }
+button.chiffre.joue { border-color: var(--orange); background: rgba(240, 124, 34, .18); }
 .ordinaux { display: flex; flex-direction: row-reverse; flex-wrap: wrap; gap: 8px 22px; justify-content: flex-end; margin-top: 18px; padding-top: 14px; border-top: 1px dashed rgba(24, 33, 58, .25); }
 .ordinal { font-size: 2.6rem; line-height: 1.3; }
 .ordinal .ay { font-size: 1em; }
