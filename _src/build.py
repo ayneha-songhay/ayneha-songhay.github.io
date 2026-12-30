@@ -772,7 +772,7 @@ PIED_EN = """<footer class="pied">
       </div>
     </div>
     <div class="pied-bas">
-      <span>© {ANNEE} AYNEHA. Designer and creator: Mahamadou Issiaka MAIGA (MAIGUS).</span>
+      <span>© {ANNEE}<span data-annee-fin></span> AYNEHA. Designer and creator: Mahamadou Issiaka MAIGA (MAIGUS).</span>
       <span>Contact: <a href="mailto:{CONTACT}">{CONTACT}</a></span>
     </div>
   </div>
@@ -845,7 +845,7 @@ def pied(lang="fr", nom="index.html"):
       </div>
     </div>
     <div class="pied-bas">
-      <span>© {ANNEE} AYNEHA. Concepteur et créateur : Mahamadou Issiaka MAIGA (MAIGUS).</span>
+      <span>© {ANNEE}<span data-annee-fin></span> AYNEHA. Concepteur et créateur : Mahamadou Issiaka MAIGA (MAIGUS).</span>
       <span>Contact : <a href="mailto:{CONTACT}">{CONTACT}</a></span>
     </div>
   </div>

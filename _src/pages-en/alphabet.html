@@ -124,12 +124,12 @@ scripts: assets/js/ayneha.js assets/js/sons.js assets/js/alphabet-data.js assets
   <div class="wrap duo duo-haut">
     <div>
       <h2>The 10 digits</h2>
-      <p>AYNEHA has its own digits. Like letters, a number is read from right to left: the first digit is on the right. For example, 2026 is written {{ay:D2 D0 D2 D6|ay-inline|2026}}: the 2 of the thousands is on the far right, the 6 of the units on the far left.</p>
+      <p>AYNEHA has its own digits. Like letters, a number is read from right to left: the first digit is on the right. For example, <span data-annee>2026</span> is written {{ay:D2 D0 D2 D6|ay-inline annee-ay|2026}}: the <span data-annee-millier>2</span> of the thousands is on the far right, the <span data-annee-unite>6</span> of the units on the far left.</p>
       <p>Three digits echo the shape of Latin digits, redrawn with right angles: 0 (a rectangle), 3 and 9.</p>
       <p><strong>Tap a digit to hear it.</strong></p>
       <p>For decimal numbers, the AYNEHA comma sits at the bottom. For an ordinal (first, second...), a small “i” is placed at the top, right after the number.</p>
       <label for="nombre-champ" style="display:block;font-weight:600;margin-top:24px;color:var(--sable)">Type a number</label>
-      <input class="champ" id="nombre-champ" type="text" inputmode="decimal" autocomplete="off" maxlength="24" placeholder="For example: 2026" style="max-width:320px">
+      <input class="champ" id="nombre-champ" type="text" inputmode="decimal" autocomplete="off" maxlength="24" placeholder="For example: 2026" data-annee-ph="For example: {a}" style="max-width:320px">
     </div>
     <div>
       <div class="tablette">
