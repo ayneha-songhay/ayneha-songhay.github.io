@@ -1,6 +1,6 @@
 {
-  "maj": "2026-12-29",
-  "total": 258,
+  "maj": "2026-12-30",
+  "total": 261,
   "applications": {
     "ayneha-school": {
       "total": 43,
@@ -45,7 +45,7 @@
       }
     },
     "ayneha-keyboard": {
-      "total": 43,
+      "total": 45,
       "depuis": "2026-10-19",
       "version": "2.6.0",
       "lien": "https://github.com/maigus223/ayneha-keyboard/releases/download/v2.6.0/AYNEHA-Keyboard-2.6.0.apk",
@@ -59,7 +59,7 @@
       }
     },
     "ayneha-editor": {
-      "total": 8,
+      "total": 9,
       "depuis": "2026-12-24",
       "version": "1.2.1",
       "lien": "https://github.com/maigus223/ayneha-editor/releases/download/v1.2.1/AYNEHA-Editor-1.2.1.apk",
@@ -226,13 +226,13 @@
     }
   },
   "outils": {
-    "transcripteur": 2,
+    "transcripteur": 3,
     "editeur": 1,
     "dico": 3,
     "clavier": 1,
     "calculatrice": 2,
     "nombres": 0,
-    "horloge": 1,
+    "horloge": 4,
     "quiz": 2,
     "carte": 2
   }
