@@ -154,7 +154,7 @@
       }
     },
     "livre-enfants": {
-      "total": 7,
+      "total": 8,
       "fichiers": {
         "Apprendre-AYNEHA-Enfants-Mahamadou-Issiaka-MAIGA.pdf": {
           "lien": "https://github.com/ayneha-songhay/ayneha-songhay.github.io/releases/download/livres-20261223-115006/Apprendre-AYNEHA-Enfants-Mahamadou-Issiaka-MAIGA.pdf",
@@ -163,7 +163,7 @@
       }
     },
     "mon-imagier-ayneha-mahamadou-issiaka-maiga": {
-      "total": 10,
+      "total": 11,
       "fichiers": {
         "Mon-imagier-AYNEHA-Mahamadou-Issiaka-MAIGA.pdf": {
           "lien": "https://github.com/ayneha-songhay/ayneha-songhay.github.io/releases/download/livres-20261223-174715/Mon-imagier-AYNEHA-Mahamadou-Issiaka-MAIGA.pdf",
@@ -172,28 +172,28 @@
       }
     },
     "affiche": {
-      "total": 7,
+      "total": 8,
       "fichiers": {
         "ayneha-affiche-alphabet.pdf": {
-          "lien": "https://github.com/ayneha-songhay/ayneha-songhay.github.io/releases/download/livres-20261223-115006/ayneha-affiche-alphabet.pdf",
-          "sha256": "0dc173c419ec87bc108ae9d5f5c57e5584ff5a01be2ae14f638f72c1a5f74a1e"
+          "lien": "https://github.com/ayneha-songhay/ayneha-songhay.github.io/releases/download/livres-20261230-192948/ayneha-affiche-alphabet.pdf",
+          "sha256": "28e1faad3dd7c4a76c38a674e2744988585a49eee43f6a337833a2563b3afc5c"
         },
         "ayneha-alphabet-poster.pdf": {
-          "lien": "https://github.com/ayneha-songhay/ayneha-songhay.github.io/releases/download/livres-20261223-115006/ayneha-alphabet-poster.pdf",
-          "sha256": "e401cd3980661db24f25a69a9c19b6979dc984fbc3dcfbd8a8a392c654f91c9c"
+          "lien": "https://github.com/ayneha-songhay/ayneha-songhay.github.io/releases/download/livres-20261230-192948/ayneha-alphabet-poster.pdf",
+          "sha256": "9fcf97d6bf020e59450b27662ac7650b2281db325db276ef4e6ca3e9c08d74fc"
         }
       }
     },
     "cahier": {
-      "total": 8,
+      "total": 9,
       "fichiers": {
         "ayneha-cahier-trace.pdf": {
-          "lien": "https://github.com/ayneha-songhay/ayneha-songhay.github.io/releases/download/livres-20261223-115006/ayneha-cahier-trace.pdf",
-          "sha256": "0db7162c76c5759aa5dfa5f9e6ce5d3d6463875f2b030c18d624ee2b371743ff"
+          "lien": "https://github.com/ayneha-songhay/ayneha-songhay.github.io/releases/download/livres-20261230-192948/ayneha-cahier-trace.pdf",
+          "sha256": "b817e51413075ca26dc41f60a48d58f04001863f314477818c47a6fa2b59ed9e"
         },
         "ayneha-tracing-workbook.pdf": {
-          "lien": "https://github.com/ayneha-songhay/ayneha-songhay.github.io/releases/download/livres-20261223-115006/ayneha-tracing-workbook.pdf",
-          "sha256": "0fce03287b3621d0f9f069645696f241d611c511841e1566dbc35d38ad1f1d59"
+          "lien": "https://github.com/ayneha-songhay/ayneha-songhay.github.io/releases/download/livres-20261230-192948/ayneha-tracing-workbook.pdf",
+          "sha256": "7aa20de01043412fd26a4a4ca08aff316082203d4f787ab30c171ef172217a49"
         }
       }
     },
@@ -226,14 +226,14 @@
     }
   },
   "outils": {
-    "transcripteur": 3,
-    "editeur": 1,
+    "transcripteur": 6,
+    "editeur": 2,
     "dico": 3,
     "clavier": 1,
     "calculatrice": 2,
     "nombres": 0,
-    "horloge": 4,
-    "quiz": 2,
-    "carte": 2
+    "horloge": 5,
+    "quiz": 4,
+    "carte": 4
   }
 }
