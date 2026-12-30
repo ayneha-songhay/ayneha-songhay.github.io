@@ -448,9 +448,8 @@
   });
 })();
 
-/* L'année en cours, toute seule (décision de Maïgus, 30 déc. 2026) : la case « Tapez un nombre » de la page Alphabet
-   prend l'année du jour, et le bas de page devient « © 2026-<année> » dès le 1er janvier 2027.
-   Rien d'autre ne change : les dates des faits et les exemples du texte restent 2026. */
+/* L'année en cours, toute seule (décision de Maïgus, 30 déc. 2026) : le bas de page devient « © 2026-<année> » dès le 1er janvier 2027.
+   Les exemples de nombres sont passés à 2027 à la main ; les dates des faits restent 2026. */
 (function () {
   "use strict";
   var a = new Date().getFullYear();
@@ -459,6 +458,4 @@
   var t = String(a); window.AYNEHA_ANNEE = a;
   function q(s, f) { var l = document.querySelectorAll(s); for (var i = 0; i < l.length; i++) f(l[i]); }
   if (a > 2026) q("[data-annee-fin]", function (e) { e.textContent = "-" + t; });
-  if (a === 2026) return;
-  q("[data-annee-ph]", function (e) { e.placeholder = e.getAttribute("data-annee-ph").replace("{a}", t); });
 })();

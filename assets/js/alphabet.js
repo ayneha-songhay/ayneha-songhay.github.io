@@ -121,7 +121,7 @@
       lecture.textContent = propre ? (EN ? "Read from right to left: " : "Se lit de droite à gauche : ") + propre : "";
     };
     champ.addEventListener("input", maj);
-    champ.value = String(window.AYNEHA_ANNEE || new Date().getFullYear());
+    champ.value = "2027";
     maj();
   }
 })();
