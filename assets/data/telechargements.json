@@ -226,11 +226,11 @@
     }
   },
   "outils": {
-    "transcripteur": 6,
+    "transcripteur": 11,
     "editeur": 2,
     "dico": 4,
-    "clavier": 1,
-    "calculatrice": 2,
+    "clavier": 2,
+    "calculatrice": 3,
     "nombres": 0,
     "horloge": 5,
     "quiz": 4,
