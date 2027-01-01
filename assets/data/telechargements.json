@@ -1,6 +1,6 @@
 {
-  "maj": "2026-12-31",
-  "total": 264,
+  "maj": "2027-01-01",
+  "total": 266,
   "applications": {
     "ayneha-school": {
       "total": 43,
@@ -87,7 +87,7 @@
       }
     },
     "ayneha-horloge": {
-      "total": 22,
+      "total": 24,
       "depuis": "2026-10-19",
       "version": "2.2.3",
       "lien": "https://github.com/maigus223/ayneha-horloge/releases/download/v2.2.3/AYNEHA-Horloge-2.2.3.apk",
@@ -228,10 +228,10 @@
   "outils": {
     "transcripteur": 11,
     "editeur": 2,
-    "dico": 4,
+    "dico": 5,
     "clavier": 2,
     "calculatrice": 3,
-    "nombres": 0,
+    "nombres": 1,
     "horloge": 5,
     "quiz": 4,
     "carte": 4
